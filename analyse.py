@@ -14,14 +14,7 @@ interactive charts, a natural-language "Ask Your Data" chat (free, via
 Groq), a PDF export of the executive summary, and a CSV download of the
 cleaned data.
 
-Run locally:
-    pip install -r requirements.txt
-    streamlit run app.py
 
-Deploy on Streamlit Community Cloud:
-    Push app.py + requirements.txt to a GitHub repo, then create the app
-    at https://share.streamlit.io pointing at app.py. Add your free Groq
-    key as a secret named GROQ_API_KEY so colleagues don't need their own.
 """
 
 import io
@@ -35,9 +28,7 @@ import plotly.graph_objects as go
 import streamlit as st
 from groq import Groq
 
-# ----------------------------------------------------------------------
-# PAGE CONFIG
-# ----------------------------------------------------------------------
+
 st.set_page_config(page_title="Data Analytics Dashboard", page_icon="📊", layout="wide")
 st.title("📊 Data Analytics Dashboard")
 st.caption(
@@ -45,11 +36,6 @@ st.caption(
     "dashboard, and writes up the key findings the way a senior analyst would."
 )
 
-# ----------------------------------------------------------------------
-# PASSWORD PROTECTION — simple shared-password gate for an internal tool.
-# Set APP_PASSWORD in .streamlit/secrets.toml (local) or Streamlit Cloud
-# secrets (deployed). Nothing below this runs until the password matches.
-# ----------------------------------------------------------------------
 def check_password():
     try:
         configured_password = st.secrets.get("APP_PASSWORD", None)
@@ -57,7 +43,7 @@ def check_password():
         configured_password = None
 
     if configured_password is None:
-        return True  # no password configured — app stays open
+        return True  
 
     def password_entered():
         if st.session_state.get("password") == configured_password:
@@ -78,9 +64,6 @@ def check_password():
 if not check_password():
     st.stop()
 
-# ----------------------------------------------------------------------
-# COLUMN ALIASES — used in FMCG mode to recognize commercial columns
-# ----------------------------------------------------------------------
 COLUMN_ALIASES = {
     "volume": ["volume", "units", "unit_sales", "qty", "quantity", "cases", "volume_units"],
     "revenue": ["revenue", "sales", "sales_value", "net_revenue", "turnover", "value", "amount"],
@@ -94,9 +77,6 @@ COLUMN_ALIASES = {
 }
 
 
-# ----------------------------------------------------------------------
-# CLEANING PIPELINE (runs the same way regardless of mode)
-# ----------------------------------------------------------------------
 def standardize_column_name(col: str) -> str:
     col = str(col).strip().lower()
     col = re.sub(r"[^\w]+", "_", col)
@@ -105,9 +85,7 @@ def standardize_column_name(col: str) -> str:
 
 
 def map_to_canonical(columns):
-    """Rename exact alias matches (e.g. a column literally called 'revenue')
-    to canonical names. Harmless on non-commercial data — it only fires on
-    exact name matches, never guesses based on values."""
+ 
     mapping = {}
     for canonical, aliases in COLUMN_ALIASES.items():
         for col in columns:
@@ -206,16 +184,13 @@ def label_for(col):
 
 
 def opt_index(options, value):
-    """Index of value in options, defaulting to 0 if not found/None."""
+   
     try:
         return options.index(value)
     except (ValueError, TypeError):
         return 0
 
 
-# ----------------------------------------------------------------------
-# FILE UPLOAD
-# ----------------------------------------------------------------------
 uploaded_file = st.file_uploader("📁 Drop your CSV or Excel file here", type=["csv", "xlsx"])
 
 if uploaded_file is None:
@@ -238,9 +213,7 @@ with st.spinner("Cleaning and standardizing data..."):
 
 st.success(f"File loaded — {df_full.shape[0]:,} rows × {df_full.shape[1]} columns after cleaning.")
 
-# ----------------------------------------------------------------------
-# ANALYSIS MODE
-# ----------------------------------------------------------------------
+
 st.sidebar.header("📊 Analysis Mode")
 analysis_mode = st.sidebar.radio(
     "Data type", ["FMCG / Retail", "General Data"], index=0,
@@ -249,9 +222,7 @@ analysis_mode = st.sidebar.radio(
 )
 is_fmcg_mode = analysis_mode == "FMCG / Retail"
 
-# ----------------------------------------------------------------------
-# COLUMN AUTO-DETECTION (mode-aware best guesses)
-# ----------------------------------------------------------------------
+
 numeric_cols = df_full.select_dtypes(include=[np.number]).columns.tolist()
 text_cols = df_full.select_dtypes(include=["object"]).columns.tolist()
 date_options = df_full.select_dtypes(include=["datetime64[ns]"]).columns.tolist()
@@ -277,9 +248,6 @@ else:
     remaining_text = [c for c in text_cols if c != category_guess]
     segment_guess = remaining_text[0] if remaining_text else None
 
-# ----------------------------------------------------------------------
-# CONFIRM DATA SETUP — 3 quick questions, both modes, smart defaults
-# ----------------------------------------------------------------------
 st.markdown("### ⚙️ Confirm what your columns mean")
 st.caption("Auto-detected below — change anything that's wrong before the dashboard builds.")
 
@@ -323,9 +291,6 @@ secondary_metric_label = label_for(secondary_metric_col) or "Secondary Metric"
 
 st.divider()
 
-# ----------------------------------------------------------------------
-# SIDEBAR FILTERS (apply globally to every tab)
-# ----------------------------------------------------------------------
 st.sidebar.header("🔎 Filters")
 df = df_full.copy()
 
@@ -352,9 +317,6 @@ if df.empty:
 
 st.sidebar.caption(f"Showing {len(df):,} of {len(df_full):,} rows after filters.")
 
-# ----------------------------------------------------------------------
-# GROQ API SETUP — powers "Ask Your Data", free tier, no card needed
-# ----------------------------------------------------------------------
 st.sidebar.header("🤖 Ask Your Data")
 _default_key = ""
 try:
@@ -375,9 +337,6 @@ groq_model = st.sidebar.selectbox(
     help="20B is faster with the most generous free daily limit. 120B is smarter for tricky questions.",
 )
 
-# ----------------------------------------------------------------------
-# ANALYSIS HELPERS
-# ----------------------------------------------------------------------
 def period_over_period(df, metric_col, date_col, freq="W"):
     if not (date_col and metric_col):
         return None, None
@@ -490,9 +449,6 @@ def generate_executive_insights(df, category_col, category_label, metric_col, me
     return insights
 
 
-# ----------------------------------------------------------------------
-# PDF EXECUTIVE SUMMARY EXPORT
-# ----------------------------------------------------------------------
 def _pdf_safe(text: str) -> str:
     text = text.replace("**", "")
     out = []
@@ -546,14 +502,10 @@ def generate_pdf_report(kpi_values, insights, ts, metric_label):
             pdf.cell(0, 8, "Trend", ln=True)
             pdf.image(tmp_path, w=180)
         except Exception:
-            pass  # kaleido missing or export failed — skip the image, keep the report
+            pass 
 
     return bytes(pdf.output())
 
-
-# ----------------------------------------------------------------------
-# "ASK YOUR DATA" — natural-language Q&A over the uploaded dataset
-# ----------------------------------------------------------------------
 FORBIDDEN_PATTERNS = [
     "import", "open(", "exec(", "eval(", "__", "os.", "sys.", "subprocess",
     "requests", "socket", "globals", "locals", "getattr", "setattr",
@@ -659,9 +611,6 @@ def answer_question(question, df, api_key, model):
     return {"answer": final_answer, "code": code, "result": result, "error": None}
 
 
-# ----------------------------------------------------------------------
-# TABS — built dynamically based on which columns are actually confirmed
-# ----------------------------------------------------------------------
 tab_labels = ["📋 Executive Summary", "🤖 Ask Your Data"]
 if category_col:
     tab_labels.append(f"📊 {category_label} Performance")
@@ -683,7 +632,6 @@ tab_trends = next(_iter) if date_col else None
 tab_secondary = next(_iter) if secondary_metric_col else None
 tab_explorer = next(_iter)
 
-# ---------------------- TAB: EXECUTIVE SUMMARY ----------------------
 with tab_summary:
     st.markdown("### Key Performance Indicators")
     kpi_cols = st.columns(4)
@@ -738,7 +686,6 @@ with tab_summary:
     except Exception as e:
         st.caption(f"PDF export unavailable right now ({e}).")
 
-# ---------------------- TAB: ASK YOUR DATA ----------------------
 with tab_ask:
     st.markdown("### Ask a question or give a task")
     st.caption(
@@ -793,7 +740,6 @@ with tab_ask:
                 st.session_state.chat_history = []
                 st.rerun()
 
-# ---------------------- TAB: CATEGORY PERFORMANCE ----------------------
 if tab_category:
     with tab_category:
         if not metric_col:
@@ -837,7 +783,7 @@ if tab_category:
                 fig_scatter.update_traces(textposition="top center")
                 st.plotly_chart(fig_scatter, use_container_width=True)
 
-# ---------------------- TAB: SEGMENT ANALYSIS ----------------------
+
 if tab_segment:
     with tab_segment:
         if not metric_col:
@@ -868,7 +814,6 @@ if tab_segment:
             st.markdown("### Summary Table")
             st.dataframe(seg_totals.rename(columns={"total": "Total", "average": "Average", "records": "Records"}), use_container_width=True)
 
-# ---------------------- TAB: TRENDS & FORECAST ----------------------
 if tab_trends:
     with tab_trends:
         if not metric_col:
@@ -911,7 +856,6 @@ if tab_trends:
                                      title=f"{metric_label} Over Time by {category_label}", markers=True)
                 st.plotly_chart(fig_multi, use_container_width=True)
 
-# ---------------------- TAB: SECONDARY METRIC ANALYSIS ----------------------
 if tab_secondary:
     with tab_secondary:
         st.markdown(f"### {secondary_metric_label} Overview")
