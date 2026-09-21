@@ -1,0 +1,8 @@
+streamlit
+pandas
+numpy
+plotly
+groq
+fpdf2
+openpyxl
+xlrd
