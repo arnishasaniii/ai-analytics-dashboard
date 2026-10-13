@@ -1,0 +1,123 @@
+"""
+Reusable UI pieces. Anything that comes from the uploaded file is HTML-escaped
+before it is placed in custom markup.
+"""
+
+from __future__ import annotations
+
+import html
+import re
+
+import pandas as pd
+import streamlit as st
+
+from ui import theme
+from ui.i18n import t
+
+_BOLD = re.compile(r"\*\*(.+?)\*\*")
+
+
+def _rich(text: str) -> str:
+    """Escape text, then turn **bold** into <strong>."""
+    return _BOLD.sub(r"<strong>\1</strong>", html.escape(str(text)))
+
+
+def brand_header(right_caption: str | None = None) -> None:
+    left = (f'<div class="ax-brand"><div class="ax-mark">{html.escape(theme.APP_NAME[0])}</div>'
+            f'<div><div class="ax-name">{html.escape(theme.APP_NAME)}</div>'
+            f'<div class="ax-tag">{html.escape(t("tagline"))}</div></div></div>')
+    if right_caption:
+        cols = st.columns([3, 2], vertical_alignment="center")
+        cols[0].html(left)
+        cols[1].caption(right_caption, text_alignment="right")
+    else:
+        st.html(left)
+
+
+def step_indicator(current: int) -> None:
+    """current: 1 = upload, 2 = confirm columns, 3 = dashboard."""
+    labels = [t("step_upload"), t("step_confirm"), t("step_dashboard")]
+    parts = []
+    for i, label in enumerate(labels, 1):
+        state = "done" if i < current else "active" if i == current else ""
+        mark = "✓" if i < current else str(i)
+        parts.append(f'<div class="ax-step {state}"><span class="n">{mark}</span>{html.escape(label)}</div>')
+    st.html(f'<div class="ax-steps">{"".join(parts)}</div>')
+
+
+def section_header(title: str, subtitle: str | None = None) -> None:
+    sub = f"<p>{html.escape(subtitle)}</p>" if subtitle else ""
+    st.html(f'<div class="ax-section"><h3>{html.escape(title)}</h3>{sub}</div>')
+
+
+def empty_state(title: str, body: str, icon: str = "upload_file") -> None:
+    st.html(f'<div class="ax-empty"><span class="material-symbols-rounded">{html.escape(icon)}</span>'
+            f'<h2>{html.escape(title)}</h2><p>{html.escape(body)}</p></div>')
+
+
+def kpi_card(kpi) -> None:
+    st.metric(
+        kpi.label, kpi.display,
+        delta=f"{kpi.delta_pct:+.1f}%" if kpi.delta_pct is not None else None,
+        delta_color="normal" if kpi.higher_is_better else "inverse",
+        delta_description=t("vs_previous", period=t(f"gran_{kpi.granularity}")) if kpi.delta_pct is not None else None,
+        border=True,
+        chart_data=kpi.spark if len(kpi.spark) >= 3 else None,
+        chart_type="area",
+    )
+
+
+def kpi_row(kpis: list) -> None:
+    if not kpis:
+        return
+    for col, kpi in zip(st.columns(len(kpis)), kpis):
+        with col:
+            kpi_card(kpi)
+
+
+def insight_card(item, key: str) -> None:
+    tag = {"opportunity": t("tag_opportunity"), "risk": t("tag_risk"), "info": t("tag_info")}[item.kind]
+    with st.container(border=True, key=f"insight_{key}"):
+        st.html(
+            f'<div class="ax-insight-head"><span class="ax-tag-pill ax-tag-{item.kind}">{html.escape(tag)}</span></div>'
+            f'<div class="ax-headline">{html.escape(item.headline)}</div>'
+            f'<div class="ax-insight-text">{_rich(item.text)}</div>'
+        )
+        if item.data is not None and len(item.data):
+            with st.expander(t("show_data")):
+                st.dataframe(item.data, width="stretch")
+
+
+def insight_grid(items: list, columns: int = 3) -> None:
+    order = {"risk": 0, "opportunity": 1, "info": 2}
+    items = sorted(items, key=lambda i: order.get(i.kind, 3))
+    for start in range(0, len(items), columns):
+        row = items[start:start + columns]
+        cols = st.columns(columns)
+        for j, (col, item) in enumerate(zip(cols, row)):
+            with col:
+                insight_card(item, f"{start + j}_{item.key}")
+
+
+def chart(fig, key: str | None = None) -> None:
+    st.plotly_chart(fig, width="stretch", config=theme.CHART_CONFIG, key=key)
+
+
+def card(title: str | None = None, subtitle: str | None = None):
+    """Context manager: a bordered card with an optional header."""
+    box = st.container(border=True)
+    if title:
+        with box:
+            section_header(title, subtitle)
+    return box
+
+
+def answer_card(text_markdown: str) -> None:
+    with st.container(border=True):
+        st.markdown(text_markdown)
+
+
+def show_table(data, **kwargs) -> None:
+    if isinstance(data, pd.Series):
+        data = data.to_frame()
+    st.dataframe(data, width="stretch", **kwargs)

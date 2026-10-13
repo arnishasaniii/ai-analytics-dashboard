@@ -1,0 +1,184 @@
+"""
+One place that turns (cleaned data + column choices + filters) into everything
+the dashboard and the PDF show. Computed once per rerun (and cached by the app).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+import pandas as pd
+
+from core.insights import Labels, category_growth_table, category_totals, fmt_num, generate_insights
+from core.metrics import (GRANULARITIES, PeriodComparison, PeriodSeries, aggregate_periods,
+                          period_label, period_over_period)
+
+OTHER_LABEL = "Other"
+
+
+def label_for(col: str | None) -> str | None:
+    return col.replace("_", " ").strip().capitalize() if col else None
+
+
+@dataclass(frozen=True)
+class ColumnConfig:
+    date_col: str | None = None
+    metric_col: str | None = None
+    category_col: str | None = None
+    segment_col: str | None = None
+    secondary_col: str | None = None
+    agg: str = "sum"
+
+    def labels(self) -> Labels:
+        return Labels(metric=label_for(self.metric_col) or "Metric",
+                      category=label_for(self.category_col) or "Category",
+                      segment=label_for(self.segment_col) or "Segment",
+                      secondary=label_for(self.secondary_col) or "Secondary metric")
+
+
+@dataclass(frozen=True)
+class Filters:
+    date_range: tuple | None = None                 # (start date, end date)
+    categories: tuple | None = None                 # selected values, None = all
+    segments: tuple | None = None
+
+
+def apply_filters(df: pd.DataFrame, cfg: ColumnConfig, flt: Filters) -> pd.DataFrame:
+    out = df
+    if cfg.date_col and flt.date_range:
+        start, end = (pd.Timestamp(d) for d in flt.date_range)
+        d = out[cfg.date_col]
+        out = out[(d >= start) & (d < end + pd.Timedelta(days=1))]
+    if cfg.category_col and flt.categories is not None:
+        out = out[out[cfg.category_col].isin(flt.categories)]
+    if cfg.segment_col and flt.segments is not None:
+        out = out[out[cfg.segment_col].isin(flt.segments)]
+    return out
+
+
+@dataclass
+class KPI:
+    key: str
+    label: str
+    value: float | None
+    display: str
+    delta_pct: float | None = None
+    delta_text: str | None = None
+    spark: list = field(default_factory=list)
+    higher_is_better: bool = True
+    granularity: str = "week"
+
+
+@dataclass
+class Analysis:
+    cfg: ColumnConfig
+    granularity: str
+    rows: int
+    kpis: list
+    period_series: PeriodSeries | None
+    comparison: PeriodComparison | None
+    insights: list
+    category_table: pd.Series | None
+    growth_table: pd.DataFrame | None
+    date_span: tuple | None
+
+
+def _delta(ps: PeriodSeries | None) -> tuple[float | None, list]:
+    if ps is None:
+        return None, []
+    cmp = period_over_period(ps)
+    spark = [float(v) for v in ps.complete.tail(12).fillna(0).tolist()]
+    return (cmp.pct_change if cmp else None), spark
+
+
+def _distinct_per_period(df, date_col, col, granularity) -> PeriodSeries | None:
+    data = df.dropna(subset=[date_col])
+    if data.empty:
+        return None
+    ps = aggregate_periods(data, date_col, None, granularity)     # gives completeness flags
+    counts = data.groupby(data[date_col].dt.to_period(GRANULARITIES[granularity]))[col].nunique()
+    counts.index = counts.index.start_time
+    ps.values = counts.reindex(ps.values.index, fill_value=0).astype(float)
+    return ps
+
+
+def build_kpis(df, cfg: ColumnConfig, granularity: str, ps_metric: PeriodSeries | None) -> list:
+    lb = cfg.labels()
+    has_time = bool(cfg.date_col)
+    kpis = []
+    if cfg.metric_col:
+        value = df[cfg.metric_col].sum() if cfg.agg == "sum" else df[cfg.metric_col].mean()
+        delta, spark = _delta(ps_metric)
+        kpis.append(KPI("metric", f"{'Total' if cfg.agg == 'sum' else 'Average'} {lb.metric.lower()}",
+                        value, fmt_num(value), delta, spark=spark))
+    if cfg.secondary_col:
+        value = df[cfg.secondary_col].sum()
+        ps = aggregate_periods(df, cfg.date_col, cfg.secondary_col, granularity) if has_time else None
+        delta, spark = _delta(ps)
+        kpis.append(KPI("secondary", f"Total {lb.secondary.lower()}", value, fmt_num(value), delta, spark=spark))
+    ps_rows = aggregate_periods(df, cfg.date_col, None, granularity) if has_time else None
+    delta, spark = _delta(ps_rows)
+    kpis.append(KPI("records", "Records", len(df), f"{len(df):,}", delta, spark=spark))
+    if cfg.category_col:
+        n = df[cfg.category_col].nunique()
+        ps = _distinct_per_period(df, cfg.date_col, cfg.category_col, granularity) if has_time else None
+        delta, spark = _delta(ps)
+        kpis.append(KPI("categories", f"Active {lb.category.lower()} groups", n, f"{n:,}", delta, spark=spark))
+    if cfg.metric_col and cfg.agg == "sum" and len(kpis) < 4:
+        avg = df[cfg.metric_col].mean()
+        kpis.append(KPI("avg_per_record", f"Average {lb.metric.lower()} per record", avg, fmt_num(avg)))
+    for k in kpis:
+        k.granularity = granularity
+        if k.delta_pct is not None:
+            k.delta_text = f"{k.delta_pct:+.1f}% vs previous {granularity}"
+    return kpis[:4]
+
+
+def top_n_with_other(series: pd.Series, n: int) -> pd.Series:
+    """Keep the n largest values and fold the long tail into 'Other'."""
+    s = series.sort_values(ascending=False)
+    if len(s) <= n:
+        return s
+    head = s.iloc[:n]
+    other = s.iloc[n:].sum()
+    return pd.concat([head, pd.Series({OTHER_LABEL: other})])
+
+
+def run_analysis(df: pd.DataFrame, cfg: ColumnConfig, granularity: str) -> Analysis:
+    ps = aggregate_periods(df, cfg.date_col, cfg.metric_col, granularity, cfg.agg) \
+        if (cfg.date_col and cfg.metric_col) else None
+    cmp = period_over_period(ps)
+    insights = generate_insights(
+        df, metric_col=cfg.metric_col, category_col=cfg.category_col, date_col=cfg.date_col,
+        segment_col=cfg.segment_col, secondary_col=cfg.secondary_col, comparison=cmp,
+        granularity=granularity, agg=cfg.agg, labels=cfg.labels(),
+    )
+    cat = category_totals(df, cfg.category_col, cfg.metric_col, cfg.agg) \
+        if (cfg.category_col and cfg.metric_col) else None
+    growth = category_growth_table(df, cfg.category_col, cfg.metric_col, cfg.date_col, cfg.agg)
+    span = None
+    if cfg.date_col and df[cfg.date_col].notna().any():
+        span = (df[cfg.date_col].min(), df[cfg.date_col].max())
+    return Analysis(cfg=cfg, granularity=granularity, rows=len(df),
+                    kpis=build_kpis(df, cfg, granularity, ps), period_series=ps, comparison=cmp,
+                    insights=insights, category_table=cat, growth_table=growth, date_span=span)
+
+
+def comparison_caption(a: Analysis) -> str | None:
+    c = a.comparison
+    if c is None:
+        return None
+    text = (f"Changes compare {period_label(c.current_start, a.granularity)} with "
+            f"{period_label(c.previous_start, a.granularity)}.")
+    if c.excluded_partial is not None:
+        text += f" {period_label(c.excluded_partial, a.granularity).capitalize()} is incomplete and not used."
+    return text
+
+
+def ratio_table(df, cfg: ColumnConfig) -> pd.DataFrame | None:
+    if not (cfg.category_col and cfg.metric_col and cfg.secondary_col):
+        return None
+    t = df.groupby(cfg.category_col)[[cfg.metric_col, cfg.secondary_col]].sum()
+    t["ratio_pct"] = np.where(t[cfg.secondary_col] > 0, t[cfg.metric_col] / t[cfg.secondary_col] * 100, np.nan)
+    return t.sort_values("ratio_pct", ascending=False)

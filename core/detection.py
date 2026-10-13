@@ -128,3 +128,11 @@ def guess_category_columns(df: pd.DataFrame, text_cols, max_unique: int = 50) ->
         is_grouping = 2 <= n <= max_unique and n / filled <= 0.5   # mostly-unique columns are IDs/names
         (good if is_grouping else rest).append((n, col))
     return [c for _, c in good] + [c for _, c in sorted(rest)]
+
+
+def looks_like_fmcg(columns) -> bool:
+    """True when at least two commercial concepts (besides date) are recognisable by name."""
+    names = {standardize_column_name(c) for c in columns}
+    hits = {canonical for canonical, aliases in COLUMN_ALIASES.items()
+            if canonical != "date" and (canonical in names or names & set(aliases))}
+    return len(hits) >= 2

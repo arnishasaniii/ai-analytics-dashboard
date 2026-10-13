@@ -67,7 +67,7 @@ def category_growth_table(df, category_col, metric_col, date_col, agg="sum"):
         (table["later_period"] - table["earlier_period"]) / table["earlier_period"].abs() * 100,
         np.nan,
     )
-    table.attrs["split"] = (start, midpoint, end)
+    table.attrs["split"] = tuple(str(x.date()) for x in (start, midpoint, end))
     return table.sort_values("later_period", ascending=False)
 
 
