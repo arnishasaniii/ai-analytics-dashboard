@@ -14,8 +14,8 @@ def _app():
 def test_landing_shows_samples():
     at = _app().run()
     assert not at.exception
-    labels = [b.label for b in at.button]
-    assert any("FMCG" in label or "fmcg" in label for label in labels)
+    keys = {b.key for b in at.button}
+    assert {"sample_fmcg", "sample_hr"} <= keys
 
 
 @pytest.mark.parametrize("sample", ["fmcg", "hr"])
