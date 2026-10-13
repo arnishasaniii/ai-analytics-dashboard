@@ -51,7 +51,7 @@ def test_row_count_when_no_metric():
 
 
 @pytest.mark.parametrize("days,freq,expected", [
-    (30, "D", "day"), (120, "D", "week"), (700, "D", "month"),
+    (30, "D", "day"), (120, "D", "week"), (700, "D", "week"), (1200, "D", "month"),
     (40, "W", "week"), (24, "MS", "month"), (12, "QS", "quarter"),
 ])
 def test_auto_granularity(days, freq, expected):

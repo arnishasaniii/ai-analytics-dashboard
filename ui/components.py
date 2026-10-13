@@ -12,7 +12,7 @@ import pandas as pd
 import streamlit as st
 
 from ui import theme
-from ui.i18n import t
+from ui.i18n import LANGUAGES, insight_text, kpi_label, t
 
 _BOLD = re.compile(r"\*\*(.+?)\*\*")
 
@@ -23,15 +23,19 @@ def _rich(text: str) -> str:
 
 
 def brand_header(right_caption: str | None = None) -> None:
+    """Product mark on the left; language toggle (and optional context line) on the right."""
     left = (f'<div class="ax-brand"><div class="ax-mark">{html.escape(theme.APP_NAME[0])}</div>'
             f'<div><div class="ax-name">{html.escape(theme.APP_NAME)}</div>'
             f'<div class="ax-tag">{html.escape(t("tagline"))}</div></div></div>')
-    if right_caption:
-        cols = st.columns([3, 2], vertical_alignment="center")
-        cols[0].html(left)
-        cols[1].caption(right_caption, text_alignment="right")
-    else:
-        st.html(left)
+    cols = st.columns([3, 2], vertical_alignment="center")
+    cols[0].html(left)
+    with cols[1], st.container(horizontal=True, horizontal_alignment="right", vertical_alignment="center"):
+        if right_caption:
+            st.caption(right_caption, text_alignment="right")
+        if "lang" not in st.session_state:
+            st.session_state["lang"] = "en"
+        st.segmented_control(t("language"), list(LANGUAGES), format_func=LANGUAGES.get, key="lang",
+                             label_visibility="collapsed", required=True)
 
 
 def step_indicator(current: int) -> None:
@@ -55,10 +59,10 @@ def empty_state(title: str, body: str, icon: str = "upload_file") -> None:
             f'<h2>{html.escape(title)}</h2><p>{html.escape(body)}</p></div>')
 
 
-def kpi_card(kpi) -> None:
+def kpi_card(kpi, labels=None, agg: str = "sum") -> None:
     flat = kpi.delta_pct is not None and abs(kpi.delta_pct) < 0.05
     st.metric(
-        kpi.label, kpi.display,
+        kpi_label(kpi, labels, agg) if labels is not None else kpi.label, kpi.display,
         help=t("vs_previous", period=t(f"gran_{kpi.granularity}")) if kpi.delta_pct is not None else None,
         delta=f"{kpi.delta_pct:+.1f}%" if kpi.delta_pct is not None else None,
         delta_color="off" if flat else ("normal" if kpi.higher_is_better else "inverse"),
@@ -69,33 +73,34 @@ def kpi_card(kpi) -> None:
     )
 
 
-def kpi_row(kpis: list) -> None:
-    """Responsive grid (see .st-key-kpi_grid in theme.CSS): 4 across on desktop, 2 on tablet, 1 on phone."""
+def kpi_row(kpis: list, labels=None, agg: str = "sum") -> None:
+    """Responsive grid (see .st-key-kpi_grid in theme.CSS): 4 across on desktop, 2 on tablet and phone."""
     with st.container(key="kpi_grid"):
         for kpi in kpis:
-            kpi_card(kpi)
+            kpi_card(kpi, labels, agg)
 
 
-def insight_card(item, key: str) -> None:
+def insight_card(item, key: str, labels=None, granularity: str = "week") -> None:
     tag = {"opportunity": t("tag_opportunity"), "risk": t("tag_risk"), "info": t("tag_info")}[item.kind]
+    text = insight_text(item, labels, granularity) if labels is not None else item.text
     with st.container(border=True, key=f"insight_{key}"):
         st.html(
             f'<div class="ax-insight-head"><span class="ax-tag-pill ax-tag-{item.kind}">{html.escape(tag)}</span></div>'
             f'<div class="ax-headline">{html.escape(item.headline)}</div>'
-            f'<div class="ax-insight-text">{_rich(item.text)}</div>'
+            f'<div class="ax-insight-text">{_rich(text)}</div>'
         )
         if item.data is not None and len(item.data):
             with st.expander(t("show_data")):
                 st.dataframe(item.data, width="stretch")
 
 
-def insight_grid(items: list) -> None:
+def insight_grid(items: list, labels=None, granularity: str = "week") -> None:
     """Risks first, then opportunities, then info; responsive grid via .st-key-insight_grid."""
     order = {"risk": 0, "opportunity": 1, "info": 2}
     items = sorted(items, key=lambda i: order.get(i.kind, 3))
     with st.container(key="insight_grid"):
         for j, item in enumerate(items):
-            insight_card(item, f"{j}_{item.key}")
+            insight_card(item, f"{j}_{item.key}", labels, granularity)
 
 
 def chart(fig, key: str | None = None) -> None:

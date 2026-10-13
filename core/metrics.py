@@ -26,7 +26,7 @@ def auto_granularity(dates: pd.Series) -> str:
         return "week"
     if span <= 62:
         return "day"
-    if span <= 270:
+    if span <= 800:          # up to ~2 years of daily data reads best weekly
         return "week"
     return "month"
 

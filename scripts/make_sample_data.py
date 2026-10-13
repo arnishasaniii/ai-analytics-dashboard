@@ -51,10 +51,13 @@ def fmcg_demo(rng: np.random.Generator) -> pd.DataFrame:
                 rows.append((d.date(), acc, region, product, campaign, units, revenue, stock))
     df = pd.DataFrame(rows, columns=["Date", "Account", "Region", "Product", "Campaign",
                                      "Units", "Revenue (€)", "Stock Allocation"])
-    # a couple of realistic anomalies
-    spike = df["Date"] == pd.Timestamp("2025-12-23").date()
-    df.loc[spike, "Units"] = (df.loc[spike, "Units"] * 2.6).round().astype(int)
-    df.loc[spike, "Revenue (€)"] = (df.loc[spike, "Revenue (€)"] * 2.6).round(2)
+    # two realistic anomalies for the detector to find:
+    # a pre-Christmas order spike, and a week of supply problems in May 2026
+    dates = pd.to_datetime(df["Date"])
+    for mask, factor in [(dates == pd.Timestamp("2025-12-23"), 4.0),
+                         (dates.between(pd.Timestamp("2026-05-11"), pd.Timestamp("2026-05-17")), 0.35)]:
+        df.loc[mask, "Units"] = (df.loc[mask, "Units"] * factor).round().astype(int)
+        df.loc[mask, "Revenue (€)"] = (df.loc[mask, "Revenue (€)"] * factor).round(2)
     return df
 
 

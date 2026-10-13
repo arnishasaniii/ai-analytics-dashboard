@@ -10,7 +10,9 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from core.insights import Labels, category_growth_table, category_totals, fmt_num, generate_insights
+from core.anomalies import MIN_POINTS, detect_anomalies
+from core.insights import (Labels, anomaly_insights, category_growth_table, category_totals, fmt_num,
+                           generate_insights)
 from core.metrics import (GRANULARITIES, PeriodComparison, PeriodSeries, aggregate_periods,
                           period_label, period_over_period)
 
@@ -82,6 +84,7 @@ class Analysis:
     category_table: pd.Series | None
     growth_table: pd.DataFrame | None
     date_span: tuple | None
+    anomalies: pd.DataFrame | None = None
 
 
 def _delta(ps: PeriodSeries | None) -> tuple[float | None, list]:
@@ -154,6 +157,12 @@ def run_analysis(df: pd.DataFrame, cfg: ColumnConfig, granularity: str) -> Analy
         segment_col=cfg.segment_col, secondary_col=cfg.secondary_col, comparison=cmp,
         granularity=granularity, agg=cfg.agg, labels=cfg.labels(),
     )
+    anomalies = None
+    if ps is not None and len(ps.complete) >= MIN_POINTS:
+        anomalies = detect_anomalies(ps.complete)
+        found = anomaly_insights(anomalies, cfg.labels().metric, granularity)
+        if found:
+            insights = [i for i in insights if i.key != "none"] + found
     cat = category_totals(df, cfg.category_col, cfg.metric_col, cfg.agg) \
         if (cfg.category_col and cfg.metric_col) else None
     growth = category_growth_table(df, cfg.category_col, cfg.metric_col, cfg.date_col, cfg.agg)
@@ -162,7 +171,8 @@ def run_analysis(df: pd.DataFrame, cfg: ColumnConfig, granularity: str) -> Analy
         span = (df[cfg.date_col].min(), df[cfg.date_col].max())
     return Analysis(cfg=cfg, granularity=granularity, rows=len(df),
                     kpis=build_kpis(df, cfg, granularity, ps), period_series=ps, comparison=cmp,
-                    insights=insights, category_table=cat, growth_table=growth, date_span=span)
+                    insights=insights, category_table=cat, growth_table=growth, date_span=span,
+                    anomalies=anomalies)
 
 
 def comparison_caption(a: Analysis) -> str | None:

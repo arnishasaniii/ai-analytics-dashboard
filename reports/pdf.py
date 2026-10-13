@@ -43,6 +43,9 @@ class ReportData:
     trend_label: str = ""
     partial_last: bool = False
     forecast: object | None = None                       # core.forecast.Forecast
+    forecast_history: pd.Series | None = None            # complete periods the forecast was fitted on
+    forecast_label: str = ""                             # e.g. "Forecast (Holt-Winters)"
+    generated: str | None = None                         # localised timestamp; defaults to now
     categories: pd.Series | None = None
     category_label: str = ""
     labels: dict = field(default_factory=dict)            # translated section titles
@@ -52,6 +55,7 @@ DEFAULT_LABELS = {
     "kpis": "Key figures", "findings": "Findings", "charts": "Charts", "filters": "Filters",
     "no_filters": "None (all data)", "generated": "Generated", "page": "Page", "of": "of",
     "trend": "{metric} over time", "top": "Top {category}", "forecast": "Forecast",
+    "incomplete": "Incomplete period",
 }
 
 
@@ -83,18 +87,19 @@ def _clean_axes(ax, grid_axis="y"):
     (ax.yaxis if grid_axis == "y" else ax.xaxis).set_major_formatter(FuncFormatter(_short))
 
 
-def render_trend_png(series: pd.Series, path: str, forecast=None, partial_last=False) -> None:
+def render_trend_png(series: pd.Series, path: str, forecast=None, partial_last=False,
+                     forecast_label: str = "Forecast", partial_label: str = "Incomplete period") -> None:
     plt = _matplotlib()
     fig, ax = plt.subplots(figsize=(9, 3.2), dpi=160)
     ax.plot(series.index, series.values, color=HEX["accent"], linewidth=2)
     ax.fill_between(series.index, series.values, color=HEX["accent"], alpha=0.08)
     if partial_last and len(series):
         ax.scatter([series.index[-1]], [series.values[-1]], s=40, facecolor="white",
-                   edgecolor=HEX["accent"], linewidth=1.5, zorder=3, label="Incomplete period")
+                   edgecolor=HEX["accent"], linewidth=1.5, zorder=3, label=partial_label)
     if forecast is not None:
         idx = forecast.values.index
         ax.plot([series.index[-1], *idx], [series.values[-1], *forecast.values.values],
-                color=HEX["accent"], linewidth=2, linestyle="--", label=f"Forecast ({forecast.method})")
+                color=HEX["accent"], linewidth=2, linestyle="--", label=forecast_label)
         if forecast.lower is not None:
             ax.fill_between(idx, forecast.lower.values, forecast.upper.values, color=HEX["accent"], alpha=0.12)
     if partial_last or forecast is not None:
@@ -172,7 +177,7 @@ class _Report:
         meta = [d.source_label]
         if d.date_span:
             meta.append(d.date_span)
-        meta.append(f"{self.lb['generated']} {datetime.now():%d %b %Y %H:%M}")
+        meta.append(f"{self.lb['generated']} {d.generated or datetime.now().strftime('%d %b %Y %H:%M')}")
         pdf.cell(0, 6, "  ·  ".join(meta))
         pdf.set_xy(16, 52)
         pdf.set_text_color(*INK_2)
@@ -307,11 +312,13 @@ class _Report:
         self.insight_cards()
         if d.trend is not None and len(d.trend) > 1:
             self.chart(lb["trend"].format(metric=d.trend_label), render_trend_png, d.trend,
-                       partial_last=d.partial_last)
+                       partial_last=d.partial_last, partial_label=lb["incomplete"])
         if d.categories is not None and len(d.categories) > 0:
             self.chart(lb["top"].format(category=d.category_label), render_bars_png, d.categories)
-        if d.forecast is not None and d.trend is not None:
-            self.chart(f"{lb['forecast']}: {d.forecast.method}", render_trend_png, d.trend, forecast=d.forecast)
+        history = d.forecast_history if d.forecast_history is not None else d.trend
+        if d.forecast is not None and history is not None:
+            label = d.forecast_label or f"{lb['forecast']} ({d.forecast.method})"
+            self.chart(label, render_trend_png, history, forecast=d.forecast, forecast_label=label)
         return bytes(self.pdf.output()), self.warnings
 
 

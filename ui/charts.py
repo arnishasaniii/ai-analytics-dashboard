@@ -7,6 +7,7 @@ import plotly.graph_objects as go
 
 from core.analysis import OTHER_LABEL, top_n_with_other
 from ui import theme
+from ui.i18n import t
 
 MAX_SERIES = 7          # categorical slots used before folding into "Other"
 PIE_MAX_SLICES = 6
@@ -25,28 +26,29 @@ def trend(series: pd.Series, label: str, *, moving_avg: int | None = None, parti
                              fillcolor="rgba(42,120,214,0.08)"))
     if moving_avg and len(series) >= moving_avg:
         ma = series.rolling(moving_avg, min_periods=1).mean()
-        fig.add_trace(go.Scatter(x=ma.index, y=ma.values, mode="lines", name=f"{moving_avg}-period average",
+        fig.add_trace(go.Scatter(x=ma.index, y=ma.values, mode="lines", name=t("ch_ma", n=moving_avg),
                                  line=dict(color=theme.INK_2, width=1.5, dash="dot")))
     if partial_last and len(series):
         fig.add_trace(go.Scatter(x=[series.index[-1]], y=[series.values[-1]], mode="markers",
-                                 name="Incomplete period", marker=dict(size=10, color=theme.SURFACE,
+                                 name=t("ch_incomplete"), marker=dict(size=10, color=theme.SURFACE,
                                                                        line=dict(color=theme.ACCENT, width=2))))
     if anomalies is not None and len(anomalies):
-        fig.add_trace(go.Scatter(x=anomalies.index, y=anomalies["value"], mode="markers", name="Anomaly",
+        fig.add_trace(go.Scatter(x=anomalies.index, y=anomalies["value"], mode="markers", name=t("ch_anomaly"),
                                  marker=dict(size=11, color=theme.BAD, symbol="diamond",
                                              line=dict(color=theme.SURFACE, width=2)),
                                  customdata=anomalies["expected"],
-                                 hovertemplate="%{x|%d %b %Y}<br>Actual %{y:,.0f}<br>Expected ≈ %{customdata:,.0f}<extra>Anomaly</extra>"))
+                                 hovertemplate="%{x|%d %b %Y}<br>" + t("ch_actual") + " %{y:,.0f}<br>" + t("ch_expected")
+                                 + " ≈ %{customdata:,.0f}<extra></extra>"))
     if forecast is not None:
         idx = forecast.values.index
         if forecast.lower is not None:
             fig.add_trace(go.Scatter(x=list(idx) + list(idx[::-1]),
                                      y=list(forecast.upper.values) + list(forecast.lower.values[::-1]),
                                      mode="lines", fill="toself", fillcolor="rgba(42,120,214,0.12)", line=dict(width=0),
-                                     name="95% range", hoverinfo="skip"))
+                                     name=t("ch_band"), hoverinfo="skip"))
         bridge_x = [series.index[-1], *idx]
         bridge_y = [series.values[-1], *forecast.values.values]
-        fig.add_trace(go.Scatter(x=bridge_x, y=bridge_y, mode="lines", name=f"Forecast ({forecast.method})",
+        fig.add_trace(go.Scatter(x=bridge_x, y=bridge_y, mode="lines", name=t("ch_forecast", method=t("m_" + forecast.method)),
                                  line=dict(color=theme.ACCENT, width=2, dash="dash")))
     fig.update_layout(title=title, hovermode="x unified", showlegend=len(fig.data) > 1)
     return theme.style(fig, height)

@@ -246,33 +246,54 @@ def _resolve_sort_key(by: str, columns, metric_cols: list, time_col: str | None)
     return same_source[0] if same_source else metric_cols[0]
 
 
-def describe_plan(plan: dict) -> list:
-    """Plain-English steps, shown under 'Show calculation'."""
+STEP_TEXT = {
+    "en": {
+        "filter": "Keep rows where `{col}` {op} {value}", "bucket": "Bucket `{col}` by {freq}",
+        "group": "Group by {cols}", "compute": "Compute {metrics}", "count": "count of rows",
+        "metric": "{agg} of `{col}`", "share_of_total": "Convert to % share of total",
+        "pct_change": "Compute % change vs previous period", "cumulative": "Compute running total",
+        "sort": "Sort by `{by}` ({direction})", "asc": "ascending", "desc": "descending",
+        "top": "Keep the top {n} rows",
+    },
+    "sq": {
+        "filter": "Mbaj rreshtat ku `{col}` {op} {value}", "bucket": "Grupo `{col}` sipas {freq}",
+        "group": "Grupo sipas {cols}", "compute": "Llogarit {metrics}", "count": "numrin e rreshtave",
+        "metric": "{agg} të `{col}`", "share_of_total": "Kthe në % të totalit",
+        "pct_change": "Llogarit ndryshimin % nga periudha e mëparshme", "cumulative": "Llogarit totalin kumulativ",
+        "sort": "Rendit sipas `{by}` ({direction})", "asc": "në rritje", "desc": "në zbritje",
+        "top": "Mbaj {n} rreshtat e parë",
+    },
+}
+
+
+def describe_plan(plan: dict, lang: str = "en") -> list:
+    """Plain-language steps, shown under 'Show calculation'."""
     if not plan.get("answerable", True):
         return []
+    tx = STEP_TEXT.get(lang, STEP_TEXT["en"])
     steps = []
     for f in plan.get("filters", []):
-        steps.append(f"Keep rows where `{f['column']}` {f['op'].replace('_', ' ')} {json.dumps(f['value'], default=str)}")
+        steps.append(tx["filter"].format(col=f["column"], op=f["op"].replace("_", " "),
+                                         value=json.dumps(f["value"], default=str, ensure_ascii=False)))
     if plan.get("time_bucket"):
         tb = plan["time_bucket"]
-        steps.append(f"Bucket `{tb['column']}` by {tb['freq']}")
+        steps.append(tx["bucket"].format(col=tb["column"], freq=tb["freq"]))
     if plan.get("groupby"):
-        steps.append("Group by " + ", ".join(f"`{g}`" for g in plan["groupby"]))
-    metrics = ", ".join("count of rows" if m["column"] == "*" else f"{m['agg']} of `{m['column']}`"
+        steps.append(tx["group"].format(cols=", ".join(f"`{g}`" for g in plan["groupby"])))
+    metrics = ", ".join(tx["count"] if m["column"] == "*" else tx["metric"].format(agg=m["agg"], col=m["column"])
                         for m in plan.get("metrics", []))
-    steps.append(f"Compute {metrics}")
+    steps.append(tx["compute"].format(metrics=metrics))
     if plan.get("post"):
-        steps.append({"share_of_total": "Convert to % share of total",
-                      "pct_change": "Compute % change vs previous period",
-                      "cumulative": "Compute running total"}[plan["post"]])
+        steps.append(tx[plan["post"]])
     if plan.get("sort"):
-        steps.append(f"Sort by `{plan['sort']['by']}` ({'ascending' if plan['sort']['ascending'] else 'descending'})")
+        steps.append(tx["sort"].format(by=plan["sort"]["by"],
+                                       direction=tx["asc"] if plan["sort"]["ascending"] else tx["desc"]))
     if plan.get("top_n"):
-        steps.append(f"Keep the top {plan['top_n']} rows")
+        steps.append(tx["top"].format(n=plan["top_n"]))
     return steps
 
 
-def execute_plan(plan: dict, df: pd.DataFrame) -> PlanResult:
+def execute_plan(plan: dict, df: pd.DataFrame, lang: str = "en") -> PlanResult:
     """Run a *validated* plan against df using pandas only."""
     plan = validate_plan(plan, df)
     if not plan["answerable"]:
@@ -340,7 +361,7 @@ def execute_plan(plan: dict, df: pd.DataFrame) -> PlanResult:
             result = result.head(plan["top_n"])
         result = result.reset_index(drop=True)
 
-    return PlanResult(result=result, steps=describe_plan(plan), rows_used=len(work))
+    return PlanResult(result=result, steps=describe_plan(plan, lang), rows_used=len(work))
 
 
 def summarize_result(result, max_rows: int = 20) -> str:

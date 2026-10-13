@@ -10104,23 +10104,23 @@ Date,Account,Region,Product,Campaign,Units,Revenue (€),Stock Allocation
 2025-12-22,Gjilan Corner,Gjilan,Cola 1.5L,Winter Bundle,20,39.35,21
 2025-12-22,Gjilan Corner,Gjilan,Orange 0.5L,Winter Bundle,21,17.5,32
 2025-12-22,Gjilan Corner,Gjilan,Iced Tea 0.5L,Winter Bundle,41,39.88,48
-2025-12-23,Arbëria Market,Prishtinë,Orange 0.5L,Winter Bundle,195,170.79,114
-2025-12-23,Arbëria Market,Prishtinë,Water 1.5L,Winter Bundle,88,38.06,50
-2025-12-23,Dardania Fresh,Prishtinë,Orange 0.5L,Winter Bundle,133,111.18,71
-2025-12-23,Dardania Fresh,Prishtinë,Water 1.5L,Winter Bundle,172,78.16,79
-2025-12-23,Iliria Retail,Prizren,Cola 0.5L,Winter Bundle,130,119.94,54
-2025-12-23,Rugova Mini,Pejë,Cola 1.5L,Winter Bundle,42,80.34,15
-2025-12-23,Rugova Mini,Pejë,Orange 0.5L,Winter Bundle,83,70.23,28
-2025-12-23,Gjakova City,Gjakovë,Water 1.5L,Winter Bundle,107,46.64,57
-2025-12-23,Gjakova City,Gjakovë,Iced Tea 0.5L,Winter Bundle,26,24.91,11
-2025-12-23,Mitrovica Center,Mitrovicë,Cola 0.5L,Winter Bundle,78,67.6,43
-2025-12-23,Mitrovica Center,Mitrovicë,Iced Tea 0.5L,Winter Bundle,120,112.16,64
-2025-12-23,Ferizaj Express,Ferizaj,Cola 0.5L,Winter Bundle,49,45.08,29
-2025-12-23,Ferizaj Express,Ferizaj,Cola 1.5L,Winter Bundle,120,230.59,68
-2025-12-23,Ferizaj Express,Ferizaj,Iced Tea 0.5L,Winter Bundle,81,79.07,36
-2025-12-23,Gjilan Corner,Gjilan,Cola 1.5L,Winter Bundle,23,44.02,11
-2025-12-23,Gjilan Corner,Gjilan,Orange 0.5L,Winter Bundle,68,58.21,41
-2025-12-23,Gjilan Corner,Gjilan,Water 1.5L,Winter Bundle,73,32.06,36
+2025-12-23,Arbëria Market,Prishtinë,Orange 0.5L,Winter Bundle,300,262.76,114
+2025-12-23,Arbëria Market,Prishtinë,Water 1.5L,Winter Bundle,136,58.56,50
+2025-12-23,Dardania Fresh,Prishtinë,Orange 0.5L,Winter Bundle,204,171.04,71
+2025-12-23,Dardania Fresh,Prishtinë,Water 1.5L,Winter Bundle,264,120.24,79
+2025-12-23,Iliria Retail,Prizren,Cola 0.5L,Winter Bundle,200,184.52,54
+2025-12-23,Rugova Mini,Pejë,Cola 1.5L,Winter Bundle,64,123.6,15
+2025-12-23,Rugova Mini,Pejë,Orange 0.5L,Winter Bundle,128,108.04,28
+2025-12-23,Gjakova City,Gjakovë,Water 1.5L,Winter Bundle,164,71.76,57
+2025-12-23,Gjakova City,Gjakovë,Iced Tea 0.5L,Winter Bundle,40,38.32,11
+2025-12-23,Mitrovica Center,Mitrovicë,Cola 0.5L,Winter Bundle,120,104.0,43
+2025-12-23,Mitrovica Center,Mitrovicë,Iced Tea 0.5L,Winter Bundle,184,172.56,64
+2025-12-23,Ferizaj Express,Ferizaj,Cola 0.5L,Winter Bundle,76,69.36,29
+2025-12-23,Ferizaj Express,Ferizaj,Cola 1.5L,Winter Bundle,184,354.76,68
+2025-12-23,Ferizaj Express,Ferizaj,Iced Tea 0.5L,Winter Bundle,124,121.64,36
+2025-12-23,Gjilan Corner,Gjilan,Cola 1.5L,Winter Bundle,36,67.72,11
+2025-12-23,Gjilan Corner,Gjilan,Orange 0.5L,Winter Bundle,104,89.56,41
+2025-12-23,Gjilan Corner,Gjilan,Water 1.5L,Winter Bundle,112,49.32,36
 2025-12-24,Arbëria Market,Prishtinë,Orange 0.5L,Winter Bundle,38,32.94,42
 2025-12-24,Arbëria Market,Prishtinë,Iced Tea 0.5L,Winter Bundle,81,74.5,84
 2025-12-24,Dardania Fresh,Prishtinë,Cola 0.5L,Winter Bundle,56,49.95,56
@@ -13248,154 +13248,154 @@ Date,Account,Region,Product,Campaign,Units,Revenue (€),Stock Allocation
 2026-05-10,Gjilan Corner,Gjilan,Orange 0.5L,No campaign,43,37.59,55
 2026-05-10,Gjilan Corner,Gjilan,Water 1.5L,No campaign,68,29.74,88
 2026-05-10,Gjilan Corner,Gjilan,Iced Tea 0.5L,No campaign,66,65.1,103
-2026-05-11,Arbëria Market,Prishtinë,Cola 1.5L,No campaign,119,226.67,124
-2026-05-11,Arbëria Market,Prishtinë,Iced Tea 0.5L,No campaign,87,85.77,88
-2026-05-11,Dardania Fresh,Prishtinë,Cola 0.5L,No campaign,97,90.49,127
-2026-05-11,Dardania Fresh,Prishtinë,Water 1.5L,No campaign,204,91.32,226
-2026-05-11,Dardania Fresh,Prishtinë,Iced Tea 0.5L,No campaign,75,73.78,92
-2026-05-11,Iliria Retail,Prizren,Cola 0.5L,No campaign,124,112.18,137
-2026-05-11,Iliria Retail,Prizren,Orange 0.5L,No campaign,82,67.62,100
-2026-05-11,Iliria Retail,Prizren,Water 1.5L,No campaign,69,30.14,89
-2026-05-11,Iliria Retail,Prizren,Iced Tea 0.5L,No campaign,43,41.49,64
-2026-05-11,Kalaja Store,Prizren,Cola 0.5L,No campaign,34,30.57,50
-2026-05-11,Kalaja Store,Prizren,Cola 1.5L,No campaign,24,45.62,32
-2026-05-11,Kalaja Store,Prizren,Orange 0.5L,No campaign,53,44.03,59
-2026-05-11,Kalaja Store,Prizren,Water 1.5L,No campaign,48,21.06,60
-2026-05-11,Drini Hypermarket,Pejë,Orange 0.5L,No campaign,152,122.8,214
-2026-05-11,Drini Hypermarket,Pejë,Water 1.5L,No campaign,55,23.89,78
-2026-05-11,Drini Hypermarket,Pejë,Iced Tea 0.5L,No campaign,109,104.36,161
-2026-05-11,Rugova Mini,Pejë,Iced Tea 0.5L,No campaign,39,38.49,34
-2026-05-11,Gjakova City,Gjakovë,Orange 0.5L,No campaign,37,32.74,51
-2026-05-11,Gjakova City,Gjakovë,Iced Tea 0.5L,No campaign,53,48.68,63
-2026-05-11,Mitrovica Center,Mitrovicë,Cola 0.5L,No campaign,36,31.37,39
-2026-05-11,Mitrovica Center,Mitrovicë,Water 1.5L,No campaign,48,21.41,54
-2026-05-11,Mitrovica Center,Mitrovicë,Iced Tea 0.5L,No campaign,64,62.08,83
-2026-05-11,Ferizaj Express,Ferizaj,Cola 0.5L,No campaign,55,48.73,61
-2026-05-11,Gjilan Corner,Gjilan,Cola 1.5L,No campaign,59,115.16,87
-2026-05-11,Gjilan Corner,Gjilan,Water 1.5L,No campaign,49,22.58,65
-2026-05-12,Arbëria Market,Prishtinë,Cola 0.5L,No campaign,154,132.46,211
-2026-05-12,Arbëria Market,Prishtinë,Iced Tea 0.5L,No campaign,103,102.73,153
-2026-05-12,Dardania Fresh,Prishtinë,Cola 0.5L,No campaign,172,159.9,197
-2026-05-12,Dardania Fresh,Prishtinë,Cola 1.5L,No campaign,137,258.5,183
-2026-05-12,Dardania Fresh,Prishtinë,Orange 0.5L,No campaign,126,112.2,161
-2026-05-12,Dardania Fresh,Prishtinë,Water 1.5L,No campaign,113,53.23,152
-2026-05-12,Dardania Fresh,Prishtinë,Iced Tea 0.5L,No campaign,73,67.65,97
-2026-05-12,Iliria Retail,Prizren,Cola 1.5L,No campaign,52,97.96,63
-2026-05-12,Iliria Retail,Prizren,Water 1.5L,No campaign,94,44.17,94
-2026-05-12,Kalaja Store,Prizren,Cola 1.5L,No campaign,28,55.12,31
-2026-05-12,Kalaja Store,Prizren,Water 1.5L,No campaign,39,17.77,43
-2026-05-12,Kalaja Store,Prizren,Iced Tea 0.5L,No campaign,43,41.26,55
-2026-05-12,Drini Hypermarket,Pejë,Cola 0.5L,No campaign,132,118.83,174
-2026-05-12,Rugova Mini,Pejë,Cola 0.5L,No campaign,38,32.97,35
-2026-05-12,Rugova Mini,Pejë,Orange 0.5L,No campaign,34,28.16,32
-2026-05-12,Rugova Mini,Pejë,Iced Tea 0.5L,No campaign,22,20.3,19
-2026-05-12,Gjakova City,Gjakovë,Orange 0.5L,No campaign,98,82.27,107
-2026-05-12,Mitrovica Center,Mitrovicë,Cola 1.5L,No campaign,34,64.83,37
-2026-05-12,Mitrovica Center,Mitrovicë,Orange 0.5L,No campaign,55,45.68,74
-2026-05-12,Mitrovica Center,Mitrovicë,Water 1.5L,No campaign,43,19.0,55
-2026-05-12,Ferizaj Express,Ferizaj,Water 1.5L,No campaign,49,21.42,72
-2026-05-12,Gjilan Corner,Gjilan,Cola 1.5L,No campaign,50,93.17,61
-2026-05-13,Arbëria Market,Prishtinë,Orange 0.5L,No campaign,110,93.89,151
-2026-05-13,Arbëria Market,Prishtinë,Iced Tea 0.5L,No campaign,115,105.07,116
-2026-05-13,Dardania Fresh,Prishtinë,Cola 0.5L,No campaign,155,143.83,163
-2026-05-13,Dardania Fresh,Prishtinë,Water 1.5L,No campaign,115,52.53,174
-2026-05-13,Dardania Fresh,Prishtinë,Iced Tea 0.5L,No campaign,127,125.8,153
-2026-05-13,Iliria Retail,Prizren,Water 1.5L,No campaign,53,23.4,82
-2026-05-13,Kalaja Store,Prizren,Orange 0.5L,No campaign,17,14.24,18
-2026-05-13,Kalaja Store,Prizren,Iced Tea 0.5L,No campaign,38,36.69,48
-2026-05-13,Drini Hypermarket,Pejë,Iced Tea 0.5L,No campaign,123,118.36,185
-2026-05-13,Rugova Mini,Pejë,Cola 0.5L,No campaign,39,34.42,35
-2026-05-13,Rugova Mini,Pejë,Iced Tea 0.5L,No campaign,25,24.09,22
-2026-05-13,Gjakova City,Gjakovë,Orange 0.5L,No campaign,79,66.17,100
-2026-05-13,Gjakova City,Gjakovë,Iced Tea 0.5L,No campaign,38,35.58,41
-2026-05-13,Ferizaj Express,Ferizaj,Cola 1.5L,No campaign,65,127.9,92
-2026-05-13,Ferizaj Express,Ferizaj,Orange 0.5L,No campaign,28,24.84,31
-2026-05-13,Gjilan Corner,Gjilan,Orange 0.5L,No campaign,59,52.29,79
-2026-05-14,Arbëria Market,Prishtinë,Cola 1.5L,No campaign,116,217.05,158
-2026-05-14,Arbëria Market,Prishtinë,Orange 0.5L,No campaign,166,142.89,233
-2026-05-14,Dardania Fresh,Prishtinë,Cola 1.5L,No campaign,78,150.65,122
-2026-05-14,Dardania Fresh,Prishtinë,Orange 0.5L,No campaign,107,86.52,146
-2026-05-14,Iliria Retail,Prizren,Cola 0.5L,No campaign,103,96.14,132
-2026-05-14,Kalaja Store,Prizren,Cola 1.5L,No campaign,25,49.79,29
-2026-05-14,Kalaja Store,Prizren,Orange 0.5L,No campaign,57,47.95,71
-2026-05-14,Kalaja Store,Prizren,Water 1.5L,No campaign,27,11.57,38
-2026-05-14,Drini Hypermarket,Pejë,Cola 0.5L,No campaign,96,87.56,135
-2026-05-14,Rugova Mini,Pejë,Water 1.5L,No campaign,50,22.6,48
-2026-05-14,Gjakova City,Gjakovë,Iced Tea 0.5L,No campaign,70,65.37,75
-2026-05-14,Mitrovica Center,Mitrovicë,Orange 0.5L,No campaign,50,43.29,51
-2026-05-14,Mitrovica Center,Mitrovicë,Water 1.5L,No campaign,38,16.72,48
-2026-05-14,Gjilan Corner,Gjilan,Orange 0.5L,No campaign,40,32.41,46
-2026-05-14,Gjilan Corner,Gjilan,Water 1.5L,No campaign,73,33.75,100
-2026-05-15,Arbëria Market,Prishtinë,Cola 1.5L,No campaign,72,138.61,101
-2026-05-15,Arbëria Market,Prishtinë,Water 1.5L,No campaign,125,56.74,186
-2026-05-15,Arbëria Market,Prishtinë,Iced Tea 0.5L,No campaign,225,219.79,316
-2026-05-15,Dardania Fresh,Prishtinë,Water 1.5L,No campaign,234,108.96,349
-2026-05-15,Dardania Fresh,Prishtinë,Iced Tea 0.5L,No campaign,78,73.08,95
-2026-05-15,Iliria Retail,Prizren,Cola 0.5L,No campaign,133,125.57,182
-2026-05-15,Iliria Retail,Prizren,Cola 1.5L,No campaign,186,363.65,203
-2026-05-15,Iliria Retail,Prizren,Water 1.5L,No campaign,126,54.0,130
-2026-05-15,Iliria Retail,Prizren,Iced Tea 0.5L,No campaign,128,125.48,150
-2026-05-15,Kalaja Store,Prizren,Cola 0.5L,No campaign,71,64.39,96
-2026-05-15,Drini Hypermarket,Pejë,Cola 1.5L,No campaign,96,190.94,148
-2026-05-15,Drini Hypermarket,Pejë,Water 1.5L,No campaign,93,43.35,131
-2026-05-15,Rugova Mini,Pejë,Cola 0.5L,No campaign,42,38.96,40
-2026-05-15,Rugova Mini,Pejë,Cola 1.5L,No campaign,43,84.63,41
-2026-05-15,Rugova Mini,Pejë,Orange 0.5L,No campaign,58,51.63,56
-2026-05-15,Rugova Mini,Pejë,Iced Tea 0.5L,No campaign,42,40.1,40
-2026-05-15,Gjakova City,Gjakovë,Cola 1.5L,No campaign,98,193.63,134
-2026-05-15,Gjakova City,Gjakovë,Water 1.5L,No campaign,122,55.72,173
-2026-05-15,Gjakova City,Gjakovë,Iced Tea 0.5L,No campaign,93,90.6,124
-2026-05-15,Mitrovica Center,Mitrovicë,Cola 0.5L,No campaign,77,66.92,111
-2026-05-15,Mitrovica Center,Mitrovicë,Orange 0.5L,No campaign,57,50.81,65
-2026-05-15,Mitrovica Center,Mitrovicë,Iced Tea 0.5L,No campaign,30,29.09,42
-2026-05-15,Ferizaj Express,Ferizaj,Cola 1.5L,No campaign,85,164.82,116
-2026-05-15,Ferizaj Express,Ferizaj,Water 1.5L,No campaign,48,20.8,53
-2026-05-15,Gjilan Corner,Gjilan,Cola 0.5L,No campaign,23,19.78,34
-2026-05-15,Gjilan Corner,Gjilan,Cola 1.5L,No campaign,60,117.71,87
-2026-05-15,Gjilan Corner,Gjilan,Water 1.5L,No campaign,48,21.61,58
-2026-05-16,Arbëria Market,Prishtinë,Water 1.5L,No campaign,202,93.97,293
-2026-05-16,Dardania Fresh,Prishtinë,Cola 1.5L,No campaign,154,299.71,186
-2026-05-16,Dardania Fresh,Prishtinë,Water 1.5L,No campaign,134,59.4,168
-2026-05-16,Iliria Retail,Prizren,Cola 0.5L,No campaign,95,88.52,138
-2026-05-16,Iliria Retail,Prizren,Cola 1.5L,No campaign,165,315.98,248
-2026-05-16,Iliria Retail,Prizren,Orange 0.5L,No campaign,126,106.36,162
-2026-05-16,Kalaja Store,Prizren,Iced Tea 0.5L,No campaign,40,37.97,59
-2026-05-16,Drini Hypermarket,Pejë,Cola 0.5L,No campaign,119,110.64,120
-2026-05-16,Drini Hypermarket,Pejë,Water 1.5L,No campaign,51,22.28,70
-2026-05-16,Drini Hypermarket,Pejë,Iced Tea 0.5L,No campaign,136,126.57,209
-2026-05-16,Rugova Mini,Pejë,Cola 1.5L,No campaign,10,19.83,8
-2026-05-16,Rugova Mini,Pejë,Water 1.5L,No campaign,40,18.1,37
-2026-05-16,Gjakova City,Gjakovë,Orange 0.5L,No campaign,89,73.58,101
-2026-05-16,Mitrovica Center,Mitrovicë,Orange 0.5L,No campaign,54,44.76,70
-2026-05-16,Mitrovica Center,Mitrovicë,Iced Tea 0.5L,No campaign,51,47.93,54
-2026-05-16,Ferizaj Express,Ferizaj,Cola 1.5L,No campaign,37,68.16,50
-2026-05-16,Ferizaj Express,Ferizaj,Orange 0.5L,No campaign,117,95.91,156
-2026-05-16,Ferizaj Express,Ferizaj,Water 1.5L,No campaign,61,28.74,72
-2026-05-16,Gjilan Corner,Gjilan,Cola 0.5L,No campaign,37,34.45,41
-2026-05-16,Gjilan Corner,Gjilan,Cola 1.5L,No campaign,75,136.3,114
-2026-05-16,Gjilan Corner,Gjilan,Water 1.5L,No campaign,66,30.22,74
-2026-05-17,Arbëria Market,Prishtinë,Cola 0.5L,No campaign,104,93.66,113
-2026-05-17,Arbëria Market,Prishtinë,Iced Tea 0.5L,No campaign,68,66.16,94
-2026-05-17,Dardania Fresh,Prishtinë,Cola 0.5L,No campaign,130,120.29,144
-2026-05-17,Dardania Fresh,Prishtinë,Cola 1.5L,No campaign,240,470.47,286
-2026-05-17,Dardania Fresh,Prishtinë,Water 1.5L,No campaign,180,80.58,224
-2026-05-17,Iliria Retail,Prizren,Cola 0.5L,No campaign,132,124.28,185
-2026-05-17,Iliria Retail,Prizren,Cola 1.5L,No campaign,111,214.75,165
-2026-05-17,Iliria Retail,Prizren,Orange 0.5L,No campaign,213,174.82,254
-2026-05-17,Iliria Retail,Prizren,Water 1.5L,No campaign,72,33.58,105
-2026-05-17,Kalaja Store,Prizren,Cola 0.5L,No campaign,59,53.92,83
-2026-05-17,Kalaja Store,Prizren,Water 1.5L,No campaign,49,20.98,76
-2026-05-17,Drini Hypermarket,Pejë,Cola 0.5L,No campaign,119,106.36,169
-2026-05-17,Drini Hypermarket,Pejë,Orange 0.5L,No campaign,95,80.97,142
-2026-05-17,Rugova Mini,Pejë,Orange 0.5L,No campaign,65,56.61,60
-2026-05-17,Rugova Mini,Pejë,Iced Tea 0.5L,No campaign,44,42.8,38
-2026-05-17,Gjakova City,Gjakovë,Water 1.5L,No campaign,94,40.51,104
-2026-05-17,Mitrovica Center,Mitrovicë,Orange 0.5L,No campaign,64,54.69,91
-2026-05-17,Ferizaj Express,Ferizaj,Water 1.5L,No campaign,39,17.19,59
-2026-05-17,Ferizaj Express,Ferizaj,Iced Tea 0.5L,No campaign,98,90.05,142
-2026-05-17,Gjilan Corner,Gjilan,Cola 0.5L,No campaign,42,36.51,55
-2026-05-17,Gjilan Corner,Gjilan,Orange 0.5L,No campaign,36,30.52,36
-2026-05-17,Gjilan Corner,Gjilan,Iced Tea 0.5L,No campaign,68,66.87,70
+2026-05-11,Arbëria Market,Prishtinë,Cola 1.5L,No campaign,42,79.33,124
+2026-05-11,Arbëria Market,Prishtinë,Iced Tea 0.5L,No campaign,30,30.02,88
+2026-05-11,Dardania Fresh,Prishtinë,Cola 0.5L,No campaign,34,31.67,127
+2026-05-11,Dardania Fresh,Prishtinë,Water 1.5L,No campaign,71,31.96,226
+2026-05-11,Dardania Fresh,Prishtinë,Iced Tea 0.5L,No campaign,26,25.82,92
+2026-05-11,Iliria Retail,Prizren,Cola 0.5L,No campaign,43,39.26,137
+2026-05-11,Iliria Retail,Prizren,Orange 0.5L,No campaign,29,23.67,100
+2026-05-11,Iliria Retail,Prizren,Water 1.5L,No campaign,24,10.55,89
+2026-05-11,Iliria Retail,Prizren,Iced Tea 0.5L,No campaign,15,14.52,64
+2026-05-11,Kalaja Store,Prizren,Cola 0.5L,No campaign,12,10.7,50
+2026-05-11,Kalaja Store,Prizren,Cola 1.5L,No campaign,8,15.97,32
+2026-05-11,Kalaja Store,Prizren,Orange 0.5L,No campaign,19,15.41,59
+2026-05-11,Kalaja Store,Prizren,Water 1.5L,No campaign,17,7.37,60
+2026-05-11,Drini Hypermarket,Pejë,Orange 0.5L,No campaign,53,42.98,214
+2026-05-11,Drini Hypermarket,Pejë,Water 1.5L,No campaign,19,8.36,78
+2026-05-11,Drini Hypermarket,Pejë,Iced Tea 0.5L,No campaign,38,36.53,161
+2026-05-11,Rugova Mini,Pejë,Iced Tea 0.5L,No campaign,14,13.47,34
+2026-05-11,Gjakova City,Gjakovë,Orange 0.5L,No campaign,13,11.46,51
+2026-05-11,Gjakova City,Gjakovë,Iced Tea 0.5L,No campaign,19,17.04,63
+2026-05-11,Mitrovica Center,Mitrovicë,Cola 0.5L,No campaign,13,10.98,39
+2026-05-11,Mitrovica Center,Mitrovicë,Water 1.5L,No campaign,17,7.49,54
+2026-05-11,Mitrovica Center,Mitrovicë,Iced Tea 0.5L,No campaign,22,21.73,83
+2026-05-11,Ferizaj Express,Ferizaj,Cola 0.5L,No campaign,19,17.06,61
+2026-05-11,Gjilan Corner,Gjilan,Cola 1.5L,No campaign,21,40.31,87
+2026-05-11,Gjilan Corner,Gjilan,Water 1.5L,No campaign,17,7.9,65
+2026-05-12,Arbëria Market,Prishtinë,Cola 0.5L,No campaign,54,46.36,211
+2026-05-12,Arbëria Market,Prishtinë,Iced Tea 0.5L,No campaign,36,35.96,153
+2026-05-12,Dardania Fresh,Prishtinë,Cola 0.5L,No campaign,60,55.96,197
+2026-05-12,Dardania Fresh,Prishtinë,Cola 1.5L,No campaign,48,90.48,183
+2026-05-12,Dardania Fresh,Prishtinë,Orange 0.5L,No campaign,44,39.27,161
+2026-05-12,Dardania Fresh,Prishtinë,Water 1.5L,No campaign,40,18.63,152
+2026-05-12,Dardania Fresh,Prishtinë,Iced Tea 0.5L,No campaign,26,23.68,97
+2026-05-12,Iliria Retail,Prizren,Cola 1.5L,No campaign,18,34.29,63
+2026-05-12,Iliria Retail,Prizren,Water 1.5L,No campaign,33,15.46,94
+2026-05-12,Kalaja Store,Prizren,Cola 1.5L,No campaign,10,19.29,31
+2026-05-12,Kalaja Store,Prizren,Water 1.5L,No campaign,14,6.22,43
+2026-05-12,Kalaja Store,Prizren,Iced Tea 0.5L,No campaign,15,14.44,55
+2026-05-12,Drini Hypermarket,Pejë,Cola 0.5L,No campaign,46,41.59,174
+2026-05-12,Rugova Mini,Pejë,Cola 0.5L,No campaign,13,11.54,35
+2026-05-12,Rugova Mini,Pejë,Orange 0.5L,No campaign,12,9.86,32
+2026-05-12,Rugova Mini,Pejë,Iced Tea 0.5L,No campaign,8,7.1,19
+2026-05-12,Gjakova City,Gjakovë,Orange 0.5L,No campaign,34,28.79,107
+2026-05-12,Mitrovica Center,Mitrovicë,Cola 1.5L,No campaign,12,22.69,37
+2026-05-12,Mitrovica Center,Mitrovicë,Orange 0.5L,No campaign,19,15.99,74
+2026-05-12,Mitrovica Center,Mitrovicë,Water 1.5L,No campaign,15,6.65,55
+2026-05-12,Ferizaj Express,Ferizaj,Water 1.5L,No campaign,17,7.5,72
+2026-05-12,Gjilan Corner,Gjilan,Cola 1.5L,No campaign,18,32.61,61
+2026-05-13,Arbëria Market,Prishtinë,Orange 0.5L,No campaign,38,32.86,151
+2026-05-13,Arbëria Market,Prishtinë,Iced Tea 0.5L,No campaign,40,36.77,116
+2026-05-13,Dardania Fresh,Prishtinë,Cola 0.5L,No campaign,54,50.34,163
+2026-05-13,Dardania Fresh,Prishtinë,Water 1.5L,No campaign,40,18.39,174
+2026-05-13,Dardania Fresh,Prishtinë,Iced Tea 0.5L,No campaign,44,44.03,153
+2026-05-13,Iliria Retail,Prizren,Water 1.5L,No campaign,19,8.19,82
+2026-05-13,Kalaja Store,Prizren,Orange 0.5L,No campaign,6,4.98,18
+2026-05-13,Kalaja Store,Prizren,Iced Tea 0.5L,No campaign,13,12.84,48
+2026-05-13,Drini Hypermarket,Pejë,Iced Tea 0.5L,No campaign,43,41.43,185
+2026-05-13,Rugova Mini,Pejë,Cola 0.5L,No campaign,14,12.05,35
+2026-05-13,Rugova Mini,Pejë,Iced Tea 0.5L,No campaign,9,8.43,22
+2026-05-13,Gjakova City,Gjakovë,Orange 0.5L,No campaign,28,23.16,100
+2026-05-13,Gjakova City,Gjakovë,Iced Tea 0.5L,No campaign,13,12.45,41
+2026-05-13,Ferizaj Express,Ferizaj,Cola 1.5L,No campaign,23,44.76,92
+2026-05-13,Ferizaj Express,Ferizaj,Orange 0.5L,No campaign,10,8.69,31
+2026-05-13,Gjilan Corner,Gjilan,Orange 0.5L,No campaign,21,18.3,79
+2026-05-14,Arbëria Market,Prishtinë,Cola 1.5L,No campaign,41,75.97,158
+2026-05-14,Arbëria Market,Prishtinë,Orange 0.5L,No campaign,58,50.01,233
+2026-05-14,Dardania Fresh,Prishtinë,Cola 1.5L,No campaign,27,52.73,122
+2026-05-14,Dardania Fresh,Prishtinë,Orange 0.5L,No campaign,37,30.28,146
+2026-05-14,Iliria Retail,Prizren,Cola 0.5L,No campaign,36,33.65,132
+2026-05-14,Kalaja Store,Prizren,Cola 1.5L,No campaign,9,17.43,29
+2026-05-14,Kalaja Store,Prizren,Orange 0.5L,No campaign,20,16.78,71
+2026-05-14,Kalaja Store,Prizren,Water 1.5L,No campaign,9,4.05,38
+2026-05-14,Drini Hypermarket,Pejë,Cola 0.5L,No campaign,34,30.65,135
+2026-05-14,Rugova Mini,Pejë,Water 1.5L,No campaign,18,7.91,48
+2026-05-14,Gjakova City,Gjakovë,Iced Tea 0.5L,No campaign,24,22.88,75
+2026-05-14,Mitrovica Center,Mitrovicë,Orange 0.5L,No campaign,18,15.15,51
+2026-05-14,Mitrovica Center,Mitrovicë,Water 1.5L,No campaign,13,5.85,48
+2026-05-14,Gjilan Corner,Gjilan,Orange 0.5L,No campaign,14,11.34,46
+2026-05-14,Gjilan Corner,Gjilan,Water 1.5L,No campaign,26,11.81,100
+2026-05-15,Arbëria Market,Prishtinë,Cola 1.5L,No campaign,25,48.51,101
+2026-05-15,Arbëria Market,Prishtinë,Water 1.5L,No campaign,44,19.86,186
+2026-05-15,Arbëria Market,Prishtinë,Iced Tea 0.5L,No campaign,79,76.93,316
+2026-05-15,Dardania Fresh,Prishtinë,Water 1.5L,No campaign,82,38.14,349
+2026-05-15,Dardania Fresh,Prishtinë,Iced Tea 0.5L,No campaign,27,25.58,95
+2026-05-15,Iliria Retail,Prizren,Cola 0.5L,No campaign,47,43.95,182
+2026-05-15,Iliria Retail,Prizren,Cola 1.5L,No campaign,65,127.28,203
+2026-05-15,Iliria Retail,Prizren,Water 1.5L,No campaign,44,18.9,130
+2026-05-15,Iliria Retail,Prizren,Iced Tea 0.5L,No campaign,45,43.92,150
+2026-05-15,Kalaja Store,Prizren,Cola 0.5L,No campaign,25,22.54,96
+2026-05-15,Drini Hypermarket,Pejë,Cola 1.5L,No campaign,34,66.83,148
+2026-05-15,Drini Hypermarket,Pejë,Water 1.5L,No campaign,33,15.17,131
+2026-05-15,Rugova Mini,Pejë,Cola 0.5L,No campaign,15,13.64,40
+2026-05-15,Rugova Mini,Pejë,Cola 1.5L,No campaign,15,29.62,41
+2026-05-15,Rugova Mini,Pejë,Orange 0.5L,No campaign,20,18.07,56
+2026-05-15,Rugova Mini,Pejë,Iced Tea 0.5L,No campaign,15,14.04,40
+2026-05-15,Gjakova City,Gjakovë,Cola 1.5L,No campaign,34,67.77,134
+2026-05-15,Gjakova City,Gjakovë,Water 1.5L,No campaign,43,19.5,173
+2026-05-15,Gjakova City,Gjakovë,Iced Tea 0.5L,No campaign,33,31.71,124
+2026-05-15,Mitrovica Center,Mitrovicë,Cola 0.5L,No campaign,27,23.42,111
+2026-05-15,Mitrovica Center,Mitrovicë,Orange 0.5L,No campaign,20,17.78,65
+2026-05-15,Mitrovica Center,Mitrovicë,Iced Tea 0.5L,No campaign,10,10.18,42
+2026-05-15,Ferizaj Express,Ferizaj,Cola 1.5L,No campaign,30,57.69,116
+2026-05-15,Ferizaj Express,Ferizaj,Water 1.5L,No campaign,17,7.28,53
+2026-05-15,Gjilan Corner,Gjilan,Cola 0.5L,No campaign,8,6.92,34
+2026-05-15,Gjilan Corner,Gjilan,Cola 1.5L,No campaign,21,41.2,87
+2026-05-15,Gjilan Corner,Gjilan,Water 1.5L,No campaign,17,7.56,58
+2026-05-16,Arbëria Market,Prishtinë,Water 1.5L,No campaign,71,32.89,293
+2026-05-16,Dardania Fresh,Prishtinë,Cola 1.5L,No campaign,54,104.9,186
+2026-05-16,Dardania Fresh,Prishtinë,Water 1.5L,No campaign,47,20.79,168
+2026-05-16,Iliria Retail,Prizren,Cola 0.5L,No campaign,33,30.98,138
+2026-05-16,Iliria Retail,Prizren,Cola 1.5L,No campaign,58,110.59,248
+2026-05-16,Iliria Retail,Prizren,Orange 0.5L,No campaign,44,37.23,162
+2026-05-16,Kalaja Store,Prizren,Iced Tea 0.5L,No campaign,14,13.29,59
+2026-05-16,Drini Hypermarket,Pejë,Cola 0.5L,No campaign,42,38.72,120
+2026-05-16,Drini Hypermarket,Pejë,Water 1.5L,No campaign,18,7.8,70
+2026-05-16,Drini Hypermarket,Pejë,Iced Tea 0.5L,No campaign,48,44.3,209
+2026-05-16,Rugova Mini,Pejë,Cola 1.5L,No campaign,4,6.94,8
+2026-05-16,Rugova Mini,Pejë,Water 1.5L,No campaign,14,6.34,37
+2026-05-16,Gjakova City,Gjakovë,Orange 0.5L,No campaign,31,25.75,101
+2026-05-16,Mitrovica Center,Mitrovicë,Orange 0.5L,No campaign,19,15.67,70
+2026-05-16,Mitrovica Center,Mitrovicë,Iced Tea 0.5L,No campaign,18,16.78,54
+2026-05-16,Ferizaj Express,Ferizaj,Cola 1.5L,No campaign,13,23.86,50
+2026-05-16,Ferizaj Express,Ferizaj,Orange 0.5L,No campaign,41,33.57,156
+2026-05-16,Ferizaj Express,Ferizaj,Water 1.5L,No campaign,21,10.06,72
+2026-05-16,Gjilan Corner,Gjilan,Cola 0.5L,No campaign,13,12.06,41
+2026-05-16,Gjilan Corner,Gjilan,Cola 1.5L,No campaign,26,47.7,114
+2026-05-16,Gjilan Corner,Gjilan,Water 1.5L,No campaign,23,10.58,74
+2026-05-17,Arbëria Market,Prishtinë,Cola 0.5L,No campaign,36,32.78,113
+2026-05-17,Arbëria Market,Prishtinë,Iced Tea 0.5L,No campaign,24,23.16,94
+2026-05-17,Dardania Fresh,Prishtinë,Cola 0.5L,No campaign,46,42.1,144
+2026-05-17,Dardania Fresh,Prishtinë,Cola 1.5L,No campaign,84,164.66,286
+2026-05-17,Dardania Fresh,Prishtinë,Water 1.5L,No campaign,63,28.2,224
+2026-05-17,Iliria Retail,Prizren,Cola 0.5L,No campaign,46,43.5,185
+2026-05-17,Iliria Retail,Prizren,Cola 1.5L,No campaign,39,75.16,165
+2026-05-17,Iliria Retail,Prizren,Orange 0.5L,No campaign,75,61.19,254
+2026-05-17,Iliria Retail,Prizren,Water 1.5L,No campaign,25,11.75,105
+2026-05-17,Kalaja Store,Prizren,Cola 0.5L,No campaign,21,18.87,83
+2026-05-17,Kalaja Store,Prizren,Water 1.5L,No campaign,17,7.34,76
+2026-05-17,Drini Hypermarket,Pejë,Cola 0.5L,No campaign,42,37.23,169
+2026-05-17,Drini Hypermarket,Pejë,Orange 0.5L,No campaign,33,28.34,142
+2026-05-17,Rugova Mini,Pejë,Orange 0.5L,No campaign,23,19.81,60
+2026-05-17,Rugova Mini,Pejë,Iced Tea 0.5L,No campaign,15,14.98,38
+2026-05-17,Gjakova City,Gjakovë,Water 1.5L,No campaign,33,14.18,104
+2026-05-17,Mitrovica Center,Mitrovicë,Orange 0.5L,No campaign,22,19.14,91
+2026-05-17,Ferizaj Express,Ferizaj,Water 1.5L,No campaign,14,6.02,59
+2026-05-17,Ferizaj Express,Ferizaj,Iced Tea 0.5L,No campaign,34,31.52,142
+2026-05-17,Gjilan Corner,Gjilan,Cola 0.5L,No campaign,15,12.78,55
+2026-05-17,Gjilan Corner,Gjilan,Orange 0.5L,No campaign,13,10.68,36
+2026-05-17,Gjilan Corner,Gjilan,Iced Tea 0.5L,No campaign,24,23.4,70
 2026-05-18,Arbëria Market,Prishtinë,Cola 0.5L,No campaign,155,134.69,229
 2026-05-18,Arbëria Market,Prishtinë,Water 1.5L,No campaign,150,70.52,167
 2026-05-18,Dardania Fresh,Prishtinë,Cola 0.5L,No campaign,109,100.15,168

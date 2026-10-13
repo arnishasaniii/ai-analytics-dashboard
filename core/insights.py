@@ -120,7 +120,10 @@ def generate_insights(df, *, metric_col=None, category_col=None, date_col=None, 
                     "previous": prev, "cur_val": fmt_num(comparison.current),
                     "prev_val": fmt_num(comparison.previous),
                     "partial": period_label(comparison.excluded_partial, granularity)
-                    if comparison.excluded_partial is not None else ""},
+                    if comparison.excluded_partial is not None else "",
+                    # raw timestamps so the UI can render localised period labels
+                    "current_ts": comparison.current_start, "previous_ts": comparison.previous_start,
+                    "partial_ts": comparison.excluded_partial},
         ))
 
     growth = category_growth_table(df, category_col, metric_col, date_col, agg)
@@ -173,4 +176,26 @@ def generate_insights(df, *, metric_col=None, category_col=None, date_col=None, 
     if not out:
         out.append(Insight(INFO, "none", "—",
                            "Not enough recognisable columns were confirmed to generate detailed findings."))
+    return out
+
+
+def anomaly_insights(anomalies: pd.DataFrame, metric_label: str, granularity: str, limit: int = 2) -> list:
+    """Risk cards for the most extreme anomalies (largest |score| first)."""
+    if anomalies is None or anomalies.empty:
+        return []
+    out = []
+    top = anomalies.reindex(anomalies["score"].abs().sort_values(ascending=False).index).head(limit)
+    for when, row in top.iterrows():
+        pct = (row["value"] - row["expected"]) / abs(row["expected"]) * 100 if row["expected"] else None
+        period = period_label(when, granularity)
+        verb = "spiked" if row["direction"] == "spike" else "dropped"
+        out.append(Insight(
+            RISK, f"anomaly_{row['direction']}", f"{pct:+.0f}%" if pct is not None else fmt_num(row["value"]),
+            f"{metric_label} {verb} unusually in {period}: {fmt_num(row['value'])} against roughly "
+            f"{fmt_num(row['expected'])} expected from the surrounding periods.",
+            data=pd.DataFrame({"period": [period], "actual": [row["value"]], "expected": [row["expected"]],
+                               "robust z-score": [round(row["score"], 1)]}),
+            params={"direction": row["direction"], "period": period, "period_ts": when, "value": fmt_num(row["value"]),
+                    "expected": fmt_num(row["expected"]), "metric": metric_label},
+        ))
     return out
