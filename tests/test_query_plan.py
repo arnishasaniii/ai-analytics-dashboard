@@ -116,3 +116,14 @@ def test_answer_question_without_sharing_never_sends_result(monkeypatch, sales):
     out = groq_client.answer_question("revenue by account", sales, "k", "m", share_values=False)
     assert out["error"] is None and len(out["result"]) == 3
     assert "Arbëria" not in sent[0]
+
+
+def test_sort_key_resolution(sales):
+    by_month = {"time_bucket": {"column": "date", "freq": "month"},
+                "metrics": [{"column": "revenue", "agg": "sum"}], "sort": {"by": "date_sum", "ascending": True}}
+    res = execute_plan(by_month, sales).result
+    assert list(res["date"]) == sorted(res["date"])           # chronological, not by revenue
+
+    top = {"groupby": ["account"], "metrics": [{"column": "revenue", "agg": "sum"}],
+           "sort": {"by": "account_sum", "ascending": False}}
+    assert execute_plan(top, sales).result["account"].iloc[0] == "Arbëria"   # by revenue, not name

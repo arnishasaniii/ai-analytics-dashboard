@@ -8,6 +8,7 @@ presentation helpers in ui/, exports in reports/.
 from __future__ import annotations
 
 import hashlib
+from dataclasses import asdict
 from datetime import datetime
 
 import pandas as pd
@@ -16,7 +17,7 @@ import streamlit as st
 from ui import theme
 
 st.set_page_config(page_title=theme.APP_NAME, page_icon=":material/insights:", layout="wide",
-                   initial_sidebar_state="expanded")
+                   initial_sidebar_state="auto")
 
 from ai import groq_client  # noqa: E402
 from core import auth  # noqa: E402
@@ -27,7 +28,7 @@ from core.detection import existing_date_columns, find_first_match, guess_catego
 from core.forecast import linear_forecast  # noqa: E402
 from core.loading import SAMPLES, read_sample, read_table  # noqa: E402
 from core.metrics import AGGREGATIONS, GRANULARITIES, auto_granularity  # noqa: E402
-from reports.pdf import generate_pdf_report  # noqa: E402
+from reports.pdf import ReportData, build_report  # noqa: E402
 from ui import charts  # noqa: E402
 from ui import components as ui  # noqa: E402
 from ui.i18n import t  # noqa: E402
@@ -209,7 +210,8 @@ def guess_config() -> ColumnConfig:
 def confirm_columns():
     ui.brand_header()
     ui.step_indicator(2)
-    current = state.get("cfg_draft") or guess_config()
+    # configs live in session_state as plain dicts (robust across module reloads)
+    current = ColumnConfig(**state["cfg_draft"]) if state.get("cfg_draft") else guess_config()
     fmt = lambda c: NONE if c == NONE else label_for(c)  # noqa: E731
 
     with st.container(border=True):
@@ -239,9 +241,9 @@ def confirm_columns():
             render_data_quality()
 
         if st.button("Build dashboard", type="primary", icon=":material/arrow_forward:"):
-            state["cfg"] = ColumnConfig(date_col=none_if(date_pick), metric_col=none_if(metric_pick),
-                                        category_col=none_if(cat_pick), segment_col=none_if(seg_pick),
-                                        secondary_col=none_if(sec_pick), agg=agg or "sum")
+            state["cfg"] = asdict(ColumnConfig(date_col=none_if(date_pick), metric_col=none_if(metric_pick),
+                                               category_col=none_if(cat_pick), segment_col=none_if(seg_pick),
+                                               secondary_col=none_if(sec_pick), agg=agg or "sum"))
             state["cfg_source"] = (source["id"], fmcg_mode)
             state.pop("cfg_draft", None)
             st.rerun()
@@ -273,7 +275,7 @@ def render_data_quality():
         st.markdown("- **Missing values:** none")
 
 
-cfg: ColumnConfig | None = state.get("cfg")
+cfg: ColumnConfig | None = ColumnConfig(**state["cfg"]) if state.get("cfg") else None
 if cfg is None or state.get("cfg_source") != (source["id"], fmcg_mode) \
         or any(c and c not in df_full.columns for c in
                (cfg.date_col, cfg.metric_col, cfg.category_col, cfg.segment_col, cfg.secondary_col)):
@@ -305,6 +307,7 @@ with st.sidebar:
     st.header("Filters")
     date_range = None
     granularity = "week"
+    dmin = dmax = None
     if cfg.date_col and df_full[cfg.date_col].notna().any():
         dmin, dmax = df_full[cfg.date_col].min().date(), df_full[cfg.date_col].max().date()
         picked = st.date_input("Date range", value=(dmin, dmax), min_value=dmin, max_value=dmax, key="flt_dates")
@@ -318,7 +321,7 @@ with st.sidebar:
     cat_filter = category_filter(cfg.category_col, labels.category, "cat") if cfg.category_col else None
     seg_filter = category_filter(cfg.segment_col, labels.segment, "seg") if cfg.segment_col else None
     if st.button("Edit column mapping", icon=":material/tune:", width="stretch"):
-        state["cfg_draft"] = cfg
+        state["cfg_draft"] = asdict(cfg)
         state.pop("cfg", None)
         st.rerun()
 
@@ -371,6 +374,34 @@ if analysis is None:
                    icon="filter_alt_off")
     st.stop()
 
+def reset_widget(key, value):
+    state[key] = value
+
+
+def active_filter_chips():
+    chips = []
+    if date_range:
+        chips.append((f"{date_range[0]:%d %b %Y} – {date_range[1]:%d %b %Y}", "flt_dates", (dmin, dmax)))
+    for key, col_label in (("cat", labels.category), ("seg", labels.segment)):
+        picked = state.get(f"flt_{key}") or []
+        if picked:
+            shown = ", ".join(picked[:2]) + (f" +{len(picked) - 2}" if len(picked) > 2 else "")
+            chips.append((f"{col_label}: {shown}", f"flt_{key}", []))
+        elif state.get(f"top_{key}") not in (None, "all"):
+            chips.append((f"{col_label}: {TOP_N_OPTIONS[state[f'top_{key}']]}", f"top_{key}", "all"))
+    return chips
+
+
+chips = active_filter_chips()
+if chips:
+    with st.container(horizontal=True, key="filter_chips", vertical_alignment="center"):
+        for text, key, reset in chips:
+            st.button(text, key=f"chip_{key}", icon=":material/close:", icon_position="right",
+                      on_click=reset_widget, args=(key, reset), help="Remove this filter")
+        if len(chips) > 1:
+            st.button("Clear all", key="chip_clear_all", type="tertiary",
+                      on_click=lambda: [reset_widget(k, v) for _, k, v in chips])
+
 tab_names = [("overview", ":material/dashboard: Overview"), ("ask", ":material/forum: Ask your data")]
 if cfg.category_col:
     tab_names.append(("category", f":material/bar_chart: {labels.category}"))
@@ -385,9 +416,21 @@ tabs = dict(zip([k for k, _ in tab_names], st.tabs([v for _, v in tab_names], ke
 
 
 def build_pdf() -> bytes:
-    ts = analysis.period_series.values if analysis.period_series is not None else None
-    pdf, warnings = generate_pdf_report([(k.label, k.display) for k in analysis.kpis],
-                                        [i.text for i in analysis.insights], ts, labels.metric)
+    from core.analysis import top_n_with_other
+    ps = analysis.period_series
+    fc = linear_forecast(ps.complete, periods_ahead=4) if ps is not None else None
+    tags = {"opportunity": "Opportunity", "risk": "Risk", "info": "Info"}
+    data = ReportData(
+        title="Performance report", app_name=theme.APP_NAME, source_label=source["label"], date_span=span_text,
+        filters=[text for text, _, _ in chips],
+        kpis=[(k.label, k.display, k.delta_pct, k.higher_is_better) for k in analysis.kpis],
+        insights=[(i.kind, tags[i.kind], i.headline, i.text) for i in analysis.insights],
+        trend=ps.values if ps is not None else None, trend_label=labels.metric,
+        partial_last=bool(ps and ps.partial_last), forecast=fc,
+        categories=top_n_with_other(analysis.category_table, 10) if analysis.category_table is not None else None,
+        category_label=labels.category.lower(),
+    )
+    pdf, warnings = build_report(data)
     state["pdf_warnings"] = warnings
     return pdf
 
@@ -425,17 +468,52 @@ if tabs["overview"].open:
 
 
 # ---- ask
-def render_ai_turn(turn):
+def render_ai_turn(turn, idx):
     with st.chat_message("user", avatar=":material/person:"):
         st.text(turn["question"])
     with st.chat_message("assistant", avatar=":material/insights:"):
-        st.markdown(groq_client.safe_markdown(turn["answer"]))
-        result = turn.get("result")
-        if result is not None:
-            with st.expander("Show calculation"):
-                for i, step in enumerate(turn.get("steps", []), 1):
-                    st.markdown(f"{i}. {step}")
-                ui.show_table(result) if isinstance(result, (pd.DataFrame, pd.Series)) else st.write(result)
+        answer = groq_client.safe_markdown(turn["answer"])
+        with st.container(border=True, key=f"answer_{idx}"):
+            st.markdown(answer)
+            result = turn.get("result")
+            if isinstance(result, (pd.DataFrame, pd.Series)) and len(result) <= 25:
+                ui.show_table(result, hide_index=True)
+            with st.container(horizontal=True):
+                if result is not None:
+                    with st.expander("Show calculation", icon=":material/function:"):
+                        for i, step in enumerate(turn.get("steps", []), 1):
+                            st.markdown(f"{i}. {step}")
+                        if isinstance(result, (pd.DataFrame, pd.Series)):
+                            ui.show_table(result)
+                        else:
+                            st.write(result)
+                with st.popover("Copy", icon=":material/content_copy:"):
+                    st.caption("Use the copy icon in the box below.")
+                    copy_text = answer.replace("**", "")
+                    if isinstance(result, (pd.DataFrame, pd.Series)):
+                        copy_text += "\n\n" + groq_client.summarize_result(result, max_rows=50)
+                    st.code(copy_text, language=None, wrap_lines=True)
+
+
+def suggested_questions() -> list:
+    m = labels.metric.lower()
+    qs = []
+    if cfg.category_col and cfg.metric_col:
+        qs.append(f"Top 5 {labels.category.lower()} by {m}")
+    if cfg.date_col and cfg.metric_col:
+        qs.append(f"{labels.metric} per month this year")
+    if cfg.segment_col and cfg.metric_col:
+        qs.append(f"Average {m} by {labels.segment.lower()}")
+    if cfg.category_col and cfg.metric_col and cfg.agg == "sum":
+        qs.append(f"Share of {m} by {labels.category.lower()}")
+    if cfg.category_col:
+        qs.append(f"How many records per {labels.category.lower()}?")
+    return qs[:4]
+
+
+def queue_suggestion():
+    state["pending_question"] = state.get("ask_suggestion")
+    state["ask_suggestion"] = None
 
 
 if tabs["ask"].open:
@@ -448,14 +526,16 @@ if tabs["ask"].open:
             st.warning("Add a Groq API key in the sidebar to use this feature (free at console.groq.com).")
         else:
             history = state.setdefault("chat_history", [])
-            for turn in history:
-                render_ai_turn(turn)
-            question = st.chat_input("Ask a question about your data...")
+            st.pills("Suggested questions", suggested_questions(), key="ask_suggestion",
+                     on_change=queue_suggestion, label_visibility="collapsed")
+            for i, turn in enumerate(history):
+                render_ai_turn(turn, i)
+            question = st.chat_input("Ask a question about your data...") or state.pop("pending_question", None)
             if question:
                 with st.spinner("Analysing..."):
                     outcome = groq_client.answer_question(question, df, groq_api_key, groq_model,
                                                           share_values=share_values)
-                render_ai_turn(outcome)
+                render_ai_turn(outcome, len(history))
                 history.append(outcome)
             if history and st.button("Clear conversation", icon=":material/delete_sweep:"):
                 state["chat_history"] = []

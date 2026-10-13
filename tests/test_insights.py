@@ -17,7 +17,6 @@ def test_fmcg_insights(fmcg_raw):
     assert keys["period_change"].headline == "+0.0%"
     assert "incomplete" in keys["period_change"].text
     assert keys["top_segment"].kind == OPPORTUNITY
-    assert keys["high_ratio"].kind == RISK and "Rugova Mini" in keys["high_ratio"].text
     for item in out:
         assert item.text and item.headline
 
@@ -41,3 +40,18 @@ def test_fmt_num():
     assert fmt_num(-2_500) == "-2.5K"
     assert fmt_num(3.14159) == "3.14"
     assert fmt_num(None) == "N/A"
+
+
+def test_ratio_outlier_needs_enough_groups(fmcg_raw):
+    df, _ = clean_data(fmcg_raw, fmcg_mode=True)       # only 3 accounts
+    out = generate_insights(df, metric_col="revenue", category_col="account_name", secondary_col="stock")
+    assert "high_ratio" not in {i.key for i in out}
+
+
+def test_ratio_outlier_flags_the_outlier():
+    import pandas as pd
+    df = pd.DataFrame({"store": list("ABCDEF"), "sales": [100, 100, 100, 100, 100, 100],
+                       "stock": [100, 110, 95, 105, 100, 40]})
+    out = generate_insights(df, metric_col="sales", category_col="store", secondary_col="stock")
+    item = next(i for i in out if i.key == "high_ratio")
+    assert item.kind == RISK and "F" in item.params["names"] and "A" not in item.params["names"]

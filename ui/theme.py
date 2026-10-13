@@ -77,21 +77,26 @@ def register_plotly_template() -> None:
 
 def style(fig: go.Figure, height: int = 340, hover_format: str = ",.0f") -> go.Figure:
     """Apply shared defaults that depend on the figure (height, number format)."""
-    fig.update_layout(template=TEMPLATE_NAME, height=height)
+    title = fig.layout.title.text
+    legend = fig.layout.showlegend is not False and len(fig.data) > 1
+    top = 44 if title else (36 if legend else 12)
+    fig.update_layout(template=TEMPLATE_NAME, height=height, title_text=title or "",
+                      margin=dict(l=8, r=16, t=top, b=8))
     fig.update_yaxes(tickformat="~s", hoverformat=hover_format)
     return fig
 
 
 CHART_CONFIG = {"displaylogo": False, "modeBarButtonsToRemove": ["lasso2d", "select2d", "autoScale2d"],
-                "displayModeBar": "hover"}
+                "displayModeBar": False}
 
 
 CSS = f"""
 <style>
 /* hide Streamlit chrome */
-#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"],
-[data-testid="stAppDeployButton"], .stDeployButton {{ display: none !important; }}
-header[data-testid="stHeader"] {{ background: transparent; height: 0; }}
+/* (keep stToolbar itself: it hosts the expand-sidebar button) */
+#MainMenu, footer, [data-testid="stMainMenu"], [data-testid="stToolbarActions"], [data-testid="stDecoration"],
+[data-testid="stAppDeployButton"], .stDeployButton, [data-testid="stStatusWidget"] {{ display: none !important; }}
+header[data-testid="stHeader"] {{ background: transparent; }}
 
 /* 8px spacing scale */
 :root {{ --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; }}
@@ -107,6 +112,19 @@ header[data-testid="stHeader"] {{ background: transparent; height: 0; }}
 [data-testid="stMetricLabel"] p {{ color: {INK_2}; font-weight: 500; font-size: 0.82rem; }}
 [data-testid="stMetricValue"] {{ font-weight: 600; letter-spacing: -0.02em; }}
 
+/* responsive card grids */
+.st-key-kpi_grid, .st-key-insight_grid {{ display: grid !important; gap: var(--s2); align-items: stretch; }}
+.st-key-kpi_grid {{ grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }}
+.st-key-insight_grid {{ grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }}
+.st-key-kpi_grid > div, .st-key-insight_grid > div {{ width: auto !important; min-width: 0; }}
+.st-key-insight_grid [data-testid="stVerticalBlockBorderWrapper"],
+.st-key-insight_grid > div > div {{ height: 100%; }}
+
+/* filter chips */
+.st-key-filter_chips {{ flex-wrap: wrap; gap: var(--s1) !important; margin-bottom: var(--s1); }}
+.st-key-filter_chips button {{ border-radius: 999px !important; padding: 2px 12px !important; min-height: 30px;
+  background: #EAF2FC !important; border: 1px solid #CDE2FB !important; color: {ACCENT_DARK} !important; font-size: 0.82rem; }}
+
 /* product header */
 .ax-brand {{ display: flex; align-items: center; gap: 10px; margin-bottom: var(--s1); }}
 .ax-mark {{ width: 28px; height: 28px; border-radius: 8px; background: {ACCENT};
@@ -117,6 +135,7 @@ header[data-testid="stHeader"] {{ background: transparent; height: 0; }}
 /* section header */
 .ax-section {{ margin: var(--s3) 0 var(--s1); }}
 .ax-section h3 {{ margin: 0; font-size: 1.05rem; font-weight: 600; color: {INK}; }}
+[data-testid="stVerticalBlockBorderWrapper"] .ax-section {{ margin-top: 0; }}
 .ax-section p {{ margin: 2px 0 0; color: {INK_2}; font-size: 0.86rem; }}
 
 /* steps */
@@ -160,6 +179,9 @@ header[data-testid="stHeader"] {{ background: transparent; height: 0; }}
 @media (max-width: 640px) {{
   .block-container {{ padding-left: var(--s2) !important; padding-right: var(--s2) !important; padding-top: var(--s2) !important; }}
   .ax-headline {{ font-size: 1.45rem; }}
+  .st-key-kpi_grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s1); }}
+  [data-testid="stMetric"] {{ padding: 12px 12px 4px; }}
+  [data-testid="stMetricValue"] {{ font-size: 1.35rem !important; }}
   .ax-step {{ font-size: 0.75rem; }}
 }}
 </style>

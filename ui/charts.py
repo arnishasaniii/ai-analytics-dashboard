@@ -42,7 +42,7 @@ def trend(series: pd.Series, label: str, *, moving_avg: int | None = None, parti
         if forecast.lower is not None:
             fig.add_trace(go.Scatter(x=list(idx) + list(idx[::-1]),
                                      y=list(forecast.upper.values) + list(forecast.lower.values[::-1]),
-                                     fill="toself", fillcolor="rgba(42,120,214,0.12)", line=dict(width=0),
+                                     mode="lines", fill="toself", fillcolor="rgba(42,120,214,0.12)", line=dict(width=0),
                                      name="95% range", hoverinfo="skip"))
         bridge_x = [series.index[-1], *idx]
         bridge_y = [series.values[-1], *forecast.values.values]
@@ -64,7 +64,7 @@ def category_bars(values: pd.Series, metric_label: str, top_n: int = 10, title: 
     ))
     fig.update_layout(title=title, showlegend=False)
     fig.update_yaxes(showgrid=False, showline=False)
-    fig.update_xaxes(showgrid=True, tickformat="~s", showline=False)
+    fig.update_xaxes(showgrid=True, tickformat="~s", showline=False, range=[0, _headroom(s.max())])
     return theme.style(fig, height=max(240, 34 * len(s) + 70))
 
 
@@ -86,7 +86,7 @@ def share(values: pd.Series, title: str | None = None) -> go.Figure:
                            textfont=dict(color=theme.INK_2, size=11),
                            hovertemplate="%{y}<br>%{x:.1f}% of total<extra></extra>"))
     fig.update_layout(title=title, showlegend=False)
-    fig.update_xaxes(ticksuffix="%", tickformat=".0f", showline=False)
+    fig.update_xaxes(ticksuffix="%", tickformat=".0f", showline=False, range=[0, _headroom(pct.max())])
     fig.update_yaxes(showgrid=False, showline=False)
     return theme.style(fig, height=max(240, 34 * len(pct) + 70), hover_format=".1f")
 
@@ -144,6 +144,11 @@ def simple_bars(values: pd.Series, value_label: str, title: str | None = None, c
     fig.update_yaxes(showgrid=False, showline=False)
     fig.update_xaxes(tickformat="~s", showline=False)
     return theme.style(fig, height=max(220, 34 * len(s) + 70))
+
+
+def _headroom(max_value: float) -> float:
+    """Extra room on the value axis so outside labels aren't clipped."""
+    return float(max_value) * 1.18 if max_value and max_value > 0 else 1.0
 
 
 def _short(v: float) -> str:

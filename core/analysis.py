@@ -124,7 +124,7 @@ def build_kpis(df, cfg: ColumnConfig, granularity: str, ps_metric: PeriodSeries 
         n = df[cfg.category_col].nunique()
         ps = _distinct_per_period(df, cfg.date_col, cfg.category_col, granularity) if has_time else None
         delta, spark = _delta(ps)
-        kpis.append(KPI("categories", f"Active {lb.category.lower()} groups", n, f"{n:,}", delta, spark=spark))
+        kpis.append(KPI("categories", f"{lb.category} count", n, f"{n:,}", delta, spark=spark))
     if cfg.metric_col and cfg.agg == "sum" and len(kpis) < 4:
         avg = df[cfg.metric_col].mean()
         kpis.append(KPI("avg_per_record", f"Average {lb.metric.lower()} per record", avg, fmt_num(avg)))

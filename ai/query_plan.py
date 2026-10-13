@@ -227,6 +227,25 @@ def _metric_name(m: dict) -> str:
     return "row_count" if m["column"] == "*" else f"{m['column']}_{m['agg']}"
 
 
+def _resolve_sort_key(by: str, columns, metric_cols: list, time_col: str | None) -> str:
+    """
+    LLMs often invent sort names ("date_sum", "account_name_sum", "units").
+    Resolve them predictably: exact column, then the time bucket, then a metric
+    with the same aggregation suffix, then a metric on the same source column.
+    """
+    if by in columns:
+        return by
+    if time_col and by.startswith(time_col):
+        return time_col
+    for agg in AGGREGATIONS:
+        if by.endswith(f"_{agg}"):
+            same_agg = [m for m in metric_cols if m.endswith(f"_{agg}")]
+            if same_agg:
+                return same_agg[0]
+    same_source = [m for m in metric_cols if m.startswith(f"{by}_")]
+    return same_source[0] if same_source else metric_cols[0]
+
+
 def describe_plan(plan: dict) -> list:
     """Plain-English steps, shown under 'Show calculation'."""
     if not plan.get("answerable", True):
@@ -312,11 +331,8 @@ def execute_plan(plan: dict, df: pd.DataFrame) -> PlanResult:
                     result[f"{c}_cumulative"] = src.cumsum()
 
         if plan.get("sort"):
-            by = plan["sort"]["by"]
-            if by not in result.columns:
-                # tolerate the LLM sorting on the raw column name
-                matches = [c for c in result.columns if c.startswith(f"{by}_")]
-                by = matches[0] if matches else metric_cols[0]
+            by = _resolve_sort_key(plan["sort"]["by"], result.columns, metric_cols,
+                                   plan["time_bucket"]["column"] if plan.get("time_bucket") else None)
             result = result.sort_values(by, ascending=plan["sort"]["ascending"], na_position="last")
         elif plan["groupby"] and not plan.get("time_bucket"):
             result = result.sort_values(metric_cols[0], ascending=False, na_position="last")

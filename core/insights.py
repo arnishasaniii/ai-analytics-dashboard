@@ -10,6 +10,7 @@ import pandas as pd
 from core.metrics import PeriodComparison, period_label
 
 OPPORTUNITY, RISK, INFO = "opportunity", "risk", "info"
+MIN_GROUPS_FOR_OUTLIERS = 5
 
 
 def fmt_num(x, prefix: str = "", suffix: str = "") -> str:
@@ -155,7 +156,8 @@ def generate_insights(df, *, metric_col=None, category_col=None, date_col=None, 
 
     if secondary_col and category_col and metric_col:
         ratio_df = df.groupby(category_col)[[metric_col, secondary_col]].sum()
-        if (ratio_df[secondary_col] > 0).any():
+        # "unusually high" needs a population to compare against
+        if len(ratio_df) >= MIN_GROUPS_FOR_OUTLIERS and (ratio_df[secondary_col] > 0).any():
             ratio_df["ratio"] = ratio_df[metric_col] / ratio_df[secondary_col].replace(0, np.nan)
             high = ratio_df[ratio_df["ratio"] > ratio_df["ratio"].quantile(0.85)]
             if not high.empty:

@@ -56,11 +56,13 @@ def empty_state(title: str, body: str, icon: str = "upload_file") -> None:
 
 
 def kpi_card(kpi) -> None:
+    flat = kpi.delta_pct is not None and abs(kpi.delta_pct) < 0.05
     st.metric(
         kpi.label, kpi.display,
+        help=t("vs_previous", period=t(f"gran_{kpi.granularity}")) if kpi.delta_pct is not None else None,
         delta=f"{kpi.delta_pct:+.1f}%" if kpi.delta_pct is not None else None,
-        delta_color="normal" if kpi.higher_is_better else "inverse",
-        delta_description=t("vs_previous", period=t(f"gran_{kpi.granularity}")) if kpi.delta_pct is not None else None,
+        delta_color="off" if flat else ("normal" if kpi.higher_is_better else "inverse"),
+        delta_arrow="off" if flat else "auto",
         border=True,
         chart_data=kpi.spark if len(kpi.spark) >= 3 else None,
         chart_type="area",
@@ -68,10 +70,9 @@ def kpi_card(kpi) -> None:
 
 
 def kpi_row(kpis: list) -> None:
-    if not kpis:
-        return
-    for col, kpi in zip(st.columns(len(kpis)), kpis):
-        with col:
+    """Responsive grid (see .st-key-kpi_grid in theme.CSS): 4 across on desktop, 2 on tablet, 1 on phone."""
+    with st.container(key="kpi_grid"):
+        for kpi in kpis:
             kpi_card(kpi)
 
 
@@ -88,15 +89,13 @@ def insight_card(item, key: str) -> None:
                 st.dataframe(item.data, width="stretch")
 
 
-def insight_grid(items: list, columns: int = 3) -> None:
+def insight_grid(items: list) -> None:
+    """Risks first, then opportunities, then info; responsive grid via .st-key-insight_grid."""
     order = {"risk": 0, "opportunity": 1, "info": 2}
     items = sorted(items, key=lambda i: order.get(i.kind, 3))
-    for start in range(0, len(items), columns):
-        row = items[start:start + columns]
-        cols = st.columns(columns)
-        for j, (col, item) in enumerate(zip(cols, row)):
-            with col:
-                insight_card(item, f"{start + j}_{item.key}")
+    with st.container(key="insight_grid"):
+        for j, item in enumerate(items):
+            insight_card(item, f"{j}_{item.key}")
 
 
 def chart(fig, key: str | None = None) -> None:
@@ -118,6 +117,13 @@ def answer_card(text_markdown: str) -> None:
 
 
 def show_table(data, **kwargs) -> None:
+    """Dataframe with readable dates and thousands separators."""
     if isinstance(data, pd.Series):
         data = data.to_frame()
-    st.dataframe(data, width="stretch", **kwargs)
+    config = {}
+    for col in data.columns:
+        if pd.api.types.is_datetime64_any_dtype(data[col]):
+            config[col] = st.column_config.DateColumn(format="D MMM YYYY")
+        elif pd.api.types.is_float_dtype(data[col]):
+            config[col] = st.column_config.NumberColumn(format="localized")
+    st.dataframe(data, width="stretch", column_config=config, **kwargs)

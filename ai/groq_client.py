@@ -75,7 +75,12 @@ def build_schema_summary(df: pd.DataFrame, include_samples: bool = False) -> str
                 info["examples"] = [sanitize_value(v) for v in top]
         info["missing"] = int(s.isna().sum())
         columns.append(info)
-    return json.dumps({"row_count": int(len(df)), "columns": columns}, ensure_ascii=False)
+    summary = {"row_count": int(len(df)), "columns": columns}
+    date_maxes = [df[c].max() for c in df.columns if pd.api.types.is_datetime64_any_dtype(df[c]) and df[c].notna().any()]
+    if date_maxes:
+        # relative phrases ("this year", "last month") are interpreted against the data, not the clock
+        summary["reference_date"] = str(max(date_maxes).date())
+    return json.dumps(summary, ensure_ascii=False)
 
 
 _PLAN_INSTRUCTIONS = f"""You translate a business question into a JSON query plan for a pandas dataframe.
@@ -98,8 +103,9 @@ Only use column names that appear in the schema. Example values (if any) are NOT
 list: when the user names a specific value (an account, city, product...), filter on it
 with "==" or "in" on the most likely text column even if it isn't among the examples.
 Never refuse just because a value is not listed — the server checks the real data.
-Interpret relative dates ("last month")
-using the date ranges in the schema. If the question cannot be answered with this plan
+Interpret relative dates ("this year", "last month", "last 90 days") relative to
+"reference_date" in the schema (the latest date in the data) and always turn them into
+explicit date filters. If the question cannot be answered with this plan
 language (e.g. it needs data that isn't there, predictions, or free-form code), return
 {{"answerable": false, "reason": "..."}}.
 
@@ -159,12 +165,25 @@ def phrase_answer(api_key: str, model: str, question: str, result_text: str) -> 
     return (response.choices[0].message.content or "").strip()
 
 
-def local_answer(result, rows_used: int) -> str:
-    """Deterministic answer used when result values must not leave the server."""
+def _fmt_cell(v) -> str:
+    if isinstance(v, pd.Timestamp):
+        return v.strftime("%d %b %Y")
+    if isinstance(v, float):
+        return f"{v:,.2f}" if abs(v) < 100 else f"{v:,.0f}"
+    if isinstance(v, int):
+        return f"{v:,}"
+    return sanitize_value(v, 60)
+
+
+def local_answer(result, rows_used: int, chronological: bool = False) -> str:
+    """Deterministic answer built on the server (used when values must not leave it)."""
     if isinstance(result, pd.DataFrame):
         if result.empty:
             return "No rows matched that question."
-        return f"Here is the result ({len(result)} row{'s' if len(result) != 1 else ''}, computed from {rows_used:,} records)."
+        first = ", ".join(f"{c.replace('_', ' ')}: **{_fmt_cell(v)}**" for c, v in result.iloc[0].items())
+        lead = "Result" if len(result) == 1 else ("First period" if chronological else "Top row")
+        return (f"{lead}: {first}. {len(result)} row{'s' if len(result) != 1 else ''} in total, "
+                f"computed from {rows_used:,} records.")
     if isinstance(result, (int, float)):
         return f"The answer is **{result:,.2f}** (computed from {rows_used:,} records)." if isinstance(result, float) \
             else f"The answer is **{result:,}** (computed from {rows_used:,} records)."
@@ -209,11 +228,12 @@ def answer_question(question: str, df: pd.DataFrame, api_key: str, model: str,
         return out
 
     out.update(result=res.result, steps=res.steps)
+    chronological = bool(plan.get("time_bucket")) and not plan.get("groupby")
     if share_values:
         try:
             out["answer"] = phrase_answer(api_key, model, question, summarize_result(res.result))
         except Exception:
-            out["answer"] = local_answer(res.result, res.rows_used)
+            out["answer"] = local_answer(res.result, res.rows_used, chronological)
     else:
-        out["answer"] = local_answer(res.result, res.rows_used)
+        out["answer"] = local_answer(res.result, res.rows_used, chronological)
     return out
