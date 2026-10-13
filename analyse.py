@@ -18,7 +18,6 @@ cleaned data.
 """
 
 import io
-import re
 from datetime import datetime
 
 import numpy as np
@@ -29,6 +28,13 @@ import streamlit as st
 
 from ai import groq_client
 from core import auth
+from core.cleaning import MISSING_TEXT, clean_data
+from core.detection import existing_date_columns, find_first_match, guess_category_columns
+from core.forecast import linear_forecast
+from core.insights import Labels, category_growth_table, fmt_num, generate_insights
+from core.metrics import (AGGREGATIONS, GRANULARITIES, aggregate_periods, auto_granularity,
+                          period_label, period_over_period)
+from reports.pdf import generate_pdf_report
 
 
 st.set_page_config(page_title="Data Analytics Dashboard", page_icon="📊", layout="wide")
@@ -71,37 +77,6 @@ def check_password():
 if not check_password():
     st.stop()
 
-COLUMN_ALIASES = {
-    "volume": ["volume", "units", "unit_sales", "qty", "quantity", "cases", "volume_units"],
-    "revenue": ["revenue", "sales", "sales_value", "net_revenue", "turnover", "value", "amount"],
-    "account_name": [
-        "account_name", "account", "retailer", "retail_partner", "customer",
-        "customer_name", "store", "outlet", "partner_name", "key_account",
-    ],
-    "date": ["date", "period", "transaction_date", "order_date", "week", "month", "day"],
-    "stock": ["stock", "stock_allocation", "inventory", "allocated_stock", "stock_qty"],
-    "campaign": ["campaign", "campaign_name", "promo", "promotion", "campaign_id"],
-}
-
-
-def standardize_column_name(col: str) -> str:
-    col = str(col).strip().lower()
-    col = re.sub(r"[^\w]+", "_", col)
-    col = re.sub(r"_+", "_", col)
-    return col.strip("_")
-
-
-def map_to_canonical(columns):
- 
-    mapping = {}
-    for canonical, aliases in COLUMN_ALIASES.items():
-        for col in columns:
-            if col in aliases and col not in mapping:
-                mapping[col] = canonical
-                break
-    return mapping
-
-
 @st.cache_data(show_spinner=False)
 def load_raw_file(file_bytes: bytes, file_name: str) -> pd.DataFrame:
     buffer = io.BytesIO(file_bytes)
@@ -116,74 +91,9 @@ def load_raw_file(file_bytes: bytes, file_name: str) -> pd.DataFrame:
     return df
 
 
-def detect_date_columns(df: pd.DataFrame, threshold: float = 0.7) -> list:
-    candidates = []
-    for col in df.columns:
-        name_hint = any(k in col for k in ["date", "period", "month", "week", "day", "time"])
-        if df[col].dtype == object or name_hint:
-            sample = df[col].dropna().astype(str).head(50)
-            if len(sample) == 0:
-                continue
-            parsed = pd.to_datetime(sample, errors="coerce", format=None)
-            success_rate = parsed.notna().mean()
-            if name_hint or success_rate >= threshold:
-                candidates.append(col)
-    return candidates
-
-
 @st.cache_data(show_spinner=False)
-def clean_data(df: pd.DataFrame) -> pd.DataFrame:
-    df = df.copy()
-    df.columns = [standardize_column_name(c) for c in df.columns]
-    df = df.dropna(axis=1, how="all")
-    df = df.dropna(axis=0, how="all")
-
-    mapping = map_to_canonical(df.columns)
-    if mapping:
-        df = df.rename(columns=mapping)
-
-    date_cols = detect_date_columns(df)
-    for col in date_cols:
-        df[col] = pd.to_datetime(df[col], errors="coerce")
-
-    if "date" not in df.columns and date_cols:
-        df["date"] = df[date_cols[0]]
-
-    for col in df.columns:
-        if pd.api.types.is_numeric_dtype(df[col]):
-            if "pct" in col or "percent" in col or "rate" in col:
-                df[col] = df[col].fillna(df[col].median())
-            else:
-                df[col] = df[col].fillna(0)
-        elif pd.api.types.is_datetime64_any_dtype(df[col]):
-            continue
-        else:
-            df[col] = df[col].fillna("Unknown")
-            df[col] = df[col].astype(str).str.strip()
-
-    df = df.drop_duplicates()
-    return df
-
-
-def find_first_match(df, canonical_name, fallback_keywords):
-    if canonical_name in df.columns:
-        return canonical_name
-    for col in df.columns:
-        if any(k in col for k in fallback_keywords):
-            return col
-    return None
-
-
-def fmt_num(x, prefix="", suffix=""):
-    if pd.isna(x):
-        return "N/A"
-    sign = "-" if x < 0 else ""
-    x = abs(x)
-    if x >= 1_000_000:
-        return f"{sign}{prefix}{x/1_000_000:.2f}M{suffix}"
-    if x >= 1_000:
-        return f"{sign}{prefix}{x/1_000:.1f}K{suffix}"
-    return f"{sign}{prefix}{x:,.0f}{suffix}"
+def cached_clean(raw: pd.DataFrame, fmcg_mode: bool):
+    return clean_data(raw, fmcg_mode=fmcg_mode)
 
 
 def label_for(col):
@@ -227,24 +137,54 @@ if raw_df.empty:
     st.error("The uploaded file appears to be empty.")
     st.stop()
 
-with st.spinner("Cleaning and standardizing data..."):
-    df_full = clean_data(raw_df)
-
-st.success(f"File loaded — {df_full.shape[0]:,} rows × {df_full.shape[1]} columns after cleaning.")
-
-
 st.sidebar.header("📊 Analysis Mode")
 analysis_mode = st.sidebar.radio(
     "Data type", ["FMCG / Retail", "General Data"], index=0,
     help="FMCG mode auto-detects commercial columns (revenue, accounts, campaigns, "
-         "stock). General mode works on any dataset — you'll confirm your columns below.",
+         "stock) and renames common aliases. General mode leaves column names as they are.",
 )
 is_fmcg_mode = analysis_mode == "FMCG / Retail"
 
+with st.spinner("Cleaning and standardizing data..."):
+    df_full, cleaning_report = cached_clean(raw_df, is_fmcg_mode)
+
+st.success(f"File loaded — {df_full.shape[0]:,} rows × {df_full.shape[1]} columns after cleaning.")
+
+
+def render_data_quality(report):
+    r = report
+    with st.expander("Data quality — what cleaning changed", expanded=False):
+        st.markdown(
+            f"- **Rows:** {r.rows_in:,} in → {r.rows_out:,} kept "
+            f"({r.duplicates_removed:,} exact duplicates removed, {r.empty_rows_dropped:,} empty rows removed)\n"
+            f"- **Columns:** {r.cols_in} in → {r.cols_out} kept"
+            + (f" (empty columns dropped: {', '.join(r.empty_columns_dropped)})" if r.empty_columns_dropped else "")
+        )
+        if r.date_columns_converted:
+            st.markdown("- **Converted to dates:** " + ", ".join(f"`{c}`" for c in r.date_columns_converted))
+            for col, bad in r.unparseable_dates.items():
+                st.caption(f"`{col}`: some values could not be read as dates and are now blank, e.g. {', '.join(bad)}")
+        if r.numeric_columns_converted:
+            st.markdown("- **Text converted to numbers:** " + ", ".join(f"`{c}`" for c in r.numeric_columns_converted))
+        if r.alias_renames:
+            st.markdown("- **Renamed (FMCG aliases):** " + ", ".join(f"`{o}` → `{n}`" for o, n in r.alias_renames.items()))
+        if r.missing_by_column:
+            st.markdown("- **Missing values** (numbers are left blank and ignored in totals/averages; "
+                        f"text is shown as `{MISSING_TEXT}`):")
+            st.dataframe(
+                pd.DataFrame({"column": list(r.missing_by_column), "missing": list(r.missing_by_column.values())})
+                .assign(share=lambda t: (t["missing"] / max(r.rows_out, 1) * 100).round(1).astype(str) + "%"),
+                hide_index=True, width="content",
+            )
+        else:
+            st.markdown("- **Missing values:** none")
+
+
+render_data_quality(cleaning_report)
 
 numeric_cols = df_full.select_dtypes(include=[np.number]).columns.tolist()
-text_cols = df_full.select_dtypes(include=["object"]).columns.tolist()
-date_options = df_full.select_dtypes(include=["datetime64[ns]"]).columns.tolist()
+text_cols = [c for c in df_full.columns if pd.api.types.is_object_dtype(df_full[c]) or pd.api.types.is_string_dtype(df_full[c])]
+date_options = existing_date_columns(df_full)
 
 if is_fmcg_mode:
     volume_guess = find_first_match(df_full, "volume", ["volume", "unit", "qty", "quantity", "case"])
@@ -256,15 +196,17 @@ if is_fmcg_mode:
 
     metric_guess = revenue_guess or volume_guess or (numeric_cols[0] if numeric_cols else None)
     secondary_metric_guess = stock_guess or (volume_guess if volume_guess != metric_guess else None)
-    category_guess = account_guess
-    segment_guess = campaign_guess
+    ranked_text = guess_category_columns(df_full, text_cols)
+    category_guess = account_guess or (ranked_text[0] if ranked_text else None)
+    segment_guess = campaign_guess or next((c for c in ranked_text if c != category_guess), None)
 else:
     date_guess = date_options[0] if date_options else None
     metric_guess = numeric_cols[0] if numeric_cols else None
     remaining_numeric = [c for c in numeric_cols if c != metric_guess]
     secondary_metric_guess = remaining_numeric[0] if remaining_numeric else None
-    category_guess = text_cols[0] if text_cols else None
-    remaining_text = [c for c in text_cols if c != category_guess]
+    ranked_text = guess_category_columns(df_full, text_cols)
+    category_guess = ranked_text[0] if ranked_text else None
+    remaining_text = [c for c in ranked_text if c != category_guess]
     segment_guess = remaining_text[0] if remaining_text else None
 
 st.markdown("### ⚙️ Confirm what your columns mean")
@@ -302,6 +244,11 @@ with st.expander("Advanced (optional): secondary metric & secondary grouping"):
         )
     secondary_metric_col = None if secondary_pick == "(none)" else secondary_pick
     segment_col = None if segment_pick == "(none)" else segment_pick
+    metric_agg = st.radio(
+        "Combine the main metric per period/group as", list(AGGREGATIONS), horizontal=True,
+        format_func=AGGREGATIONS.get,
+        help="Use Sum for amounts like revenue or units; Average for rates, scores or salaries.",
+    )
 
 metric_label = label_for(metric_col) or "Metric"
 category_label = label_for(category_col) or "Category"
@@ -319,6 +266,16 @@ if date_col and df[date_col].notna().any():
     if isinstance(date_range, tuple) and len(date_range) == 2:
         start, end = date_range
         df = df[(df[date_col].dt.date >= start) & (df[date_col].dt.date <= end)]
+
+granularity = "week"
+if date_col and df_full[date_col].notna().any():
+    default_gran = auto_granularity(df_full[date_col])
+    granularity = st.sidebar.selectbox(
+        "Compare periods by", list(GRANULARITIES), index=list(GRANULARITIES).index(default_gran),
+        format_func=str.title,
+        help=f"Auto-selected '{default_gran}' from the span of your dates. Incomplete last periods "
+             "are excluded from period-over-period comparisons.",
+    )
 
 if category_col:
     all_categories = sorted(df_full[category_col].unique().tolist())
@@ -381,174 +338,43 @@ else:
             "server with pandas; the AI only proposes a query plan, it never runs code."
         )
 
-def period_over_period(df, metric_col, date_col, freq="W"):
-    if not (date_col and metric_col):
-        return None, None
-    ts = df.dropna(subset=[date_col]).set_index(date_col)[metric_col].resample(freq).sum().sort_index()
-    ts = ts[ts.index.notna()]
-    if len(ts) < 2 or ts.iloc[-2] == 0:
-        return ts, None
-    pct = (ts.iloc[-1] - ts.iloc[-2]) / ts.iloc[-2] * 100
-    return ts, pct
+# ---- computed once, reused by every tab and the PDF ----
+labels = Labels(metric=metric_label, category=category_label, segment=segment_label,
+                secondary=secondary_metric_label)
+period_series = aggregate_periods(df, date_col, metric_col, granularity, metric_agg) if metric_col else None
+comparison = period_over_period(period_series)
+insights = generate_insights(
+    df, metric_col=metric_col, category_col=category_col, date_col=date_col, segment_col=segment_col,
+    secondary_col=secondary_metric_col, comparison=comparison, granularity=granularity,
+    agg=metric_agg, labels=labels,
+)
+metric_total = (df[metric_col].sum() if metric_agg == "sum" else df[metric_col].mean()) if metric_col else None
+kpi_values = [
+    (f"{'Total' if metric_agg == 'sum' else 'Average'} {metric_label}", fmt_num(metric_total)),
+    (f"Total {secondary_metric_label}" if secondary_metric_col else "Records",
+     fmt_num(df[secondary_metric_col].sum()) if secondary_metric_col else f"{len(df):,}"),
+    (f"Active {category_label}s" if category_col else "Rows",
+     f"{df[category_col].nunique():,}" if category_col else f"{len(df):,}"),
+    (f"{granularity.title()}-over-{granularity} change",
+     f"{comparison.pct_change:+.1f}%" if comparison and comparison.pct_change is not None else "N/A"),
+]
 
 
-def category_growth_table(df, category_col, metric_col, date_col):
-    if not (category_col and metric_col and date_col):
-        return None
-    valid = df.dropna(subset=[date_col])
-    if valid[date_col].nunique() < 2:
-        return None
-    midpoint = valid[date_col].median()
-    first_half = valid[valid[date_col] <= midpoint].groupby(category_col)[metric_col].sum()
-    second_half = valid[valid[date_col] > midpoint].groupby(category_col)[metric_col].sum()
-    table = pd.DataFrame({"earlier_period": first_half, "later_period": second_half}).fillna(0)
-    table["change_pct"] = np.where(
-        table["earlier_period"] != 0,
-        (table["later_period"] - table["earlier_period"]) / table["earlier_period"] * 100,
-        np.nan,
-    )
-    return table.sort_values("later_period", ascending=False)
+def render_ai_turn(turn):
+    with st.chat_message("user"):
+        st.text(turn["question"])
+    with st.chat_message("assistant"):
+        st.markdown(groq_client.safe_markdown(turn["answer"]))
+        result = turn.get("result")
+        if result is not None:
+            with st.expander("Show calculation"):
+                for i, step in enumerate(turn.get("steps", []), 1):
+                    st.markdown(f"{i}. {step}")
+                if isinstance(result, (pd.DataFrame, pd.Series)):
+                    st.dataframe(result, width="stretch")
+                else:
+                    st.write(result)
 
-
-def linear_forecast(ts: pd.Series, periods_ahead: int = 4):
-    if ts is None or len(ts) < 4:
-        return None, None
-    y = ts.values.astype(float)
-    x = np.arange(len(y))
-    coeffs = np.polyfit(x, y, 1)
-    trend = np.poly1d(coeffs)
-    future_x = np.arange(len(y), len(y) + periods_ahead)
-    future_y = np.clip(trend(future_x), 0, None)
-    freq = ts.index.freq or pd.infer_freq(ts.index)
-    future_index = pd.date_range(ts.index[-1], periods=periods_ahead + 1, freq=freq or "W")[1:]
-    forecast = pd.Series(future_y, index=future_index)
-    direction = "upward" if coeffs[0] > 0 else "downward" if coeffs[0] < 0 else "flat"
-    return forecast, direction
-
-
-def generate_executive_insights(df, category_col, category_label, metric_col, metric_label,
-                                 date_col, segment_col, segment_label,
-                                 secondary_metric_col, secondary_metric_label):
-    insights = []
-
-    if category_col and metric_col:
-        by_cat = df.groupby(category_col)[metric_col].sum().sort_values(ascending=False)
-        total = by_cat.sum()
-        if len(by_cat) > 0 and total > 0:
-            top_name, top_val = by_cat.index[0], by_cat.iloc[0]
-            top_share = top_val / total * 100
-            insights.append(
-                f"**{top_name}** leads on {category_label.lower()}, contributing **{fmt_num(top_val)}** "
-                f"in {metric_label.lower()} — **{top_share:.1f}%** of the total across all "
-                f"{len(by_cat)} {category_label.lower()} groups."
-            )
-            if len(by_cat) > 1:
-                bottom_name, bottom_val = by_cat.index[-1], by_cat.iloc[-1]
-                if bottom_val > 0:
-                    insights.append(
-                        f"**{bottom_name}** is the weakest at **{fmt_num(bottom_val)}**, roughly "
-                        f"**{(top_val / bottom_val):.1f}x** below the top performer."
-                    )
-
-    ts, pct = period_over_period(df, metric_col, date_col, freq="W")
-    if pct is not None:
-        direction = "grew" if pct >= 0 else "declined"
-        insights.append(f"The most recent period-over-period {metric_label.lower()} trend **{direction} by {abs(pct):.1f}%**.")
-
-    growth_table = category_growth_table(df, category_col, metric_col, date_col)
-    if growth_table is not None and not growth_table["change_pct"].isna().all():
-        gt = growth_table.dropna(subset=["change_pct"])
-        if not gt.empty:
-            best, worst = gt["change_pct"].idxmax(), gt["change_pct"].idxmin()
-            insights.append(
-                f"Comparing the first and second half of the selected period, **{best}** posted the "
-                f"strongest growth (**{gt.loc[best, 'change_pct']:+.1f}%**), while **{worst}** saw the "
-                f"largest decline (**{gt.loc[worst, 'change_pct']:+.1f}%**)."
-            )
-
-    if segment_col and metric_col:
-        by_seg = df.groupby(segment_col)[metric_col].mean().sort_values(ascending=False)
-        if len(by_seg) > 1:
-            insights.append(
-                f"**{by_seg.index[0]}** shows the highest average {metric_label.lower()} per record "
-                f"among {segment_label.lower()} groups — a candidate to prioritize or extend."
-            )
-
-    if secondary_metric_col and category_col:
-        ratio_df = df.groupby(category_col)[[metric_col, secondary_metric_col]].sum()
-        if (ratio_df[secondary_metric_col] > 0).any():
-            ratio_df["ratio"] = ratio_df[metric_col] / ratio_df[secondary_metric_col].replace(0, np.nan)
-            high = ratio_df[ratio_df["ratio"] > ratio_df["ratio"].quantile(0.85)]
-            if not high.empty:
-                names = ", ".join(high.index.tolist()[:3])
-                insights.append(
-                    f"⚠️ **{names}** show an unusually high {metric_label.lower()}-to-"
-                    f"{secondary_metric_label.lower()} ratio — worth checking whether "
-                    f"{secondary_metric_label.lower()} is keeping pace."
-                )
-
-    if not insights:
-        insights.append("Not enough recognizable columns were confirmed above to generate detailed findings.")
-
-    return insights
-
-
-def _pdf_safe(text: str) -> str:
-    text = text.replace("**", "")
-    out = []
-    for ch in text:
-        if ch == "€":
-            out.append(ch)
-        else:
-            out.append(ch if ch.encode("latin-1", "ignore") else "")
-    return "".join(out)
-
-
-def generate_pdf_report(kpi_values, insights, ts, metric_label):
-    from fpdf import FPDF
-
-    pdf = FPDF()
-    pdf.set_auto_page_break(auto=True, margin=15)
-    pdf.add_page()
-
-    pdf.set_font("Helvetica", "B", 18)
-    pdf.cell(0, 10, "Data Analytics Report", ln=True)
-    pdf.set_font("Helvetica", "", 10)
-    pdf.set_text_color(100, 100, 100)
-    pdf.cell(0, 6, f"Generated {datetime.now().strftime('%Y-%m-%d %H:%M')}", ln=True)
-    pdf.set_text_color(0, 0, 0)
-    pdf.ln(4)
-
-    pdf.set_font("Helvetica", "B", 13)
-    pdf.cell(0, 8, "Key Performance Indicators", ln=True)
-    pdf.set_font("Helvetica", "", 11)
-    for label, value in kpi_values:
-        pdf.cell(0, 7, _pdf_safe(f"{label}: {value}"), ln=True)
-    pdf.ln(4)
-
-    pdf.set_font("Helvetica", "B", 13)
-    pdf.cell(0, 8, "Analyst Findings", ln=True)
-    pdf.set_font("Helvetica", "", 11)
-    for point in insights:
-        pdf.multi_cell(0, 6, _pdf_safe(f"- {point}"))
-    pdf.ln(2)
-
-    if ts is not None and len(ts) > 0:
-        try:
-            fig = px.area(x=ts.index, y=ts.values, title=f"{metric_label} Trend")
-            fig.update_layout(width=900, height=380)
-            img_bytes = fig.to_image(format="png", scale=2)
-            tmp_path = "/tmp/_report_chart.png"
-            with open(tmp_path, "wb") as f:
-                f.write(img_bytes)
-            pdf.ln(4)
-            pdf.set_font("Helvetica", "B", 13)
-            pdf.cell(0, 8, "Trend", ln=True)
-            pdf.image(tmp_path, w=180)
-        except Exception:
-            pass 
-
-    return bytes(pdf.output())
 
 tab_labels = ["📋 Executive Summary", "🤖 Ask Your Data"]
 if category_col:
@@ -573,72 +399,44 @@ tab_explorer = next(_iter)
 
 with tab_summary:
     st.markdown("### Key Performance Indicators")
-    kpi_cols = st.columns(4)
-    with kpi_cols[0]:
-        st.metric(f"Total {metric_label}", fmt_num(df[metric_col].sum()) if metric_col else "N/A")
-    with kpi_cols[1]:
-        st.metric(
-            f"Total {secondary_metric_label}" if secondary_metric_col else "Records",
-            fmt_num(df[secondary_metric_col].sum()) if secondary_metric_col else f"{len(df):,}",
-        )
-    with kpi_cols[2]:
-        st.metric(f"Active {category_label}s" if category_col else "Rows",
-                   f"{df[category_col].nunique():,}" if category_col else f"{len(df):,}")
-    with kpi_cols[3]:
-        _, pct = period_over_period(df, metric_col, date_col, freq="W")
-        st.metric("Latest Period-over-Period Growth", f"{pct:+.1f}%" if pct is not None else "N/A")
+    for kpi_col, (label, value) in zip(st.columns(len(kpi_values)), kpi_values):
+        kpi_col.metric(label, value)
+    if comparison is not None:
+        caption = (f"Change compares {period_label(comparison.current_start, granularity)} with "
+                   f"{period_label(comparison.previous_start, granularity)}.")
+        if comparison.excluded_partial is not None:
+            caption += (f" {period_label(comparison.excluded_partial, granularity).capitalize()} is incomplete "
+                        "and is not used for the comparison.")
+        st.caption(caption)
 
     st.divider()
     st.markdown("### 🧠 Analyst Findings")
     st.caption("Auto-generated directly from the filtered data above — not templated text.")
-    insights = generate_executive_insights(
-        df, category_col, category_label, metric_col, metric_label, date_col,
-        segment_col, segment_label, secondary_metric_col, secondary_metric_label,
-    )
-    for point in insights:
-        st.markdown(f"- {point}")
+    for item in insights:
+        st.markdown(f"- {item.text}")
 
     st.divider()
     st.markdown("### Overview")
-    ts, _ = period_over_period(df, metric_col, date_col, freq="W")
+    ts = period_series.values if period_series is not None else None
     if ts is not None and len(ts) > 0:
-        fig = px.area(x=ts.index, y=ts.values, title=f"{metric_label} Trend (Weekly)", labels={"x": "Date", "y": metric_label})
-        st.plotly_chart(fig, use_container_width=True)
+        fig = px.area(x=ts.index, y=ts.values, title=f"{metric_label} Trend ({granularity.title()})",
+                      labels={"x": "Date", "y": metric_label})
+        st.plotly_chart(fig, width="stretch")
     else:
         st.info("No date column confirmed — trend overview unavailable.")
 
     st.divider()
-    kpi_values = [
-        (f"Total {metric_label}", fmt_num(df[metric_col].sum()) if metric_col else "N/A"),
-        (f"Total {secondary_metric_label}" if secondary_metric_col else "Records",
-         fmt_num(df[secondary_metric_col].sum()) if secondary_metric_col else f"{len(df):,}"),
-        (f"Active {category_label}s" if category_col else "Rows",
-         f"{df[category_col].nunique():,}" if category_col else f"{len(df):,}"),
-    ]
     try:
-        pdf_bytes = generate_pdf_report(kpi_values, insights, ts, metric_label)
+        pdf_bytes, pdf_warnings = generate_pdf_report(kpi_values, [i.text for i in insights], ts, metric_label)
+        for w in pdf_warnings:
+            st.warning(w)
         st.download_button(
             "📄 Download Executive Summary (PDF)", data=pdf_bytes,
             file_name=f"executive_summary_{datetime.now().strftime('%Y%m%d_%H%M')}.pdf",
             mime="application/pdf",
         )
     except Exception as e:
-        st.caption(f"PDF export unavailable right now ({e}).")
-
-def render_ai_turn(turn):
-    with st.chat_message("user"):
-        st.text(turn["question"])
-    with st.chat_message("assistant"):
-        st.markdown(groq_client.safe_markdown(turn["answer"]))
-        result = turn.get("result")
-        if result is not None:
-            with st.expander("Show calculation"):
-                for i, step in enumerate(turn.get("steps", []), 1):
-                    st.markdown(f"{i}. {step}")
-                if isinstance(result, (pd.DataFrame, pd.Series)):
-                    st.dataframe(result, width="stretch")
-                else:
-                    st.write(result)
+        st.warning(f"PDF export failed ({type(e).__name__}: {e}).")
 
 
 with tab_ask:
@@ -685,10 +483,10 @@ if tab_category:
                 fig_bar = px.bar(cat_df, x=category_col, y=metric_col, title=f"{metric_label} by {category_label}",
                                   text_auto=".2s", color=metric_col, color_continuous_scale="Teal")
                 fig_bar.update_layout(xaxis_title=category_label, yaxis_title=metric_label, showlegend=False)
-                st.plotly_chart(fig_bar, use_container_width=True)
+                st.plotly_chart(fig_bar, width="stretch")
             with col2:
                 fig_pie = px.pie(cat_df, names=category_col, values=metric_col, title="Share of Total", hole=0.45)
-                st.plotly_chart(fig_pie, use_container_width=True)
+                st.plotly_chart(fig_pie, width="stretch")
 
             st.markdown("### Growth: Earlier Period vs. Later Period")
             growth_table = category_growth_table(df, category_col, metric_col, date_col)
@@ -699,7 +497,7 @@ if tab_category:
                     display_table.style.format({
                         "Earlier Period": "{:,.0f}", "Later Period": "{:,.0f}", "Change %": "{:+.1f}%"
                     }).background_gradient(subset=["Change %"], cmap="RdYlGn"),
-                    use_container_width=True,
+                    width="stretch",
                 )
             else:
                 st.info("Not enough date coverage to split into earlier/later periods.")
@@ -713,7 +511,7 @@ if tab_category:
                     title=f"{metric_label} vs. {secondary_metric_label} (bubble = {metric_label.lower()} size)",
                 )
                 fig_scatter.update_traces(textposition="top center")
-                st.plotly_chart(fig_scatter, use_container_width=True)
+                st.plotly_chart(fig_scatter, width="stretch")
 
 
 if tab_segment:
@@ -730,21 +528,21 @@ if tab_segment:
             with col1:
                 fig1 = px.bar(seg_totals, x=segment_col, y="total", title=f"Total {metric_label} by {segment_label}", text_auto=".2s")
                 fig1.update_layout(xaxis_title=segment_label, yaxis_title=metric_label)
-                st.plotly_chart(fig1, use_container_width=True)
+                st.plotly_chart(fig1, width="stretch")
             with col2:
                 fig2 = px.bar(seg_totals, x=segment_col, y="average", title=f"Average {metric_label} per Record",
                                text_auto=".2s", color_discrete_sequence=["#EF553B"])
                 fig2.update_layout(xaxis_title=segment_label, yaxis_title=f"Avg {metric_label}")
-                st.plotly_chart(fig2, use_container_width=True)
+                st.plotly_chart(fig2, width="stretch")
 
             if category_col:
                 st.markdown(f"### {metric_label} Heatmap — {category_label} × {segment_label}")
                 pivot = df.pivot_table(index=category_col, columns=segment_col, values=metric_col, aggfunc="sum", fill_value=0)
                 fig_heat = px.imshow(pivot, text_auto=".2s", aspect="auto", color_continuous_scale="Blues")
-                st.plotly_chart(fig_heat, use_container_width=True)
+                st.plotly_chart(fig_heat, width="stretch")
 
             st.markdown("### Summary Table")
-            st.dataframe(seg_totals.rename(columns={"total": "Total", "average": "Average", "records": "Records"}), use_container_width=True)
+            st.dataframe(seg_totals.rename(columns={"total": "Total", "average": "Average", "records": "Records"}), width="stretch")
 
 if tab_trends:
     with tab_trends:
@@ -752,41 +550,47 @@ if tab_trends:
             st.warning("No metric column confirmed — trend analysis needs one.")
         else:
             st.markdown("### Trend with Moving Average")
-            ts, _ = period_over_period(df, metric_col, date_col, freq="W")
+            ts = period_series.values if period_series is not None else None
             if ts is not None and len(ts) >= 2:
                 ma_window = min(4, len(ts))
                 moving_avg = ts.rolling(window=ma_window, min_periods=1).mean()
                 fig = go.Figure()
                 fig.add_trace(go.Scatter(x=ts.index, y=ts.values, mode="lines+markers", name=metric_label))
                 fig.add_trace(go.Scatter(x=moving_avg.index, y=moving_avg.values, mode="lines",
-                                          name=f"{ma_window}-Period Moving Avg", line=dict(dash="dash")))
-                fig.update_layout(title=f"{metric_label} — Weekly Trend & Moving Average", xaxis_title="Date", yaxis_title=metric_label)
-                st.plotly_chart(fig, use_container_width=True)
+                                         name=f"{ma_window}-period moving avg", line=dict(dash="dash")))
+                if period_series.partial_last:
+                    fig.add_trace(go.Scatter(x=[ts.index[-1]], y=[ts.values[-1]], mode="markers",
+                                             name="Incomplete period", marker=dict(symbol="circle-open", size=12)))
+                fig.update_layout(title=f"{metric_label} — {granularity.title()} trend & moving average",
+                                  xaxis_title="Date", yaxis_title=metric_label)
+                st.plotly_chart(fig, width="stretch")
 
                 st.markdown("### Simple Trend Forecast (Next 4 Periods)")
-                st.caption("A lightweight linear trend projection — useful for direction, not a substitute for a full forecasting model.")
-                forecast, direction = linear_forecast(ts, periods_ahead=4)
-                if forecast is not None:
+                st.caption("A linear trend fitted on complete periods only — useful for direction, "
+                           "not a substitute for a full forecasting model.")
+                fc = linear_forecast(period_series.complete, periods_ahead=4)
+                if fc is not None:
+                    hist = period_series.complete
                     fig_fc = go.Figure()
-                    fig_fc.add_trace(go.Scatter(x=ts.index, y=ts.values, mode="lines+markers", name="Actual"))
-                    fig_fc.add_trace(go.Scatter(x=forecast.index, y=forecast.values, mode="lines+markers",
-                                                 name="Forecast", line=dict(dash="dot", color="orange")))
-                    fig_fc.update_layout(title=f"{metric_label} Forecast — Trend is {direction.title()}", xaxis_title="Date", yaxis_title=metric_label)
-                    st.plotly_chart(fig_fc, use_container_width=True)
-                    st.info(f"The underlying trend over the selected period is **{direction}**.")
+                    fig_fc.add_trace(go.Scatter(x=hist.index, y=hist.values, mode="lines+markers", name="Actual"))
+                    fig_fc.add_trace(go.Scatter(x=fc.values.index, y=fc.values.values, mode="lines+markers",
+                                                name="Forecast", line=dict(dash="dot")))
+                    fig_fc.update_layout(title=f"{metric_label} forecast — trend is {fc.direction}",
+                                         xaxis_title="Date", yaxis_title=metric_label)
+                    st.plotly_chart(fig_fc, width="stretch")
                 else:
-                    st.info("Not enough weekly data points yet to build a trend forecast (need at least 4).")
+                    st.info(f"Not enough complete {granularity} periods to build a forecast (need at least 4).")
             else:
-                st.info("Not enough date coverage to plot a weekly trend.")
+                st.info(f"Not enough date coverage to plot a {granularity} trend.")
 
             if category_col:
                 st.markdown(f"### Trend by {category_label}")
                 multi_ts = df.dropna(subset=[date_col]).groupby(
-                    [pd.Grouper(key=date_col, freq="W"), category_col]
-                )[metric_col].sum().reset_index()
+                    [df[date_col].dt.to_period(GRANULARITIES[granularity]).dt.start_time.rename(date_col), category_col]
+                )[metric_col].agg(metric_agg).reset_index()
                 fig_multi = px.line(multi_ts, x=date_col, y=metric_col, color=category_col,
-                                     title=f"{metric_label} Over Time by {category_label}", markers=True)
-                st.plotly_chart(fig_multi, use_container_width=True)
+                                    title=f"{metric_label} over time by {category_label}", markers=True)
+                st.plotly_chart(fig_multi, width="stretch")
 
 if tab_secondary:
     with tab_secondary:
@@ -805,7 +609,7 @@ if tab_secondary:
             sec_df = df.groupby(category_col)[secondary_metric_col].sum().sort_values(ascending=False).reset_index()
             fig_sec = px.bar(sec_df, x=category_col, y=secondary_metric_col, title=f"{secondary_metric_label} by {category_label}",
                               color=secondary_metric_col, color_continuous_scale="Purples")
-            st.plotly_chart(fig_sec, use_container_width=True)
+            st.plotly_chart(fig_sec, width="stretch")
 
             if metric_col:
                 st.markdown("### Ratio & Outliers")
@@ -834,7 +638,7 @@ if tab_secondary:
                 })
                 st.dataframe(
                     display_risk.style.format({metric_label: "{:,.0f}", secondary_metric_label: "{:,.0f}", "Ratio %": "{:.1f}%"}),
-                    use_container_width=True,
+                    width="stretch",
                 )
 
 # ---------------------- TAB: DATA EXPLORER ----------------------
@@ -846,7 +650,7 @@ with tab_explorer:
     if search_term:
         mask = display_df.astype(str).apply(lambda col: col.str.contains(search_term, case=False, na=False)).any(axis=1)
         display_df = display_df[mask]
-    st.dataframe(display_df, use_container_width=True)
+    st.dataframe(display_df, width="stretch")
 
     st.markdown("### Download")
     csv_buffer = io.StringIO()
