@@ -1,0 +1,11 @@
+Order Date,delivery_time_min,updated_by,Sales,Revenue,City,Discount Rate,Empty
+2026-03-01,25.0,Arta,100.0,110.0,Prishtinë,0.1,
+2026-03-02,40.0,Ilir,,220.0,Prizren,,
+not a date,35.0,Nora,300.0,310.0, Pejë ,0.05,
+2026-03-04,,Arta,250.0,260.0,Prishtinë,0.0,
+2026-03-05,50.0,,120.0,130.0,,0.2,
+2026-03-06,30.0,Ilir,90.0,95.0,Gjakovë,0.1,
+2026-03-07,45.0,Nora,,80.0,Prizren,,
+2026-03-08,20.0,Arta,60.0,65.0,,0.0,
+2026-03-09,25.0,Ilir,75.0,80.0,Ferizaj,0.15,
+2026-03-10,25.0,Ilir,75.0,80.0,Ferizaj,0.15,

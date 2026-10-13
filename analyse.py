@@ -26,7 +26,9 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
-from groq import Groq
+
+from ai import groq_client
+from core import auth
 
 
 st.set_page_config(page_title="Data Analytics Dashboard", page_icon="📊", layout="wide")
@@ -36,27 +38,32 @@ st.caption(
     "dashboard, and writes up the key findings the way a senior analyst would."
 )
 
-def check_password():
+def get_secret(name, default=None):
     try:
-        configured_password = st.secrets.get("APP_PASSWORD", None)
+        return st.secrets.get(name, default)
     except Exception:
-        configured_password = None
+        return default
 
-    if configured_password is None:
-        return True  
 
-    def password_entered():
-        if st.session_state.get("password") == configured_password:
-            st.session_state["password_correct"] = True
-            del st.session_state["password"]
-        else:
-            st.session_state["password_correct"] = False
-
-    if st.session_state.get("password_correct", False):
+def check_password():
+    configured_password = get_secret("APP_PASSWORD")
+    if not configured_password:
         return True
 
-    st.text_input("🔒 Password", type="password", on_change=password_entered, key="password")
-    if "password_correct" in st.session_state and not st.session_state["password_correct"]:
+    state = st.session_state
+    if state.get("auth_ok", False):
+        return True
+
+    def password_entered():
+        supplied = state.pop("password", "")
+        state["auth_last"] = auth.register_attempt(state, supplied, configured_password)
+
+    locked_for = auth.seconds_remaining(state)
+    st.text_input("Password", type="password", on_change=password_entered, key="password",
+                  disabled=locked_for > 0)
+    if locked_for > 0:
+        st.error(f"Too many incorrect attempts. Try again in {locked_for} seconds.")
+    elif state.get("auth_last") == "wrong":
         st.error("Incorrect password.")
     return False
 
@@ -191,15 +198,27 @@ def opt_index(options, value):
         return 0
 
 
-uploaded_file = st.file_uploader("📁 Drop your CSV or Excel file here", type=["csv", "xlsx"])
+SAMPLE_FILES = {"FMCG sales demo": "data/samples/fmcg_sales_demo.csv", "HR demo": "data/samples/hr_demo.csv"}
 
-if uploaded_file is None:
+uploaded_file = st.file_uploader("📁 Drop your CSV or Excel file here", type=["csv", "xlsx"])
+sample_cols = st.columns(len(SAMPLE_FILES))
+for (sample_name, sample_path), col in zip(SAMPLE_FILES.items(), sample_cols):
+    if col.button(f"Try with {sample_name}"):
+        st.session_state["sample_file"] = sample_path
+
+if uploaded_file is not None:
+    st.session_state.pop("sample_file", None)
+    file_bytes, file_name = uploaded_file.getvalue(), uploaded_file.name
+elif st.session_state.get("sample_file"):
+    with open(st.session_state["sample_file"], "rb") as fh:
+        file_bytes, file_name = fh.read(), st.session_state["sample_file"]
+else:
     st.info("⬆️ Waiting for a file... Upload any CSV or Excel export.")
     st.stop()
 
 with st.spinner("Reading file..."):
     try:
-        raw_df = load_raw_file(uploaded_file.getvalue(), uploaded_file.name)
+        raw_df = load_raw_file(file_bytes, file_name)
     except Exception as e:
         st.error(f"Could not read the file: {e}")
         st.stop()
@@ -317,25 +336,50 @@ if df.empty:
 
 st.sidebar.caption(f"Showing {len(df):,} of {len(df_full):,} rows after filters.")
 
-st.sidebar.header("🤖 Ask Your Data")
-_default_key = ""
-try:
-    _default_key = st.secrets.get("GROQ_API_KEY", "")
-except Exception:
-    _default_key = ""
+st.sidebar.header("AI assistant")
+ai_disabled_by_admin = str(get_secret("DISABLE_AI", "")).lower() in {"1", "true", "yes"}
+ai_enabled = False
+share_values = False
+groq_api_key = ""
+groq_model = groq_client.MODELS[0]
 
-groq_api_key = st.sidebar.text_input(
-    "Groq API key (free)", value=_default_key, type="password",
-    help=(
-        "Get a free key at console.groq.com — no credit card required. "
-        "Not saved anywhere, only kept for this session. For a deployed app, "
-        "add it as a Streamlit Cloud secret named GROQ_API_KEY instead."
-    ),
-)
-groq_model = st.sidebar.selectbox(
-    "Model", ["openai/gpt-oss-20b", "openai/gpt-oss-120b"], index=0,
-    help="20B is faster with the most generous free daily limit. 120B is smarter for tricky questions.",
-)
+if ai_disabled_by_admin:
+    st.sidebar.caption("AI features are disabled for this deployment.")
+else:
+    ai_enabled = st.sidebar.toggle(
+        "Enable AI features", value=True,
+        help="When off, nothing is ever sent to the AI provider.",
+    )
+    if ai_enabled:
+        # The server-side key is used directly and never rendered into the page.
+        server_key = get_secret("GROQ_API_KEY")
+        if server_key:
+            groq_api_key = server_key
+            st.sidebar.success("AI enabled", icon=":material/check_circle:")
+        else:
+            groq_api_key = st.sidebar.text_input(
+                "Groq API key", type="password",
+                help="Get a free key at console.groq.com. Kept only in this browser session.",
+            )
+        groq_model = st.sidebar.selectbox(
+            "Model", groq_client.MODELS, index=0,
+            help="20B is faster with the most generous free limit. 120B handles trickier questions.",
+        )
+        share_values = st.sidebar.toggle(
+            "Send sample values to AI", value=False,
+            help="Off: only column names, types and ranges are sent. "
+                 "On: also up to 5 example values per text column and the result table of each question.",
+        )
+    with st.sidebar.expander("Privacy: what the AI sees"):
+        st.markdown(
+            "**Sent to Groq when you ask a question:** your question, column names, column types, "
+            "numeric min/max, date range, number of distinct values and row count.\n\n"
+            "**Only if *Send sample values* is on:** up to 5 example values per text column "
+            "(truncated to 40 characters) and the computed answer table (max 20 rows), so the AI "
+            "can phrase the answer.\n\n"
+            "**Never sent:** your file, full rows, or any API key. All calculations run on this "
+            "server with pandas; the AI only proposes a query plan, it never runs code."
+        )
 
 def period_over_period(df, metric_col, date_col, freq="W"):
     if not (date_col and metric_col):
@@ -506,111 +550,6 @@ def generate_pdf_report(kpi_values, insights, ts, metric_label):
 
     return bytes(pdf.output())
 
-FORBIDDEN_PATTERNS = [
-    "import", "open(", "exec(", "eval(", "__", "os.", "sys.", "subprocess",
-    "requests", "socket", "globals", "locals", "getattr", "setattr",
-    "delattr", "compile(", "input(", "write", "delete", "remove",
-]
-SAFE_BUILTINS = {
-    "len": len, "range": range, "sum": sum, "min": min, "max": max,
-    "sorted": sorted, "abs": abs, "round": round, "str": str, "int": int,
-    "float": float, "list": list, "dict": dict, "set": set, "tuple": tuple,
-    "enumerate": enumerate, "zip": zip, "True": True, "False": False, "None": None,
-}
-
-
-def get_schema_summary(df: pd.DataFrame) -> str:
-    lines = ["Columns available in `df` (already cleaned):"]
-    for col in df.columns:
-        dtype = str(df[col].dtype)
-        if pd.api.types.is_numeric_dtype(df[col]):
-            sample = f"range {df[col].min():.2f} to {df[col].max():.2f}"
-        elif pd.api.types.is_datetime64_any_dtype(df[col]):
-            sample = f"range {df[col].min().date()} to {df[col].max().date()}"
-        else:
-            uniques = df[col].dropna().unique()[:5]
-            sample = f"e.g. {', '.join(str(u) for u in uniques)}"
-        lines.append(f"- `{col}` ({dtype}): {sample}")
-    lines.append(f"\nTotal rows: {len(df)}")
-    return "\n".join(lines)
-
-
-def is_code_safe(code: str) -> bool:
-    lowered = code.lower()
-    return not any(pattern in lowered for pattern in FORBIDDEN_PATTERNS)
-
-
-def generate_pandas_code(client, model, question, schema_summary):
-    system_prompt = (
-        "You are a data analyst assistant. You write a single short pandas "
-        "snippet that answers the user's question using a dataframe called "
-        "`df` that already exists. Rules:\n"
-        "- Only use `df`, `pd`, and `np` — no imports, no file/network access.\n"
-        "- Assign the final answer to a variable called `result`.\n"
-        "- `result` should be a DataFrame, Series, or simple scalar (number/string).\n"
-        "- Keep it to a few lines. No comments, no explanation.\n"
-        "- Respond with ONLY the code, no markdown fences, no prose.\n\n"
-        f"{schema_summary}"
-    )
-    response = client.chat.completions.create(
-        model=model, max_tokens=400,
-        messages=[{"role": "system", "content": system_prompt}, {"role": "user", "content": question}],
-    )
-    code = response.choices[0].message.content.strip()
-    return code.replace("```python", "").replace("```", "").strip()
-
-
-def run_pandas_code(code: str, df: pd.DataFrame):
-    namespace = {"df": df.copy(), "pd": pd, "np": np, "result": None, "__builtins__": SAFE_BUILTINS}
-    exec(code, namespace)  # noqa: S102 — restricted namespace + keyword scan above
-    return namespace.get("result")
-
-
-def summarize_result_for_model(result) -> str:
-    if isinstance(result, (pd.DataFrame, pd.Series)):
-        return result.head(20).to_string()
-    return str(result)
-
-
-def generate_final_answer(client, model, question, result_text):
-    system_prompt = (
-        "You are a senior data analyst speaking to a non-technical colleague. "
-        "You are given a question and the computed result. Write a short, "
-        "direct, plain-language answer (2-4 sentences max). Use actual numbers "
-        "from the result. No jargon, no code, no markdown headers."
-    )
-    user_msg = f"Question: {question}\n\nComputed result:\n{result_text}"
-    response = client.chat.completions.create(
-        model=model, max_tokens=300,
-        messages=[{"role": "system", "content": system_prompt}, {"role": "user", "content": user_msg}],
-    )
-    return response.choices[0].message.content.strip()
-
-
-def answer_question(question, df, api_key, model):
-    client = Groq(api_key=api_key)
-    schema_summary = get_schema_summary(df)
-
-    code = generate_pandas_code(client, model, question, schema_summary)
-    if not is_code_safe(code):
-        return {"answer": "I can't run that request — it touched something outside the data itself.",
-                "code": code, "result": None, "error": "blocked"}
-
-    try:
-        result = run_pandas_code(code, df)
-    except Exception as e:
-        return {"answer": f"I couldn't compute that — the generated calculation failed ({e}). Try rephrasing.",
-                "code": code, "result": None, "error": str(e)}
-
-    result_text = summarize_result_for_model(result)
-    try:
-        final_answer = generate_final_answer(client, model, question, result_text)
-    except Exception as e:
-        final_answer = f"Computed the result, but couldn't phrase the answer ({e}). Raw result: {result_text}"
-
-    return {"answer": final_answer, "code": code, "result": result, "error": None}
-
-
 tab_labels = ["📋 Executive Summary", "🤖 Ask Your Data"]
 if category_col:
     tab_labels.append(f"📊 {category_label} Performance")
@@ -686,54 +625,47 @@ with tab_summary:
     except Exception as e:
         st.caption(f"PDF export unavailable right now ({e}).")
 
+def render_ai_turn(turn):
+    with st.chat_message("user"):
+        st.text(turn["question"])
+    with st.chat_message("assistant"):
+        st.markdown(groq_client.safe_markdown(turn["answer"]))
+        result = turn.get("result")
+        if result is not None:
+            with st.expander("Show calculation"):
+                for i, step in enumerate(turn.get("steps", []), 1):
+                    st.markdown(f"{i}. {step}")
+                if isinstance(result, (pd.DataFrame, pd.Series)):
+                    st.dataframe(result, width="stretch")
+                else:
+                    st.write(result)
+
+
 with tab_ask:
-    st.markdown("### Ask a question or give a task")
+    st.markdown("### Ask a question")
     st.caption(
-        "Ask in plain language — e.g. \"Which group grew the most last month?\" The app "
-        "writes and runs the calculation on your actual uploaded data, then explains the answer."
+        "Ask in plain language, e.g. \"Top 5 accounts by revenue last month\". The AI turns the "
+        "question into a query plan; the calculation itself runs here with pandas."
     )
 
-    if not groq_api_key:
-        st.warning(
-            "Enter a free Groq API key in the sidebar under **🤖 Ask Your Data** to use this "
-            "feature. Get one in about a minute at console.groq.com — no credit card needed."
-        )
+    if not ai_enabled:
+        st.info("AI features are turned off. Enable them in the sidebar to ask questions.")
+    elif not groq_api_key:
+        st.warning("Add a Groq API key in the sidebar to use this feature (free at console.groq.com).")
     else:
         if "chat_history" not in st.session_state:
             st.session_state.chat_history = []
 
         for turn in st.session_state.chat_history:
-            with st.chat_message("user"):
-                st.markdown(turn["question"])
-            with st.chat_message("assistant"):
-                st.markdown(turn["answer"])
-                if turn.get("result") is not None:
-                    with st.expander("See the underlying data"):
-                        if isinstance(turn["result"], (pd.DataFrame, pd.Series)):
-                            st.dataframe(turn["result"], use_container_width=True)
-                        else:
-                            st.write(turn["result"])
-                        st.code(turn["code"], language="python")
+            render_ai_turn(turn)
 
         question = st.chat_input("Ask a question about your data...")
         if question:
-            with st.chat_message("user"):
-                st.markdown(question)
-            with st.chat_message("assistant"):
-                with st.spinner("Analyzing..."):
-                    outcome = answer_question(question, df, groq_api_key, groq_model)
-                st.markdown(outcome["answer"])
-                if outcome.get("result") is not None:
-                    with st.expander("See the underlying data"):
-                        if isinstance(outcome["result"], (pd.DataFrame, pd.Series)):
-                            st.dataframe(outcome["result"], use_container_width=True)
-                        else:
-                            st.write(outcome["result"])
-                        st.code(outcome["code"], language="python")
-            st.session_state.chat_history.append({
-                "question": question, "answer": outcome["answer"],
-                "code": outcome["code"], "result": outcome["result"],
-            })
+            with st.spinner("Analyzing..."):
+                outcome = groq_client.answer_question(question, df, groq_api_key, groq_model,
+                                                      share_values=share_values)
+            render_ai_turn(outcome)
+            st.session_state.chat_history.append(outcome)
 
         if st.session_state.chat_history:
             if st.button("Clear conversation"):
