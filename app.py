@@ -1,7 +1,8 @@
 """
-Entry point and page layout. Business logic lives in core/, AI in ai/,
-presentation helpers in ui/, exports in reports/. All UI text goes through
-ui.i18n.t() so the app works in English and Albanian.
+TesseraAnalysis: entry point and page layout.
+
+Business logic lives in core/, AI in ai/, presentation in ui/, exports in
+reports/. All UI text goes through ui.i18n.t() (English and Albanian).
 
     streamlit run app.py
 """
@@ -9,6 +10,8 @@ ui.i18n.t() so the app works in English and Albanian.
 from __future__ import annotations
 
 import hashlib
+import hmac
+import uuid
 from dataclasses import asdict
 from datetime import datetime
 
@@ -17,29 +20,33 @@ import streamlit as st
 
 from ui import theme
 
-st.set_page_config(page_title=theme.APP_NAME, page_icon=":material/insights:", layout="wide",
-                   initial_sidebar_state="auto")
+st.set_page_config(page_title=f"{theme.APP_NAME} · free data analysis", page_icon=":material/grid_view:",
+                   layout="wide", initial_sidebar_state="auto")
 
 from ai import groq_client  # noqa: E402
 from core import auth, profiles  # noqa: E402
 from core.analysis import (ColumnConfig, Filters, apply_filters, label_for, ratio_table, run_analysis,  # noqa: E402
                            top_n_with_other)
 from core.cleaning import MISSING_TEXT, clean_data  # noqa: E402
-from core.detection import existing_date_columns, find_first_match, guess_category_columns, looks_like_fmcg  # noqa: E402
+from core.detection import (existing_date_columns, find_first_match, guess_category_columns,  # noqa: E402
+                            guess_entity_column, guess_quantity_column, looks_like_fmcg)
 from core.forecast import backtest_mae, holt_winters_forecast, linear_forecast  # noqa: E402
 from core.insights import fmt_num  # noqa: E402
-from core.loading import SAMPLES, read_sample, read_table  # noqa: E402
+from core.loading import (SAMPLES, LoadError, fetch_google_sheet, is_excel, list_sheets, read_sample,  # noqa: E402
+                          read_table)
 from core.metrics import AGGREGATIONS, GRANULARITIES, auto_granularity  # noqa: E402
+from core.usage import UsageTracker, visitor_id  # noqa: E402
 from reports.excel import build_excel  # noqa: E402
 from reports.pdf import ReportData, build_report  # noqa: E402
-from ui import charts  # noqa: E402
+from ui import charts, views  # noqa: E402
 from ui import components as ui  # noqa: E402
-from ui.i18n import fmt_date, insight_text, kpi_label, lang, period_label, t  # noqa: E402
+from ui.i18n import brief_sentences, fmt_date, insight_text, kpi_label, lang, period_label, t  # noqa: E402
 
 theme.register_plotly_template()
 theme.inject_css()
 state = st.session_state
 NONE = "(none)"
+REPO_URL = "https://github.com/arnishasaniii/ai-analytics-dashboard"
 
 
 # --------------------------------------------------------------------------- helpers
@@ -51,13 +58,31 @@ def get_secret(name, default=None):
         return default
 
 
-@st.cache_data(show_spinner=False, max_entries=8)
-def load_and_clean(file_bytes: bytes, file_name: str, fmcg_mode: bool):
-    raw = read_table(file_bytes, file_name)
+@st.cache_resource
+def usage_tracker() -> UsageTracker:
+    return UsageTracker(per_visitor=int(get_secret("AI_DAILY_LIMIT_PER_VISITOR", 20)),
+                        global_cap=int(get_secret("AI_DAILY_LIMIT_TOTAL", 600)))
+
+
+def current_visitor() -> str:
+    if "visitor" not in state:
+        try:
+            headers, ip = dict(st.context.headers), st.context.ip_address
+        except Exception:
+            headers, ip = {}, None
+        state["visitor"] = visitor_id(headers, ip, uuid.uuid4().hex,
+                                      salt=str(get_secret("USAGE_SALT", "tessera")))
+        usage_tracker().event("visit", state["visitor"])
+    return state["visitor"]
+
+
+@st.cache_data(show_spinner=False, max_entries=4, ttl="1h")
+def load_and_clean(file_bytes: bytes, file_name: str, fmcg_mode: bool, sheet: str | None):
+    raw = read_table(file_bytes, file_name, sheet=sheet)
     return clean_data(raw, fmcg_mode=fmcg_mode)
 
 
-@st.cache_data(show_spinner=False, max_entries=32)
+@st.cache_data(show_spinner=False, max_entries=16, ttl="30m")
 def analyse(df_full: pd.DataFrame, cfg: ColumnConfig, flt: Filters, granularity: str):
     df = apply_filters(df_full, cfg, flt)
     return df, (run_analysis(df, cfg, granularity) if len(df) else None)
@@ -78,7 +103,31 @@ def gran_name(g: str) -> str:
     return t(f"gran_{g}")
 
 
-# --------------------------------------------------------------------------- auth
+def load_error_message(e: Exception) -> str:
+    if isinstance(e, LoadError):
+        params = {k: (f"{v:,}" if isinstance(v, int) else v) for k, v in e.params.items()}
+        return t(f"err_{e.code}", **params)
+    return t("read_error", err=type(e).__name__)
+
+
+def page_footer():
+    ui.footer(get_secret("FEEDBACK_URL") or f"{REPO_URL}/issues/new", REPO_URL)
+    admin_view()
+
+
+def admin_view():
+    """Usage numbers for the owner: open the app with ?admin=<ADMIN_TOKEN secret>."""
+    token = get_secret("ADMIN_TOKEN")
+    given = st.query_params.get("admin")
+    if token and given and hmac.compare_digest(str(given), str(token)):
+        with st.expander(t("admin_title"), icon=":material/monitoring:"):
+            st.dataframe(pd.DataFrame(usage_tracker().stats()).fillna(0), hide_index=True, width="stretch")
+
+
+current_visitor()
+
+
+# --------------------------------------------------------------------------- auth (optional, for private use)
 
 def check_password() -> bool:
     expected = get_secret("APP_PASSWORD")
@@ -106,18 +155,16 @@ if not check_password():
 
 # --------------------------------------------------------------------------- step 1: source
 
-def set_source(file_bytes: bytes, file_name: str, fmcg: bool, label: str, sample: str | None = None):
+def set_source(file_bytes: bytes, file_name: str, fmcg: bool, label: str, sample: str | None = None,
+               kind: str = "file"):
+    sheets = list_sheets(file_bytes, file_name) if is_excel(file_name) else []
     state["source"] = {"bytes": file_bytes, "name": file_name, "label": label, "sample": sample,
-                       "id": hashlib.sha1(file_bytes).hexdigest()[:12]}
+                       "id": hashlib.sha1(file_bytes).hexdigest()[:12], "sheets": sheets,
+                       "sheet": sheets[0] if len(sheets) == 1 else None}
     state["fmcg_mode"] = fmcg
-    state.pop("cfg", None)
-    state.pop("chat_history", None)
-
-
-def source_label(src: dict) -> str:
-    if src.get("sample"):
-        return f"{t(f'sample_{src['sample']}_title')} ({t('sample_suffix')})"
-    return src["label"]
+    for k in ("cfg", "chat_history", "load_error"):
+        state.pop(k, None)
+    usage_tracker().event(kind, current_visitor())
 
 
 def on_upload():
@@ -126,29 +173,63 @@ def on_upload():
         return
     data = f.getvalue()
     try:
-        header = read_table(data, f.name).columns
-    except Exception:
-        header = []
+        sheets = list_sheets(data, f.name)
+        header = read_table(data, f.name, sheet=sheets[0] if sheets else None).columns
+    except Exception as e:
+        state["load_error"] = load_error_message(e)
+        return
     set_source(data, f.name, fmcg=looks_like_fmcg(header), label=f.name)
+
+
+def load_google_sheet():
+    url = state.get("gsheet_url", "")
+    try:
+        with st.spinner(t("gsheet_loading")):
+            data = fetch_google_sheet(url)
+            header = read_table(data, "sheet.csv").columns
+    except Exception as e:
+        state["load_error"] = load_error_message(e)
+        return
+    set_source(data, "google_sheet.csv", fmcg=looks_like_fmcg(header), label="Google Sheet", kind="gsheet")
 
 
 def landing():
     ui.brand_header()
-    ui.step_indicator(1)
+    ui.hero()
+    if state.get("load_error"):
+        st.error(state.pop("load_error"), icon=":material/error:")
+
+    ui.section_header(t("start_title"))
     with st.container(border=True):
-        ui.section_header(t("upload_title"), t("upload_sub"))
-        st.file_uploader(t("upload_label"), type=["csv", "xlsx"], key="uploader",
-                         on_change=on_upload, label_visibility="collapsed")
-    ui.section_header(t("try_sample"))
-    cols = st.columns(len(SAMPLES))
-    for col, sample in zip(cols, SAMPLES.values()):
-        with col, st.container(border=True):
-            st.markdown(f"**{t(f'sample_{sample.key}_title')}**")
-            st.caption(t(f"sample_{sample.key}_desc"))
-            if st.button(t("open_demo"), key=f"sample_{sample.key}", icon=":material/play_arrow:"):
-                data, name = read_sample(sample.key)
-                set_source(data, name, fmcg=sample.fmcg, label=sample.title, sample=sample.key)
-                st.rerun()
+        up, gs = st.tabs([f":material/upload_file: {t('src_upload')}", f":material/table: {t('src_gsheet')}"])
+        with up:
+            st.file_uploader(t("upload_label"), type=["csv", "xlsx", "xls"], key="uploader",
+                             on_change=on_upload, label_visibility="collapsed")
+            st.caption(t("upload_sub"))
+        with gs:
+            with st.form("gsheet_form", border=False):
+                st.text_input(t("gsheet_label"), key="gsheet_url",
+                              placeholder="https://docs.google.com/spreadsheets/d/…", help=t("gsheet_help"))
+                if st.form_submit_button(t("gsheet_button"), icon=":material/download:"):
+                    load_google_sheet()
+                    st.rerun()
+
+    ui.section_header(t("samples_title"))
+    with st.container(key="sample_grid"):
+        for sample in SAMPLES.values():
+            with st.container(border=True):
+                st.markdown(f"**{t(f'sample_{sample.key}_title')}**")
+                st.caption(t(f"sample_{sample.key}_desc"))
+                if st.button(t("open_demo"), key=f"sample_{sample.key}", icon=":material/play_arrow:"):
+                    data, name = read_sample(sample.key)
+                    set_source(data, name, fmcg=sample.fmcg, label=sample.key, sample=sample.key, kind="sample")
+                    st.rerun()
+
+    ui.section_header(t("how_title"))
+    ui.how_it_works()
+    ui.section_header(t("features_title"))
+    ui.feature_grid()
+    page_footer()
 
 
 if "source" not in state:
@@ -156,30 +237,53 @@ if "source" not in state:
     st.stop()
 
 source = state["source"]
+
+
+def source_label(src: dict) -> str:
+    if src.get("sample"):
+        return f"{t(f'sample_{src['sample']}_title')} ({t('sample_suffix')})"
+    return src["label"] + (f" · {src['sheet']}" if src.get("sheet") and len(src.get("sheets", [])) > 1 else "")
+
+
+# sheet picker for workbooks with several sheets
+if source.get("sheets") and source.get("sheet") is None:
+    ui.brand_header()
+    ui.step_indicator(1)
+    with st.container(border=True, width=520):
+        picked = st.radio(t("sheet_pick"), source["sheets"], key="sheet_choice")
+        if st.button(t("continue"), type="primary", icon=":material/arrow_forward:"):
+            source["sheet"] = picked
+            st.rerun()
+    st.stop()
+
 source_name = source_label(source)
 
 
 # --------------------------------------------------------------------------- sidebar: data settings
 
+def start_over():
+    for k in ("source", "cfg", "chat_history", "cfg_draft", "skip_profile"):
+        state.pop(k, None)
+
+
 with st.sidebar:
     st.header(t("side_data"))
     st.caption(source_name)
     fmcg_mode = st.toggle(t("fmcg_toggle"), key="fmcg_mode", help=t("fmcg_help"))
-    if st.button(t("start_over"), icon=":material/restart_alt:", width="stretch"):
-        for k in ("source", "cfg", "chat_history"):
-            state.pop(k, None)
-        st.rerun()
+    st.button(t("start_over"), icon=":material/restart_alt:", width="stretch", on_click=start_over)
 
 try:
     with st.spinner(t("reading")):
-        df_full, cleaning_report = load_and_clean(source["bytes"], source["name"], fmcg_mode)
+        df_full, cleaning_report = load_and_clean(source["bytes"], source["name"], fmcg_mode, source.get("sheet"))
 except Exception as e:
-    st.error(t("read_error", err=f"{type(e).__name__}: {e}"))
-    st.stop()
+    state["load_error"] = load_error_message(e)
+    start_over()
+    st.rerun()
 
 if df_full.empty:
-    st.error(t("no_usable_rows"))
-    st.stop()
+    state["load_error"] = t("no_usable_rows")
+    start_over()
+    st.rerun()
 
 numeric_cols = [c for c in df_full.columns if pd.api.types.is_numeric_dtype(df_full[c])]
 text_cols = [c for c in df_full.columns
@@ -191,6 +295,8 @@ date_cols = existing_date_columns(df_full)
 
 def guess_config() -> ColumnConfig:
     ranked = guess_category_columns(df_full, text_cols)
+    entity = guess_entity_column(df_full, text_cols)
+    ranked = [c for c in ranked if c != entity]
     if fmcg_mode:
         volume = find_first_match(df_full, "volume", ["volume", "unit", "qty", "quantity", "case"])
         revenue = find_first_match(df_full, "revenue", ["revenue", "sales", "turnover", "value", "amount"])
@@ -202,26 +308,38 @@ def guess_config() -> ColumnConfig:
         category = account or (ranked[0] if ranked else None)
         return ColumnConfig(
             date_col=date if date in date_cols else (date_cols[0] if date_cols else None),
-            metric_col=metric,
-            category_col=category,
+            metric_col=metric, category_col=category,
             segment_col=campaign or next((c for c in ranked if c != category), None),
             secondary_col=stock or (volume if volume != metric else None),
+            entity_col=entity, quantity_col=volume if volume and volume != metric else None,
         )
-    metric = numeric_cols[0] if numeric_cols else None
-    category = ranked[0] if ranked else None
+    def first_match(keywords, exclude=()):
+        # keyword order is the priority order (revenue beats spend)
+        for k in keywords:
+            for c in numeric_cols:
+                if k in c and c not in exclude:
+                    return c
+        return None
+
+    metric = first_match(("revenue", "sales", "amount", "actual", "value", "salary", "spend")) \
+        or (numeric_cols[0] if numeric_cols else None)
+    quantity = guess_quantity_column(df_full, numeric_cols, exclude=(metric,))
+    # a secondary metric only makes sense when it's something to compare against
+    secondary = first_match(("budget", "target", "plan", "cost", "spend", "stock", "inventory"), exclude=(metric,))
+    # with a quantity column, the product is the most useful grouping (price/volume/mix works per item)
+    product = next((c for c in ranked if any(k in c for k in ("product", "item", "sku", "article"))), None)
+    category = (product if quantity and product else None) or (ranked[0] if ranked else None)
     return ColumnConfig(
         date_col=date_cols[0] if date_cols else None,
-        metric_col=metric,
-        category_col=category,
+        metric_col=metric, category_col=category,
         segment_col=next((c for c in ranked if c != category), None),
-        secondary_col=next((c for c in numeric_cols if c != metric), None),
+        secondary_col=secondary, entity_col=entity, quantity_col=quantity,
     )
 
 
 def confirm_columns():
     ui.brand_header()
     ui.step_indicator(2)
-    # configs live in session_state as plain dicts (robust across module reloads)
     current = ColumnConfig(**state["cfg_draft"]) if state.get("cfg_draft") else guess_config()
     fmt = lambda c: t("none_option") if c == NONE else label_for(c)  # noqa: E731
 
@@ -247,6 +365,13 @@ def confirm_columns():
                                     format_func=fmt, help=t("secondary_group_help"))
             agg = a3.segmented_control(t("combine"), list(AGGREGATIONS), default=current.agg, required=True,
                                        format_func=lambda a: t(f"agg_{a}"), help=t("combine_help"))
+            b1, b2, _ = st.columns(3)
+            ent_opts = [NONE] + text_cols
+            qty_opts = [NONE] + [c for c in numeric_cols if c != metric_pick]
+            ent_pick = b1.selectbox(t("entity_col"), ent_opts, index=opt_index(ent_opts, current.entity_col),
+                                    format_func=fmt, help=t("entity_help"))
+            qty_pick = b2.selectbox(t("quantity_col"), qty_opts, index=opt_index(qty_opts, current.quantity_col),
+                                    format_func=fmt, help=t("quantity_help"))
 
         with st.expander(t("dq_expander"), icon=":material/fact_check:"):
             render_data_quality()
@@ -264,21 +389,24 @@ def confirm_columns():
         if st.button(t("build"), type="primary", icon=":material/arrow_forward:", key="build_dashboard"):
             apply_config(asdict(ColumnConfig(date_col=none_if(date_pick), metric_col=none_if(metric_pick),
                                              category_col=none_if(cat_pick), segment_col=none_if(seg_pick),
-                                             secondary_col=none_if(sec_pick), agg=agg or "sum")),
+                                             secondary_col=none_if(sec_pick), agg=agg or "sum",
+                                             entity_col=none_if(ent_pick), quantity_col=none_if(qty_pick))),
                          remember=remember)
             st.rerun()
+    page_footer()
 
 
 def apply_config(config: dict, remember: bool, profile_name: str | None = None):
-    state["cfg"] = config
+    state["cfg"] = {k: config.get(k) for k in ColumnConfig.__dataclass_fields__}
+    state["cfg"]["agg"] = state["cfg"]["agg"] or "sum"
     state["cfg_source"] = (source["id"], fmcg_mode)
     state.pop("cfg_draft", None)
     state.pop("skip_profile", None)
     state["profile_name"] = profile_name
     if remember:
         try:
-            profiles.save(layout_sig, config, name=source["label"])
-            state["profile_name"] = source["label"]
+            profiles.save(layout_sig, state["cfg"], name=source_name)
+            state["profile_name"] = source_name
         except OSError:
             st.toast(t("save_failed"), icon=":material/warning:")
 
@@ -354,6 +482,12 @@ def category_filter(col: str, label: str, key: str):
     return tuple(selected) if selected else None
 
 
+def edit_mapping():
+    state["cfg_draft"] = asdict(cfg)
+    state["skip_profile"] = True
+    state.pop("cfg", None)
+
+
 with st.sidebar:
     st.header(t("filters"))
     date_range = None
@@ -371,11 +505,7 @@ with st.sidebar:
         ) or default_gran
     cat_filter = category_filter(cfg.category_col, labels.category, "cat") if cfg.category_col else None
     seg_filter = category_filter(cfg.segment_col, labels.segment, "seg") if cfg.segment_col else None
-    if st.button(t("edit_mapping"), icon=":material/tune:", width="stretch"):
-        state["cfg_draft"] = asdict(cfg)
-        state["skip_profile"] = True
-        state.pop("cfg", None)
-        st.rerun()
+    st.button(t("edit_mapping"), icon=":material/tune:", width="stretch", on_click=edit_mapping)
     if state.get("profile_name"):
         st.caption(t("mapping_in_use", name=state["profile_name"]))
         with st.container(horizontal=True):
@@ -391,16 +521,17 @@ with st.sidebar:
     st.header(t("ai_header"))
     ai_disabled_by_admin = str(get_secret("DISABLE_AI", "")).lower() in {"1", "true", "yes"}
     ai_enabled, share_values, groq_api_key, groq_model = False, False, "", groq_client.MODELS[0]
+    server_key = get_secret("GROQ_API_KEY")
     if ai_disabled_by_admin:
         st.caption(t("ai_disabled_admin"))
     else:
         ai_enabled = st.toggle(t("ai_toggle"), value=True, key="ai_enabled", help=t("ai_toggle_help"))
         if ai_enabled:
-            server_key = get_secret("GROQ_API_KEY")
             if server_key:
                 # used server-side only, never rendered into the page
                 groq_api_key = server_key
-                st.badge(t("ai_enabled"), icon=":material/check_circle:", color="green")
+                left, _ = usage_tracker().remaining(current_visitor())
+                st.badge(t("ai_left", n=left), icon=":material/check_circle:", color="green" if left else "gray")
             else:
                 groq_api_key = st.text_input(t("groq_key"), type="password", key="user_groq_key",
                                              help=t("groq_key_help"))
@@ -423,6 +554,7 @@ ui.brand_header(right_caption=" · ".join(
 
 if analysis is None:
     ui.empty_state(t("no_rows_title"), t("no_rows_body"), icon="filter_alt_off")
+    page_footer()
     st.stop()
 
 
@@ -454,21 +586,27 @@ if chips:
             st.button(t("clear_all"), key="chip_clear_all", type="tertiary",
                       on_click=lambda: [reset_widget(k, v) for _, k, v in chips])
 
+has_time = bool(cfg.date_col and df[cfg.date_col].notna().any())
 tab_names = [("overview", f":material/dashboard: {t('tab_overview')}"), ("ask", f":material/forum: {t('tab_ask')}")]
 if cfg.category_col:
     tab_names.append(("category", f":material/bar_chart: {labels.category}"))
 if cfg.segment_col:
     tab_names.append(("segment", f":material/donut_small: {labels.segment}"))
-if cfg.date_col and cfg.metric_col:
+if has_time and cfg.metric_col:
     tab_names.append(("trends", f":material/show_chart: {t('tab_trends')}"))
+if has_time:
+    tab_names.append(("compare", f":material/compare_arrows: {t('tab_compare')}"))
+if has_time and cfg.entity_col:
+    tab_names.append(("retention", f":material/group: {t('tab_retention')}"))
 if cfg.secondary_col:
     tab_names.append(("secondary", f":material/inventory_2: {labels.secondary}"))
+tab_names.append(("explore", f":material/insights: {t('tab_explore')}"))
 tab_names.append(("data", f":material/table_view: {t('tab_data')}"))
 tabs = dict(zip([k for k, _ in tab_names], st.tabs([v for _, v in tab_names], key=f"main_tabs_{lang()}",
                                                     on_change="rerun")))
 
 
-@st.cache_data(show_spinner=False, max_entries=16)
+@st.cache_data(show_spinner=False, max_entries=16, ttl="30m")
 def forecasts(history: pd.Series, gran: str):
     lin = linear_forecast(history, periods_ahead=4)
     try:
@@ -524,6 +662,7 @@ def build_pdf() -> bytes:
     )
     pdf, warnings = build_report(data)
     state["pdf_warnings"] = warnings
+    usage_tracker().event("export_pdf", current_visitor())
     return pdf
 
 
@@ -539,6 +678,7 @@ def build_xlsx() -> bytes:
         t("dq_aliases"): ", ".join(f"{o} → {n}" for o, n in r.alias_renames.items()) or none,
         **{t("dq_missing_col", col=c): n for c, n in r.missing_by_column.items()},
     }
+    usage_tracker().event("export_xlsx", current_visitor())
     return build_excel(
         app_name=theme.APP_NAME, title=t("report_title"), source_label=source_name, date_span=span_text,
         filters=[text for text, _, _ in chips],
@@ -569,9 +709,11 @@ def export_buttons(key: str):
 # ---- overview
 if tabs["overview"].open:
     with tabs["overview"]:
+        ui.tour_card()
         ui.kpi_row(analysis.kpis, labels, cfg.agg)
         if (cap := comparison_caption()):
             st.caption(cap)
+        ui.brief_card(brief_sentences(analysis, labels, granularity, cfg.agg))
 
         ui.section_header(t("findings"), t("findings_sub"))
         ui.insight_grid(analysis.insights, labels, granularity)
@@ -606,7 +748,10 @@ def render_ai_turn(turn, idx):
         with st.container(border=True, key=f"answer_{idx}"):
             st.markdown(answer)
             result = turn.get("result")
-            if isinstance(result, (pd.DataFrame, pd.Series)) and len(result) <= 25:
+            fig = charts.auto_result_chart(result) if isinstance(result, pd.DataFrame) else None
+            if fig is not None:
+                ui.chart(fig, key=f"answer_chart_{idx}")
+            elif isinstance(result, (pd.DataFrame, pd.Series)) and len(result) <= 25:
                 ui.show_table(result, hide_index=True)
             with st.container(horizontal=True):
                 if result is not None:
@@ -646,29 +791,45 @@ def queue_suggestion():
     state["ask_suggestion"] = None
 
 
+@st.fragment
+def ask_panel():
+    ui.section_header(t("ask_title"), t("ask_sub"))
+    if not ai_enabled:
+        st.info(t("ai_off"))
+        return
+    if not groq_api_key:
+        st.warning(t("need_key"))
+        return
+    using_server_key = bool(server_key) and groq_api_key == server_key
+    history = state.setdefault("chat_history", [])
+    st.pills("Suggestions", suggested_questions(), key="ask_suggestion",
+             on_change=queue_suggestion, label_visibility="collapsed")
+    for i, turn in enumerate(history):
+        render_ai_turn(turn, i)
+    question = st.chat_input(t("chat_placeholder")) or state.pop("pending_question", None)
+    if question:
+        if using_server_key:
+            left, reason = usage_tracker().remaining(current_visitor())
+            if left <= 0:
+                st.warning(t("ai_limit_global" if reason == "global" else "ai_limit_visitor"),
+                           icon=":material/hourglass:")
+                return
+            usage_tracker().record_question(current_visitor())
+        with st.spinner(t("analysing")):
+            outcome = groq_client.answer_question(question, df, groq_api_key, groq_model,
+                                                  share_values=share_values, lang=lang())
+        render_ai_turn(outcome, len(history))
+        history.append(outcome)
+    if history and st.button(t("clear_chat"), icon=":material/delete_sweep:"):
+        state["chat_history"] = []
+        st.rerun(scope="fragment")
+    if using_server_key:
+        st.caption(t("ai_left", n=usage_tracker().remaining(current_visitor())[0]))
+
+
 if tabs["ask"].open:
     with tabs["ask"]:
-        ui.section_header(t("ask_title"), t("ask_sub"))
-        if not ai_enabled:
-            st.info(t("ai_off"))
-        elif not groq_api_key:
-            st.warning(t("need_key"))
-        else:
-            history = state.setdefault("chat_history", [])
-            st.pills("Suggestions", suggested_questions(), key="ask_suggestion",
-                     on_change=queue_suggestion, label_visibility="collapsed")
-            for i, turn in enumerate(history):
-                render_ai_turn(turn, i)
-            question = st.chat_input(t("chat_placeholder")) or state.pop("pending_question", None)
-            if question:
-                with st.spinner(t("analysing")):
-                    outcome = groq_client.answer_question(question, df, groq_api_key, groq_model,
-                                                          share_values=share_values, lang=lang())
-                render_ai_turn(outcome, len(history))
-                history.append(outcome)
-            if history and st.button(t("clear_chat"), icon=":material/delete_sweep:"):
-                state["chat_history"] = []
-                st.rerun()
+        ask_panel()
 
 
 # ---- category
@@ -687,6 +848,8 @@ if "category" in tabs and tabs["category"].open:
                     ui.chart(charts.share(analysis.category_table))
                 else:
                     st.caption(t("shares_sum_only"))
+            if cfg.agg == "sum":
+                views.pareto_block(analysis.category_table, labels)
             with st.container(border=True):
                 ui.section_header(t("growth_title"), t("growth_sub"))
                 g = analysis.growth_table
@@ -787,6 +950,18 @@ if "trends" in tabs and tabs["trends"].open:
                     ui.chart(charts.lines_by_category(multi, cfg.date_col, cfg.category_col, cfg.metric_col))
 
 
+# ---- compare
+if "compare" in tabs and tabs["compare"].open:
+    with tabs["compare"]:
+        views.compare_tab(df, cfg, labels)
+
+
+# ---- retention
+if "retention" in tabs and tabs["retention"].open:
+    with tabs["retention"]:
+        views.retention_tab(df, cfg)
+
+
 # ---- secondary
 if "secondary" in tabs and tabs["secondary"].open:
     with tabs["secondary"]:
@@ -819,6 +994,12 @@ if "secondary" in tabs and tabs["secondary"].open:
                                             ratio_col: st.column_config.NumberColumn(format="%.1f%%")})
 
 
+# ---- explore
+if tabs["explore"].open:
+    with tabs["explore"]:
+        views.explore_tab(df, numeric_cols, text_cols, date_cols)
+
+
 # ---- data
 if tabs["data"].open:
     with tabs["data"]:
@@ -834,3 +1015,5 @@ if tabs["data"].open:
         with st.container(border=True):
             ui.section_header(t("dq_title"), t("dq_sub"))
             render_data_quality()
+
+page_footer()

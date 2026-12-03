@@ -98,6 +98,99 @@ def hr_demo(rng: np.random.Generator, n: int = 420) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+CATALOG = {  # product: (category, base price €)
+    "Linen Shirt": ("Apparel", 39.0), "Denim Jacket": ("Apparel", 89.0), "Wool Scarf": ("Apparel", 25.0),
+    "Ceramic Mug": ("Home", 14.0), "Oak Lamp": ("Home", 65.0), "Cotton Throw": ("Home", 45.0),
+    "Trail Bottle": ("Outdoor", 22.0), "Day Pack": ("Outdoor", 75.0), "Camp Stove": ("Outdoor", 110.0),
+    "Gift Card": ("Gifts", 50.0),
+}
+COUNTRIES = {"Kosovo": 0.34, "Albania": 0.22, "North Macedonia": 0.12, "Germany": 0.18, "Switzerland": 0.14}
+
+
+def ecommerce_demo(rng: np.random.Generator, n_customers: int = 2200) -> pd.DataFrame:
+    """Orders with repeat customers (for retention) and a June 2026 price rise (for price/volume/mix)."""
+    start, end = pd.Timestamp("2025-01-01"), pd.Timestamp("2026-09-30")
+    days = (end - start).days
+    products = list(CATALOG)
+    weights = np.array([9, 4, 5, 8, 3, 4, 7, 3, 1.5, 2.5])
+    weights = weights / weights.sum()
+    rows, order_no = [], 50000
+    for c in range(n_customers):
+        first = start + pd.Timedelta(days=int(days * rng.random() ** 0.85))
+        country = rng.choice(list(COUNTRIES), p=list(COUNTRIES.values()))
+        channel = rng.choice(["Web", "Mobile app", "Marketplace"], p=[0.5, 0.35, 0.15])
+        loyal = rng.random()
+        when = first
+        while when <= end:
+            order_no += 1
+            for _ in range(int(rng.choice([1, 1, 1, 2, 2, 3]))):
+                product = rng.choice(products, p=weights)
+                category, price = CATALOG[product]
+                if when >= pd.Timestamp("2026-06-01") and category in ("Home", "Outdoor"):
+                    price *= 1.08                                   # summer price rise
+                discount = rng.choice([0, 0, 0, 0.1, 0.2])
+                qty = int(rng.choice([1, 1, 1, 2, 3]))
+                rows.append({
+                    "Order Date": when.date(), "Order ID": f"SO-{order_no}", "Customer ID": f"C{10000 + c}",
+                    "Country": country, "Channel": channel, "Category": category, "Product": product,
+                    "Quantity": qty, "Unit Price (€)": round(price, 2), "Discount": discount,
+                    "Revenue (€)": round(qty * price * (1 - discount), 2),
+                })
+            # loyal customers come back sooner and more often
+            if rng.random() > 0.35 + 0.55 * loyal:
+                break
+            when = when + pd.Timedelta(days=int(rng.exponential(25 + 90 * (1 - loyal))) + 3)
+    return pd.DataFrame(rows).sort_values(["Order Date", "Order ID"]).reset_index(drop=True)
+
+
+def marketing_demo(rng: np.random.Generator) -> pd.DataFrame:
+    channels = {  # channel: (daily spend €, cost per click €, conversion rate, avg order €)
+        "Google Ads": (180, 0.55, 0.035, 62), "Meta Ads": (150, 0.38, 0.022, 55),
+        "TikTok Ads": (90, 0.21, 0.012, 41), "Email": (12, 0.02, 0.045, 58), "Organic Search": (0, 0.0, 0.03, 60),
+    }
+    rows = []
+    for d in pd.date_range("2025-01-01", "2026-09-30", freq="D"):
+        season = 1 + 0.3 * np.sin((d.dayofyear - 300) / 365 * 2 * np.pi)
+        for ch, (spend, cpc, cr, aov) in channels.items():
+            campaign = ("Black Friday" if d.month == 11 else "Summer Sale" if d.month in (6, 7)
+                        else "Always on")
+            boost = 1.8 if campaign == "Black Friday" else 1.25 if campaign == "Summer Sale" else 1.0
+            day_spend = spend * boost * rng.uniform(0.8, 1.2)
+            if ch == "TikTok Ads" and d < pd.Timestamp("2025-09-01"):
+                day_spend = 0.0                                     # channel launched in September 2025
+            clicks = int(day_spend / cpc * rng.uniform(0.85, 1.15)) if cpc else int(rng.normal(700, 90) * season)
+            if ch == "TikTok Ads" and day_spend == 0:
+                clicks = 0
+            impressions = int(clicks * rng.uniform(25, 45))
+            conversions = int(rng.binomial(max(clicks, 0), min(cr * season, 0.2)))
+            rows.append({"Date": d.date(), "Channel": ch, "Campaign": campaign, "Spend (€)": round(day_spend, 2),
+                         "Impressions": impressions, "Clicks": clicks, "Conversions": conversions,
+                         "Revenue (€)": round(conversions * aov * rng.uniform(0.85, 1.15), 2)})
+    return pd.DataFrame(rows)
+
+
+def finance_demo(rng: np.random.Generator) -> pd.DataFrame:
+    depts = {"Sales": 1.0, "Marketing": 0.7, "Operations": 1.3, "IT": 0.8, "HR": 0.35, "Finance": 0.4}
+    cats = {"Salaries": 30000, "Software": 4000, "Travel": 2500, "Office": 3000, "Contractors": 6000}
+    rows = []
+    for m in pd.date_range("2024-01-01", "2026-09-01", freq="MS"):
+        for dept, size in depts.items():
+            for cat, base in cats.items():
+                budget = base * size * (1.04 if m.year >= 2025 else 1.0)
+                drift = 1.0 + (0.12 if (dept == "Marketing" and cat == "Contractors" and m >= pd.Timestamp("2026-03-01")) else 0)
+                actual = budget * drift * rng.normal(1.0, 0.06 if cat != "Travel" else 0.2)
+                rows.append({"Month": m.strftime("%Y-%m"), "Department": dept, "Cost Category": cat,
+                             "Budget (€)": round(budget, 2), "Actual (€)": round(actual, 2)})
+    return pd.DataFrame(rows)
+
+
+def write_with_title(df: pd.DataFrame, path: Path, title: str) -> None:
+    """Like a real ERP export: a title line and a blank line above the header."""
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        fh.write(f"{title}\n\n")
+        df.to_csv(fh, index=False)
+
+
 def fixtures(rng: np.random.Generator):
     FIXTURES.mkdir(parents=True, exist_ok=True)
 
@@ -136,6 +229,10 @@ def main():
     SAMPLES.mkdir(parents=True, exist_ok=True)
     fmcg_demo(np.random.default_rng(42)).to_csv(SAMPLES / "fmcg_sales_demo.csv", index=False)
     hr_demo(np.random.default_rng(11)).to_csv(SAMPLES / "hr_demo.csv", index=False)
+    ecommerce_demo(np.random.default_rng(21)).to_csv(SAMPLES / "ecommerce_orders_demo.csv", index=False)
+    marketing_demo(np.random.default_rng(31)).to_csv(SAMPLES / "marketing_campaigns_demo.csv", index=False)
+    write_with_title(finance_demo(np.random.default_rng(41)), SAMPLES / "finance_budget_demo.csv",
+                     "Budget vs actual export,,,,\nGenerated by Finance System,,,,")
     fixtures(np.random.default_rng(3))
     print("written:", *sorted(p.relative_to(ROOT).as_posix() for p in [*SAMPLES.glob("*.csv"), *FIXTURES.glob("*.csv")]))
 

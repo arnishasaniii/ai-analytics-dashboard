@@ -1,14 +1,7 @@
-# Single light theme (a plain [theme] section locks the mode, so the custom
-# CSS and chart template always sit on the surfaces they were designed for).
+# Light and dark themes. The app follows the visitor's device setting; it can
+# be switched from the app menu (top right) under Settings.
 
 [theme]
-base = "light"
-primaryColor = "#256ABF"
-backgroundColor = "#F7F7F5"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#0F1B2D"
-linkColor = "#256ABF"
-borderColor = "#E4E7EC"
 showWidgetBorder = true
 showSidebarBorder = false
 baseRadius = "10px"
@@ -16,16 +9,21 @@ buttonRadius = "8px"
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
 codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
 codeFontSize = "0.85rem"
-codeBackgroundColor = "#F2F4F7"
-codeTextColor = "#0F1B2D"
 baseFontSize = 15
 headingFontSizes = ["30px", "22px", "18px", "16px", "14px", "13px"]
 headingFontWeights = [650, 600, 600, 600, 600, 600]
 linkUnderline = false
-
 chartCategoricalColors = ["#2A78D6", "#EB6834", "#1BAF7A", "#EDA100", "#E87BA4", "#008300", "#4A3AA7", "#E34948"]
-chartSequentialColors = ["#CDE2FB", "#9EC5F4", "#6DA7EC", "#3987E5", "#2A78D6", "#256ABF", "#1C5CAB", "#184F95", "#104281", "#0D366B"]
 
+[theme.light]
+primaryColor = "#256ABF"
+backgroundColor = "#F7F7F5"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F1B2D"
+linkColor = "#256ABF"
+borderColor = "#E4E7EC"
+codeBackgroundColor = "#F2F4F7"
+codeTextColor = "#0F1B2D"
 greenColor = "#0CA30C"
 greenTextColor = "#067647"
 greenBackgroundColor = "#E7F6EC"
@@ -34,12 +32,42 @@ redTextColor = "#B42318"
 redBackgroundColor = "#FDECEC"
 blueColor = "#2A78D6"
 grayColor = "#8A94A6"
-
 dataframeBorderColor = "#E4E7EC"
 dataframeHeaderBackgroundColor = "#F7F7F5"
 
-[theme.sidebar]
+[theme.light.sidebar]
 backgroundColor = "#0F1B2D"
+secondaryBackgroundColor = "#17263D"
+textColor = "#E6EBF2"
+borderColor = "#24364F"
+primaryColor = "#5598E7"
+codeBackgroundColor = "#17263D"
+linkColor = "#86B6EF"
+dataframeHeaderBackgroundColor = "#17263D"
+dataframeBorderColor = "#24364F"
+
+[theme.dark]
+primaryColor = "#3987E5"
+backgroundColor = "#0B1320"
+secondaryBackgroundColor = "#141E2E"
+textColor = "#E6EBF2"
+linkColor = "#86B6EF"
+borderColor = "#24324A"
+codeBackgroundColor = "#141E2E"
+codeTextColor = "#E6EBF2"
+greenColor = "#0CA30C"
+greenTextColor = "#3CCB5A"
+greenBackgroundColor = "#123524"
+redColor = "#E66767"
+redTextColor = "#F08A8A"
+redBackgroundColor = "#3A1A1C"
+blueColor = "#3987E5"
+grayColor = "#7D889A"
+dataframeBorderColor = "#24324A"
+dataframeHeaderBackgroundColor = "#141E2E"
+
+[theme.dark.sidebar]
+backgroundColor = "#0F1A2B"
 secondaryBackgroundColor = "#17263D"
 textColor = "#E6EBF2"
 borderColor = "#24364F"
@@ -54,7 +82,7 @@ toolbarMode = "minimal"
 showErrorDetails = "none"
 
 [server]
-maxUploadSize = 50
+maxUploadSize = 25
 
 [browser]
 gatherUsageStats = false

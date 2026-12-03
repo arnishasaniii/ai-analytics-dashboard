@@ -452,3 +452,260 @@ def _kpi_label(kpi, labels, agg: str) -> str:
     if kpi.key == "avg_per_record":
         return t("kpi_avg_per_record", metric=labels.metric.lower())
     return kpi.label
+
+
+# ---------------------------------------------------------------- public-beta additions
+
+_EN_NEW = {
+    # landing
+    "hero_badge": "Free · no sign-up",
+    "hero_title": "Drop in a spreadsheet. Get the analyst's read in seconds.",
+    "hero_sub": "TesseraAnalysis cleans your data, builds the dashboard, writes up the findings and answers "
+                "questions in plain language. Files stay in your session and are never stored.",
+    "start_title": "Start with your data", "src_upload": "Upload a file", "src_gsheet": "Google Sheets link",
+    "gsheet_label": "Paste a Google Sheets link",
+    "gsheet_help": "The sheet must be shared as “Anyone with the link can view”.",
+    "gsheet_button": "Load sheet", "gsheet_loading": "Loading the sheet…",
+    "samples_title": "Or explore a sample dataset",
+    "sample_ecommerce_title": "E-commerce orders",
+    "sample_ecommerce_desc": "9,000 orders from 2,200 customers: products, countries, channels and a mid-2026 price rise.",
+    "sample_marketing_title": "Marketing campaigns",
+    "sample_marketing_desc": "Daily spend, clicks, conversions and revenue across five channels.",
+    "sample_finance_title": "Budget vs actual",
+    "sample_finance_desc": "Monthly budget and actual cost by department and cost category (a real-looking ERP export).",
+    "features_title": "What you get",
+    "feat_clean_t": "Honest cleaning",
+    "feat_clean_d": "Duplicates, dates, numbers and missing values handled, and every change listed.",
+    "feat_find_t": "Written findings",
+    "feat_find_d": "Risks and opportunities in plain sentences, with the numbers behind them.",
+    "feat_ask_t": "Ask in plain language",
+    "feat_ask_d": "Questions become checked calculations. Your rows are never sent to the AI.",
+    "feat_export_t": "Ready to share",
+    "feat_export_d": "Branded PDF, formatted Excel and clean CSV in one click.",
+    "how_title": "How it works", "how_1": "Upload a CSV, Excel file or Google Sheet",
+    "how_2": "Confirm what the columns mean", "how_3": "Read the dashboard, ask questions, export",
+    "sheet_pick": "This workbook has several sheets. Which one should we analyse?", "continue": "Continue",
+    # load errors
+    "err_too_big": "This file is {mb} MB; the limit is {limit} MB. Remove unused columns or split it.",
+    "err_empty": "The file looks empty.",
+    "err_too_many_rows": "This file has {rows} rows; the limit is {limit}. Filter or aggregate it first.",
+    "err_too_many_cols": "This file has {cols} columns; the limit is {limit}.",
+    "err_bad_sheet_url": "That doesn't look like a Google Sheets link (https://docs.google.com/spreadsheets/…).",
+    "err_sheet_not_shared": "This sheet isn't public. In Google Sheets choose Share → General access → Anyone with the link.",
+    "err_sheet_failed": "Couldn't download the sheet. Try again in a moment.",
+    # confirm
+    "entity_col": "Customer / ID column", "entity_help": "Used for the retention view (who comes back).",
+    "quantity_col": "Quantity column", "quantity_help": "Used to split revenue changes into price, volume and mix.",
+    # AI quota
+    "ai_left": "{n} free AI questions left today",
+    "ai_limit_visitor": "You've used today's free AI questions. They reset tomorrow; everything else keeps working.",
+    "ai_limit_global": "Today's free AI quota is used up. It resets tomorrow; everything else keeps working.",
+    "ai_unavailable_public": "The AI assistant isn't configured on this server. Everything else works.",
+    # footer / legal
+    "privacy": "Privacy", "terms": "Terms", "feedback": "Send feedback", "source": "Source code",
+    "footer_note": "Free to use. No sign-up, no tracking cookies.",
+    "privacy_text": (
+        "**Your files.** Files and Google Sheets you load are processed in memory for your session only. "
+        "They are not saved to disk, not shared and not used for anything else. Closing the tab ends the session.\n\n"
+        "**The AI assistant (optional).** When you ask a question, the app sends the question and a description "
+        "of your columns (names, types, minimum/maximum, date range, row count) to Groq, the AI provider, to turn "
+        "it into a calculation. Your rows are not sent. Only if you switch on *Send sample values to AI* are up to "
+        "5 example values per text column and the answer table (max 20 rows) sent. You can switch AI off in the sidebar.\n\n"
+        "**Saved column mappings.** If you tick *Remember this mapping*, the app stores your column names and "
+        "choices (never data) so the same layout opens faster next time.\n\n"
+        "**Usage counts.** The app counts anonymous events (visits, files loaded, questions asked) in memory to "
+        "keep the free AI quota fair. Visitors are identified by a one-way hash, never by name or raw IP address. "
+        "No cookies are used for tracking and nothing is sold or shared."
+    ),
+    "terms_text": (
+        "TesseraAnalysis is provided free of charge, as is, without warranty. Results are generated automatically "
+        "and can be wrong: check important numbers before you rely on them. Don't upload data you aren't allowed "
+        "to process, or highly sensitive personal data. Free AI questions are limited per day so everyone gets a "
+        "fair share; the service may change or pause at any time."
+    ),
+    # summary / tour
+    "brief_title": "Summary",
+    "brief_rows": "This file has {rows} rows{span}.", "brief_span": " from {start} to {end}",
+    "brief_total": "{metric} totals {value}.", "brief_avg": "Average {metric} is {value}.",
+    "brief_change": "In the latest complete {gran} it {direction} {pct}% compared with the one before.",
+    "went_up": "went up", "went_down": "went down",
+    "brief_risk": "Watch: {text}", "brief_opp": "Opportunity: {text}",
+    "tour_title": "Quick tour",
+    "tour_1": "Tabs across the top: overview, questions, breakdowns, trends, comparisons and a free chart builder.",
+    "tour_2": "Filters are in the sidebar; active filters show as chips you can remove.",
+    "tour_3": "Ask questions in plain language in “Ask your data”.",
+    "tour_4": "Download a PDF, Excel or CSV at the bottom of the overview.",
+    "tour_dismiss": "Got it",
+    # new tabs
+    "tab_compare": "Compare", "tab_explore": "Explore", "tab_retention": "Retention",
+    "cmp_title": "Compare two periods", "cmp_preset": "Periods",
+    "cmp_last_30": "Last 30 days vs previous 30", "cmp_last_90": "Last 90 days vs previous 90",
+    "cmp_last_month_yoy": "Last full month vs same month last year",
+    "cmp_ytd_yoy": "Year to date vs same period last year", "cmp_custom": "Custom dates",
+    "cmp_period_a": "Earlier period", "cmp_period_b": "Later period",
+    "cmp_no_prior": "There is no data in the earlier period ({a}). Pick other dates.",
+    "cmp_movers": "Biggest movers by {category}", "cmp_detail": "Detail",
+    "col_a": "Earlier", "col_b": "Later", "col_change": "Change", "col_contrib": "Share of change",
+    "pvm_title": "What drove the change in {metric}",
+    "pvm_sub": "Price, volume and mix effects for items sold in both periods",
+    "pvm_start": "Earlier period", "pvm_volume": "Volume", "pvm_mix": "Mix", "pvm_price": "Price",
+    "pvm_new": "New items", "pvm_lost": "Discontinued", "pvm_end": "Later period",
+    "pvm_need": "Pick a quantity column in “Edit column mapping” to split the change into price, volume and mix.",
+    "pvm_explain": "Volume: more or fewer units overall. Mix: a shift between cheaper and pricier items. "
+                   "Price: the same items sold at different prices.",
+    "pareto_title": "80/20 view",
+    "pareto_sub": "{n} of {total} groups ({pct}%) make up 80% of {metric}.",
+    "cumulative_share": "Cumulative share", "share_of_total_pct": "Share of total",
+    "ret_title": "Customer retention",
+    "ret_sub": "Share of each monthly cohort active again N months after their first activity",
+    "ret_customers": "Customers", "ret_repeat": "Came back at least once", "ret_month1": "Back the next month (avg)",
+    "ret_need": "Pick a customer / ID column in “Edit column mapping” to see retention.",
+    "ret_too_few": "Retention needs at least 10 different customers with dates.",
+    "months_after": "Months after first activity",
+    "exp_title": "Explore", "exp_sub": "Build any chart from your columns.",
+    "exp_x": "X axis", "exp_y": "Value", "exp_count": "Row count", "exp_agg": "Combine as",
+    "exp_kind": "Chart", "kind_bar": "Bar", "kind_line": "Line", "kind_area": "Area", "kind_scatter": "Scatter",
+    "kind_box": "Box", "exp_color": "Split by", "exp_bucket": "Time bucket",
+    "exp_need_numeric": "Scatter and box charts need a numeric value.",
+    "agg_median": "Median", "agg_max": "Max", "agg_min": "Min",
+    "admin_title": "Usage since the last restart",
+    "sample_view": "Sample",
+}
+
+_SQ_NEW = {
+    "hero_badge": "Falas · pa regjistrim",
+    "hero_title": "Ngarko një tabelë. Merr leximin e analistit për pak sekonda.",
+    "hero_sub": "TesseraAnalysis i pastron të dhënat, ndërton panelin, shkruan gjetjet dhe u përgjigjet pyetjeve "
+                "në gjuhë të thjeshtë. Skedarët mbeten në sesionin tënd dhe nuk ruhen kurrë.",
+    "start_title": "Fillo me të dhënat e tua", "src_upload": "Ngarko skedar", "src_gsheet": "Lidhje Google Sheets",
+    "gsheet_label": "Ngjit një lidhje Google Sheets",
+    "gsheet_help": "Fleta duhet të ndahet si “Kushdo që ka lidhjen mund ta shohë”.",
+    "gsheet_button": "Ngarko fletën", "gsheet_loading": "Po ngarkohet fleta…",
+    "samples_title": "Ose eksploro një set të dhënash shembull",
+    "sample_ecommerce_title": "Porosi online",
+    "sample_ecommerce_desc": "9.000 porosi nga 2.200 klientë: produkte, shtete, kanale dhe një rritje çmimesh në mes të 2026.",
+    "sample_marketing_title": "Fushata marketingu",
+    "sample_marketing_desc": "Shpenzime, klikime, konvertime dhe të ardhura ditore në pesë kanale.",
+    "sample_finance_title": "Buxheti kundrejt realizimit",
+    "sample_finance_desc": "Buxheti dhe kostoja reale mujore sipas departamentit dhe kategorisë së kostos (eksport si nga ERP).",
+    "features_title": "Çfarë merr",
+    "feat_clean_t": "Pastrim i ndershëm",
+    "feat_clean_d": "Dublikatat, datat, numrat dhe vlerat që mungojnë trajtohen, dhe çdo ndryshim listohet.",
+    "feat_find_t": "Gjetje të shkruara",
+    "feat_find_d": "Rreziqe dhe mundësi në fjali të thjeshta, me numrat pas tyre.",
+    "feat_ask_t": "Pyet në gjuhë të thjeshtë",
+    "feat_ask_d": "Pyetjet kthehen në llogaritje të kontrolluara. Rreshtat e tu nuk i dërgohen kurrë AI-së.",
+    "feat_export_t": "Gati për t'u ndarë",
+    "feat_export_d": "PDF me markë, Excel i formatuar dhe CSV i pastër me një klikim.",
+    "how_title": "Si funksionon", "how_1": "Ngarko një CSV, Excel ose Google Sheet",
+    "how_2": "Konfirmo çfarë përfaqësojnë kolonat", "how_3": "Lexo panelin, bëj pyetje, eksporto",
+    "sheet_pick": "Ky skedar ka disa fletë. Cilën ta analizojmë?", "continue": "Vazhdo",
+    "err_too_big": "Ky skedar është {mb} MB; kufiri është {limit} MB. Hiq kolonat e panevojshme ose ndaje.",
+    "err_empty": "Skedari duket bosh.",
+    "err_too_many_rows": "Ky skedar ka {rows} rreshta; kufiri është {limit}. Filtroje ose përmblidhe më parë.",
+    "err_too_many_cols": "Ky skedar ka {cols} kolona; kufiri është {limit}.",
+    "err_bad_sheet_url": "Kjo nuk duket si lidhje Google Sheets (https://docs.google.com/spreadsheets/…).",
+    "err_sheet_not_shared": "Kjo fletë nuk është publike. Në Google Sheets zgjidh Share → General access → Anyone with the link.",
+    "err_sheet_failed": "Fleta nuk u shkarkua dot. Provo përsëri pas pak.",
+    "entity_col": "Kolona e klientit / ID", "entity_help": "Përdoret për pamjen e mbajtjes së klientëve (kush kthehet).",
+    "quantity_col": "Kolona e sasisë", "quantity_help": "Përdoret për ta ndarë ndryshimin e të ardhurave në çmim, vëllim dhe miks.",
+    "ai_left": "{n} pyetje AI falas të mbetura sot",
+    "ai_limit_visitor": "I ke përdorur pyetjet falas të AI për sot. Rinisen nesër; gjithçka tjetër vazhdon të funksionojë.",
+    "ai_limit_global": "Kuota falas e AI për sot u mbarua. Rinis nesër; gjithçka tjetër vazhdon të funksionojë.",
+    "ai_unavailable_public": "Asistenti AI nuk është konfiguruar në këtë server. Gjithçka tjetër funksionon.",
+    "privacy": "Privatësia", "terms": "Kushtet", "feedback": "Dërgo koment", "source": "Kodi burimor",
+    "footer_note": "Falas. Pa regjistrim, pa cookies gjurmimi.",
+    "privacy_text": (
+        "**Skedarët e tu.** Skedarët dhe Google Sheets që ngarkon përpunohen në memorie vetëm për sesionin tënd. "
+        "Nuk ruhen në disk, nuk ndahen dhe nuk përdoren për asgjë tjetër. Mbyllja e skedës e përfundon sesionin.\n\n"
+        "**Asistenti AI (opsional).** Kur bën një pyetje, aplikacioni i dërgon Groq-ut, ofruesit të AI, pyetjen dhe "
+        "një përshkrim të kolonave (emrat, llojet, minimumin/maksimumin, periudhën, numrin e rreshtave) për ta kthyer "
+        "në llogaritje. Rreshtat e tu nuk dërgohen. Vetëm nëse aktivizon *Dërgo vlera shembull te AI* dërgohen deri në "
+        "5 vlera shembull për kolonë teksti dhe tabela e përgjigjes (maksimumi 20 rreshta). AI mund ta çaktivizosh "
+        "në shiritin anësor.\n\n"
+        "**Hartëzimet e ruajtura.** Nëse zgjedh *Mbaje mend këtë hartëzim*, ruhen emrat e kolonave dhe zgjedhjet e tua "
+        "(asnjëherë të dhëna), që i njëjti format të hapet më shpejt herën tjetër.\n\n"
+        "**Numërime përdorimi.** Aplikacioni numëron ngjarje anonime (vizita, skedarë të ngarkuar, pyetje) në memorie "
+        "që kuota falas e AI të jetë e drejtë. Vizitorët identifikohen me një hash të njëanshëm, kurrë me emër ose "
+        "adresë IP. Nuk përdoren cookies gjurmimi dhe asgjë nuk shitet apo ndahet."
+    ),
+    "terms_text": (
+        "TesseraAnalysis ofrohet falas, ashtu siç është, pa garanci. Rezultatet gjenerohen automatikisht dhe mund të "
+        "jenë të gabuara: kontrollo numrat e rëndësishëm para se të mbështetesh tek ata. Mos ngarko të dhëna që nuk ke "
+        "të drejtë t'i përpunosh, ose të dhëna personale shumë të ndjeshme. Pyetjet falas të AI kufizohen çdo ditë që "
+        "secili të ketë pjesën e vet; shërbimi mund të ndryshojë ose të ndalet në çdo kohë."
+    ),
+    "brief_title": "Përmbledhje",
+    "brief_rows": "Ky skedar ka {rows} rreshta{span}.", "brief_span": " nga {start} deri më {end}",
+    "brief_total": "{metric} gjithsej: {value}.", "brief_avg": "{metric} mesatare: {value}.",
+    "brief_change": "Në periudhën e fundit të plotë ({gran}) {direction} {pct}% krahasuar me të mëparshmen.",
+    "went_up": "u rrit me", "went_down": "ra me",
+    "brief_risk": "Kujdes: {text}", "brief_opp": "Mundësi: {text}",
+    "tour_title": "Udhëzim i shpejtë",
+    "tour_1": "Skedat lart: përmbledhje, pyetje, ndarje, trende, krahasime dhe ndërtues grafikësh.",
+    "tour_2": "Filtrat janë në shiritin anësor; filtrat aktivë shfaqen si etiketa që mund t'i heqësh.",
+    "tour_3": "Bëj pyetje në gjuhë të thjeshtë te “Pyet të dhënat”.",
+    "tour_4": "Shkarko PDF, Excel ose CSV në fund të përmbledhjes.",
+    "tour_dismiss": "Në rregull",
+    "tab_compare": "Krahaso", "tab_explore": "Eksploro", "tab_retention": "Mbajtja e klientëve",
+    "cmp_title": "Krahaso dy periudha", "cmp_preset": "Periudhat",
+    "cmp_last_30": "30 ditët e fundit kundrejt 30 të mëparshmeve", "cmp_last_90": "90 ditët e fundit kundrejt 90 të mëparshmeve",
+    "cmp_last_month_yoy": "Muaji i fundit i plotë kundrejt të njëjtit muaj vitin e kaluar",
+    "cmp_ytd_yoy": "Nga fillimi i vitit kundrejt së njëjtës periudhë vitin e kaluar", "cmp_custom": "Data të zgjedhura",
+    "cmp_period_a": "Periudha e hershme", "cmp_period_b": "Periudha e mëvonshme",
+    "cmp_no_prior": "Nuk ka të dhëna në periudhën e hershme ({a}). Zgjidh data të tjera.",
+    "cmp_movers": "Ndryshimet më të mëdha sipas {category}", "cmp_detail": "Detajet",
+    "col_a": "Më herët", "col_b": "Më vonë", "col_change": "Ndryshimi", "col_contrib": "Pjesa e ndryshimit",
+    "pvm_title": "Çfarë e shtyu ndryshimin e {metric}",
+    "pvm_sub": "Efektet e çmimit, vëllimit dhe miksit për artikujt e shitur në të dy periudhat",
+    "pvm_start": "Periudha e hershme", "pvm_volume": "Vëllimi", "pvm_mix": "Miksi", "pvm_price": "Çmimi",
+    "pvm_new": "Artikuj të rinj", "pvm_lost": "Të ndërprerë", "pvm_end": "Periudha e mëvonshme",
+    "pvm_need": "Zgjidh një kolonë sasie te “Ndrysho hartëzimin e kolonave” për ta ndarë ndryshimin në çmim, vëllim dhe miks.",
+    "pvm_explain": "Vëllimi: më shumë ose më pak njësi gjithsej. Miksi: zhvendosje mes artikujve më të lirë dhe më të shtrenjtë. "
+                   "Çmimi: të njëjtët artikuj të shitur me çmime të ndryshme.",
+    "pareto_title": "Pamja 80/20",
+    "pareto_sub": "{n} nga {total} grupe ({pct}%) përbëjnë 80% të {metric}.",
+    "cumulative_share": "Pjesa kumulative", "share_of_total_pct": "Pjesa nga totali",
+    "ret_title": "Mbajtja e klientëve",
+    "ret_sub": "Pjesa e çdo kohorte mujore që u kthye N muaj pas aktivitetit të parë",
+    "ret_customers": "Klientë", "ret_repeat": "U kthyen të paktën një herë", "ret_month1": "Kthehen muajin pasues (mesatarisht)",
+    "ret_need": "Zgjidh një kolonë klienti / ID te “Ndrysho hartëzimin e kolonave” për të parë mbajtjen e klientëve.",
+    "ret_too_few": "Mbajtja kërkon të paktën 10 klientë të ndryshëm me data.",
+    "months_after": "Muaj pas aktivitetit të parë",
+    "exp_title": "Eksploro", "exp_sub": "Ndërto çdo grafik nga kolonat e tua.",
+    "exp_x": "Boshti X", "exp_y": "Vlera", "exp_count": "Numri i rreshtave", "exp_agg": "Kombino si",
+    "exp_kind": "Grafiku", "kind_bar": "Shtylla", "kind_line": "Vijë", "kind_area": "Sipërfaqe", "kind_scatter": "Pika",
+    "kind_box": "Kuti", "exp_color": "Ndaj sipas", "exp_bucket": "Grupimi në kohë",
+    "exp_need_numeric": "Grafikët me pika dhe kuti kërkojnë një vlerë numerike.",
+    "agg_median": "Mediana", "agg_max": "Maksimumi", "agg_min": "Minimumi",
+    "admin_title": "Përdorimi që nga rinisja e fundit",
+    "sample_view": "Shembull",
+}
+
+STRINGS["en"].update(_EN_NEW)
+STRINGS["sq"].update(_SQ_NEW)
+STRINGS["en"]["tagline"] = "Your data, read like an analyst would."
+STRINGS["sq"]["tagline"] = "Të dhënat e tua, të lexuara si nga një analist."
+
+
+def brief_sentences(analysis, labels, granularity: str, agg: str) -> list:
+    """A short summary built from the computed analysis (no AI, so it is free and private)."""
+    out = []
+    span = ""
+    if analysis.date_span:
+        span = t("brief_span", start=fmt_date(analysis.date_span[0]), end=fmt_date(analysis.date_span[1]))
+    out.append(t("brief_rows", rows=f"{analysis.rows:,}", span=span))
+    metric_kpi = next((k for k in analysis.kpis if k.key == "metric"), None)
+    if metric_kpi is not None:
+        out.append(t("brief_total" if agg == "sum" else "brief_avg", metric=labels.metric, value=metric_kpi.display))
+    cmp = analysis.comparison
+    if cmp is not None and cmp.pct_change is not None and abs(cmp.pct_change) >= 0.05:
+        out.append(t("brief_change", gran=t(f"gran_{granularity}"),
+                     direction=t("went_up" if cmp.pct_change > 0 else "went_down"), pct=f"{abs(cmp.pct_change):.1f}"))
+    risks = [i for i in analysis.insights if i.kind == "risk" and i.key != "period_change"]
+    opps = [i for i in analysis.insights if i.kind == "opportunity" and i.key != "period_change"]
+    if risks:
+        out.append(t("brief_risk", text=insight_text(risks[0], labels, granularity)))
+    if opps:
+        out.append(t("brief_opp", text=insight_text(opps[0], labels, granularity)))
+    return out

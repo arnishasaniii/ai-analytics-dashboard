@@ -44,10 +44,11 @@ def test_dashboard_in_albanian():
     at = AppTest.from_file("app.py", default_timeout=60)
     at.secrets["APP_PASSWORD"] = ""
     at.secrets["GROQ_API_KEY"] = ""
-    at.session_state["lang"] = "sq"
     at.run()
     at.button(key="sample_fmcg").click().run()
     at.button(key="build_dashboard").click().run()
+    at.session_state["lang"] = "sq"
+    at.run()
     assert not at.exception
     text = " ".join([m.value for m in at.markdown] + [c.value for c in at.caption]
                     + [h.proto.body for h in at.get("html")])

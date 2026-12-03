@@ -31,6 +31,8 @@ class ColumnConfig:
     segment_col: str | None = None
     secondary_col: str | None = None
     agg: str = "sum"
+    entity_col: str | None = None          # customer / client / user id, for retention cohorts
+    quantity_col: str | None = None        # units sold, for price / volume / mix
 
     def labels(self) -> Labels:
         return Labels(metric=label_for(self.metric_col) or "Metric",

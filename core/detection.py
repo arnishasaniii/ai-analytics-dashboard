@@ -136,3 +136,27 @@ def looks_like_fmcg(columns) -> bool:
     hits = {canonical for canonical, aliases in COLUMN_ALIASES.items()
             if canonical != "date" and (canonical in names or names & set(aliases))}
     return len(hits) >= 2
+
+
+ENTITY_HINTS = ("customer", "client", "user", "member", "buyer", "account_id", "patient", "student")
+QUANTITY_HINTS = ("quantity", "qty", "units", "volume", "cases", "pieces", "pcs")
+
+
+def guess_entity_column(df: pd.DataFrame, text_cols) -> str | None:
+    """A customer/user id: name hint plus many distinct values that repeat (people come back)."""
+    for col in text_cols:
+        name = str(col).lower()
+        if any(h in name for h in ENTITY_HINTS):
+            n = df[col].nunique()
+            if 10 <= n < len(df):
+                return col
+    return None
+
+
+def guess_quantity_column(df: pd.DataFrame, numeric_cols, exclude=()) -> str | None:
+    for col in numeric_cols:
+        if col in exclude:
+            continue
+        if any(h in str(col).lower() for h in QUANTITY_HINTS):
+            return col
+    return None

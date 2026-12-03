@@ -24,7 +24,7 @@ def _rich(text: str) -> str:
 
 def brand_header(right_caption: str | None = None) -> None:
     """Product mark on the left; language toggle (and optional context line) on the right."""
-    left = (f'<div class="ax-brand"><div class="ax-mark">{html.escape(theme.APP_NAME[0])}</div>'
+    left = (f'<div class="ax-brand"><div class="ax-mark"><i><b></b><b></b><b></b><b></b></i></div>'
             f'<div><div class="ax-name">{html.escape(theme.APP_NAME)}</div>'
             f'<div class="ax-tag">{html.escape(t("tagline"))}</div></div></div>')
     cols = st.columns([3, 2], vertical_alignment="center")
@@ -132,3 +132,67 @@ def show_table(data, **kwargs) -> None:
         elif pd.api.types.is_float_dtype(data[col]):
             config[col] = st.column_config.NumberColumn(format="localized")
     st.dataframe(data, width="stretch", column_config=config, **kwargs)
+
+
+# ---------------------------------------------------------------- landing / public pages
+
+def hero() -> None:
+    st.html(f'<div class="ax-hero"><span class="ax-free">{html.escape(t("hero_badge"))}</span>'
+            f'<h1>{html.escape(t("hero_title"))}</h1><p>{html.escape(t("hero_sub"))}</p></div>')
+
+
+FEATURES = [("cleaning_services", "feat_clean"), ("lightbulb", "feat_find"),
+            ("forum", "feat_ask"), ("ios_share", "feat_export")]
+
+
+def feature_grid() -> None:
+    with st.container(key="feature_grid"):
+        for icon, key in FEATURES:
+            with st.container(border=True):
+                st.html(f'<div class="ax-feature"><span class="material-symbols-rounded">{icon}</span>'
+                        f'<h4>{html.escape(t(key + "_t"))}</h4><p>{html.escape(t(key + "_d"))}</p></div>')
+
+
+def how_it_works() -> None:
+    steps = "".join(f'<div class="ax-step"><span class="n">{i}</span>{html.escape(t(f"how_{i}"))}</div>'
+                    for i in (1, 2, 3))
+    st.html(f'<div class="ax-steps">{steps}</div>')
+
+
+def brief_card(sentences: list) -> None:
+    if not sentences:
+        return
+    with st.container(border=True):
+        section_header(t("brief_title"))
+        st.html(f'<div class="ax-brief">{" ".join(_rich(s) for s in sentences)}</div>')
+
+
+def tour_card() -> None:
+    """First-run tips, dismissible for this session."""
+    if st.session_state.get("tour_done"):
+        return
+    with st.container(border=True):
+        section_header(t("tour_title"))
+        st.markdown("\n".join(f"{i}. {t(f'tour_{i}')}" for i in (1, 2, 3, 4)))
+        if st.button(t("tour_dismiss"), key="tour_dismiss", type="primary", icon=":material/check:"):
+            st.session_state["tour_done"] = True
+            st.rerun()
+
+
+@st.dialog(" ", width="large")
+def _legal_dialog(kind: str) -> None:
+    st.subheader(t(kind))
+    st.markdown(t(f"{kind}_text"))
+
+
+def footer(feedback_url: str | None, source_url: str | None) -> None:
+    st.html(f'<div class="ax-footer">{html.escape(theme.APP_NAME)} · {html.escape(t("footer_note"))}</div>')
+    with st.container(horizontal=True, key="footer_links"):
+        if st.button(t("privacy"), type="tertiary", key="ft_privacy", icon=":material/shield:"):
+            _legal_dialog("privacy")
+        if st.button(t("terms"), type="tertiary", key="ft_terms", icon=":material/gavel:"):
+            _legal_dialog("terms")
+        if feedback_url:
+            st.link_button(t("feedback"), feedback_url, type="tertiary", icon=":material/chat_bubble:")
+        if source_url:
+            st.link_button(t("source"), source_url, type="tertiary", icon=":material/code:")
