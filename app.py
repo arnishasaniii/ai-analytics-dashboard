@@ -36,6 +36,8 @@ from core.insights import fmt_num  # noqa: E402
 from core.loading import (SAMPLES, LoadError, fetch_google_sheet, is_excel, list_sheets, read_sample,  # noqa: E402
                           read_table)
 from core.metrics import AGGREGATIONS, GRANULARITIES, auto_granularity  # noqa: E402
+from core.templates import match_template  # noqa: E402
+from core.transform import TransformError, apply_ops, rename_map  # noqa: E402
 from core.usage import UsageTracker, visitor_id  # noqa: E402
 from reports.excel import build_excel  # noqa: E402
 from reports.pdf import ReportData, build_report  # noqa: E402
@@ -164,7 +166,7 @@ def set_source(file_bytes: bytes, file_name: str, fmcg: bool, label: str, sample
                        "id": hashlib.sha1(file_bytes).hexdigest()[:12], "sheets": sheets,
                        "sheet": sheets[0] if len(sheets) == 1 else None}
     state["fmcg_mode"] = fmcg
-    for k in ("cfg", "chat_history", "load_error"):
+    for k in ("cfg", "chat_history", "load_error", "ops", "join_files"):
         state.pop(k, None)
     usage_tracker().event(kind, current_visitor())
 
@@ -287,6 +289,20 @@ if df_full.empty:
     start_over()
     st.rerun()
 
+def join_frames() -> dict:
+    return {fid: load_and_clean(f["bytes"], f["name"], False, None)[0]
+            for fid, f in state.get("join_files", {}).items()}
+
+
+df_base = df_full
+if state.get("ops"):
+    try:
+        df_full = apply_ops(df_base, state["ops"], join_frames())
+    except TransformError:
+        state["ops"] = []
+        st.toast(t("ops_dropped"), icon=":material/info:")
+        df_full = df_base
+
 numeric_cols = [c for c in df_full.columns if pd.api.types.is_numeric_dtype(df_full[c])]
 text_cols = [c for c in df_full.columns
              if pd.api.types.is_object_dtype(df_full[c]) or pd.api.types.is_string_dtype(df_full[c])]
@@ -296,6 +312,17 @@ date_cols = existing_date_columns(df_full)
 # --------------------------------------------------------------------------- step 2: confirm columns
 
 def guess_config() -> ColumnConfig:
+    """Auto-guess, then let a recognised export layout (Shopify, Stripe, ads platforms) override it."""
+    base = _guess_auto()
+    found = match_template(df_full.columns)
+    if not found:
+        return base
+    template, overrides = found
+    state["template_name"] = template.name
+    return ColumnConfig(**{**asdict(base), **overrides})
+
+
+def _guess_auto() -> ColumnConfig:
     ranked = guess_category_columns(df_full, text_cols)
     entity = guess_entity_column(df_full, text_cols)
     order = guess_order_column(df_full, text_cols)
@@ -343,8 +370,11 @@ def guess_config() -> ColumnConfig:
 def confirm_columns():
     ui.brand_header()
     ui.step_indicator(2)
+    state.pop("template_name", None)
     current = ColumnConfig(**state["cfg_draft"]) if state.get("cfg_draft") else guess_config()
     fmt = lambda c: t("none_option") if c == NONE else label_for(c)  # noqa: E731
+    if state.get("template_name"):
+        st.info(t("template_detected", name=state["template_name"]), icon=":material/auto_awesome:")
 
     with st.container(border=True):
         ui.section_header(t("confirm_title"), t("confirm_sub"))
@@ -726,6 +756,46 @@ def export_buttons(key: str):
                            icon=":material/download:", key=f"csv_{key}")
 
 
+# ---- data fixes (callbacks used by the Data tab)
+def _store_op(op: dict):
+    try:
+        apply_ops(df_full, [op], join_frames())                    # validate on the current data
+    except TransformError as e:
+        state["fix_error"] = t(f"tx_{e.code}", **{k: v for k, v in e.params.items()})
+        return
+    state.setdefault("ops", []).append(op)
+    renamed = rename_map([op])
+    if renamed and state.get("cfg"):                               # keep the column mapping in step
+        state["cfg"] = {k: renamed.get(v, v) if isinstance(v, str) else v for k, v in state["cfg"].items()}
+
+
+def add_fix(op: dict):
+    _store_op(op)
+    st.rerun()
+
+
+def undo_fix():
+    ops = state.get("ops", [])
+    if ops:
+        last = ops.pop()
+        if last.get("op") == "rename" and state.get("cfg"):
+            new = rename_map([last]).get(last["col"])
+            state["cfg"] = {k: last["col"] if v == new else v for k, v in state["cfg"].items()}
+
+
+def reset_fixes():
+    while state.get("ops"):
+        undo_fix()
+    state.pop("join_files", None)
+
+
+def add_join(data: bytes, name: str, left_on: str, right_on: str):
+    fid = hashlib.sha1(data).hexdigest()[:12]
+    state.setdefault("join_files", {})[fid] = {"bytes": data, "name": name}
+    _store_op({"op": "join", "file": fid, "left_on": left_on, "right_on": right_on, "label": name})
+    st.rerun()
+
+
 # ---- overview
 if tabs["overview"].open:
     with tabs["overview"]:
@@ -1052,6 +1122,13 @@ if tabs["data"].open:
                 view = df[mask]
             st.dataframe(view, width="stretch", hide_index=True)
             export_buttons("data")
+        left, right = st.columns(2)
+        with left:
+            views.fix_data_panel(df_full, state.get("ops", []), add_fix, undo_fix, reset_fixes)
+            if state.get("fix_error"):
+                st.error(state.pop("fix_error"))
+        with right:
+            views.join_panel(df_full, lambda b, n: load_and_clean(b, n, False, None)[0], add_join)
         with st.container(border=True):
             ui.section_header(t("dq_title"), t("dq_sub"))
             render_data_quality()

@@ -798,3 +798,59 @@ _SQ_C2 = {
 }
 STRINGS["en"].update(_EN_C2)
 STRINGS["sq"].update(_SQ_C2)
+
+
+_EN_C3 = {
+    "fix_title": "Fix data", "fix_sub": "Changes apply on top of your file and can be undone.",
+    "op_rename": "Rename", "op_retype": "Change type", "op_fill": "Missing values", "op_drop": "Remove column",
+    "fix_column": "Column", "new_name": "New name", "to_type": "Change to",
+    "type_number": "Number", "type_date": "Date", "type_text": "Text", "dayfirst": "Day comes first (31/12/2026)",
+    "fill_how": "Do what with missing values", "fill_zero": "Fill with 0", "fill_mean": "Fill with average",
+    "fill_median": "Fill with median", "fill_value": "Fill with a value", "fill_drop_rows": "Remove those rows",
+    "fill_value_input": "Value", "apply": "Apply", "undo": "Undo last", "reset_fixes": "Remove all fixes",
+    "applied_steps": "Applied fixes",
+    "step_rename": "Renamed `{col}` to `{to}`", "step_retype": "Changed `{col}` to {to}",
+    "step_fill": "`{col}`: {how}", "step_drop": "Removed `{col}`", "step_join": "Added columns from {label} (matched on `{left_on}`)",
+    "tx_missing_column": "Column “{col}” isn't in the data any more.", "tx_bad_name": "Please type a name.",
+    "tx_name_taken": "There is already a column called “{col}”.",
+    "tx_needs_number": "“{col}” isn't a number column. Change its type to Number first.",
+    "tx_join_file_missing": "The second file is no longer available. Add it again.",
+    "tx_bad_type": "Unknown type.", "tx_bad_fill": "Unknown option.", "tx_bad_op": "Unknown change.",
+    "ops_dropped": "Some data fixes no longer fit this file and were removed.",
+    "join_title": "Add columns from a second file",
+    "join_sub": "e.g. a price list, product categories or region names, matched on a shared column.",
+    "join_upload": "Second file (CSV or Excel)", "join_left": "Match this column in your data",
+    "join_right": "…with this column in the second file",
+    "join_preview": "{pct}% of your rows find a match. New columns: {cols}.",
+    "join_dups": "{n} duplicate keys in the second file; the first row is used, so your row count stays the same.",
+    "join_button": "Add columns",
+    "template_detected": "Recognised layout: {name}. The columns below are pre-filled from it; please check them.",
+}
+_SQ_C3 = {
+    "fix_title": "Rregullo të dhënat", "fix_sub": "Ndryshimet zbatohen mbi skedarin tënd dhe mund të zhbëhen.",
+    "op_rename": "Riemërto", "op_retype": "Ndrysho llojin", "op_fill": "Vlerat që mungojnë", "op_drop": "Hiq kolonën",
+    "fix_column": "Kolona", "new_name": "Emri i ri", "to_type": "Ndrysho në",
+    "type_number": "Numër", "type_date": "Datë", "type_text": "Tekst", "dayfirst": "Dita vjen e para (31/12/2026)",
+    "fill_how": "Çfarë të bëhet me vlerat që mungojnë", "fill_zero": "Plotëso me 0", "fill_mean": "Plotëso me mesataren",
+    "fill_median": "Plotëso me medianën", "fill_value": "Plotëso me një vlerë", "fill_drop_rows": "Hiq ato rreshta",
+    "fill_value_input": "Vlera", "apply": "Zbato", "undo": "Zhbëj të fundit", "reset_fixes": "Hiq të gjitha rregullimet",
+    "applied_steps": "Rregullimet e zbatuara",
+    "step_rename": "`{col}` u riemërtua në `{to}`", "step_retype": "`{col}` u ndryshua në {to}",
+    "step_fill": "`{col}`: {how}", "step_drop": "U hoq `{col}`", "step_join": "U shtuan kolona nga {label} (përputhur sipas `{left_on}`)",
+    "tx_missing_column": "Kolona “{col}” nuk është më në të dhëna.", "tx_bad_name": "Të lutem shkruaj një emër.",
+    "tx_name_taken": "Ekziston tashmë një kolonë me emrin “{col}”.",
+    "tx_needs_number": "“{col}” nuk është kolonë numerike. Ndryshoje fillimisht llojin në Numër.",
+    "tx_join_file_missing": "Skedari i dytë nuk është më i disponueshëm. Shtoje përsëri.",
+    "tx_bad_type": "Lloj i panjohur.", "tx_bad_fill": "Opsion i panjohur.", "tx_bad_op": "Ndryshim i panjohur.",
+    "ops_dropped": "Disa rregullime nuk i përshtaten më këtij skedari dhe u hoqën.",
+    "join_title": "Shto kolona nga një skedar i dytë",
+    "join_sub": "p.sh. një listë çmimesh, kategori produktesh ose emra rajonesh, të përputhura sipas një kolone të përbashkët.",
+    "join_upload": "Skedari i dytë (CSV ose Excel)", "join_left": "Përputh këtë kolonë në të dhënat e tua",
+    "join_right": "…me këtë kolonë në skedarin e dytë",
+    "join_preview": "{pct}% e rreshtave të tu gjejnë përputhje. Kolona të reja: {cols}.",
+    "join_dups": "{n} çelësa të përsëritur në skedarin e dytë; përdoret rreshti i parë, ndaj numri i rreshtave nuk ndryshon.",
+    "join_button": "Shto kolonat",
+    "template_detected": "Format i njohur: {name}. Kolonat më poshtë janë plotësuar sipas tij; të lutem kontrolloji.",
+}
+STRINGS["en"].update(_EN_C3)
+STRINGS["sq"].update(_SQ_C3)

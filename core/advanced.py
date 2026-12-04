@@ -232,7 +232,7 @@ def variance_over_time(df, date_col, actual_col, budget_col) -> pd.DataFrame:
 
 MARKETING_ROLES = {
     "spend": ("spend", "cost", "ad_spend", "amount_spent"),
-    "revenue": ("revenue", "conversion_value", "sales", "purchase_value"),
+    "revenue": ("revenue", "conversion_value", "conv_value", "sales", "purchase_value"),
     "conversions": ("conversions", "purchases", "orders", "leads", "results"),
     "clicks": ("clicks", "link_clicks"),
     "impressions": ("impressions", "impr"),

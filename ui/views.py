@@ -287,3 +287,79 @@ def target_block(period_series, target: float, labels, granularity: str, last_da
             (st.success if on_track else st.warning)(msg, icon=":material/flag:")
         ui.chart(charts.target_chart(st_.table, target, labels.metric, t("tgt_line"),
                                      st_.projected, t("tgt_projected")))
+
+
+# ---------------------------------------------------------------- data fixes and joins
+
+def _step_text(op: dict) -> str:
+    kind = op["op"]
+    if kind == "rename":
+        from core.detection import standardize_column_name
+        return t("step_rename", col=op["col"], to=standardize_column_name(op["to"]))
+    if kind == "retype":
+        return t("step_retype", col=op["col"], to=t(f"type_{op['to']}").lower())
+    if kind == "fill":
+        return t("step_fill", col=op["col"], how=t(f"fill_{op['how']}").lower())
+    if kind == "drop":
+        return t("step_drop", col=op["col"])
+    return t("step_join", label=op.get("label", ""), left_on=op.get("left_on", ""))
+
+
+def fix_data_panel(df: pd.DataFrame, ops: list, on_add, on_undo, on_reset) -> None:
+    """Small form to add one fix at a time; on_add(op) validates and stores it."""
+    with st.container(border=True):
+        ui.section_header(t("fix_title"), t("fix_sub"))
+        kind = st.segmented_control(t("fix_title"), ["rename", "retype", "fill", "drop"], default="retype",
+                                    format_func=lambda k: t(f"op_{k}"), key="fix_kind", required=True,
+                                    label_visibility="collapsed")
+        with st.form("fix_form", border=False):
+            c1, c2 = st.columns(2)
+            col = c1.selectbox(t("fix_column"), list(df.columns), key="fix_col")
+            op = {"op": kind, "col": col}
+            if kind == "rename":
+                op["to"] = c2.text_input(t("new_name"), key="fix_name", max_chars=60)
+            elif kind == "retype":
+                op["to"] = c2.selectbox(t("to_type"), ["number", "date", "text"],
+                                        format_func=lambda x: t(f"type_{x}"), key="fix_type")
+                op["dayfirst"] = st.checkbox(t("dayfirst"), key="fix_dayfirst")
+            elif kind == "fill":
+                op["how"] = c2.selectbox(t("fill_how"), ["zero", "mean", "median", "value", "drop_rows"],
+                                         format_func=lambda x: t(f"fill_{x}"), key="fix_how")
+                op["value"] = st.text_input(t("fill_value_input"), key="fix_value", max_chars=60)
+            if st.form_submit_button(t("apply"), icon=":material/check:", type="primary"):
+                on_add(op)
+        if ops:
+            st.markdown(f"**{t('applied_steps')}**")
+            st.markdown("\n".join(f"{i}. {_step_text(o)}" for i, o in enumerate(ops, 1)))
+            with st.container(horizontal=True):
+                st.button(t("undo"), icon=":material/undo:", on_click=on_undo, key="fix_undo")
+                st.button(t("reset_fixes"), icon=":material/restart_alt:", type="tertiary", on_click=on_reset,
+                          key="fix_reset")
+
+
+def join_panel(df: pd.DataFrame, read_file, on_join) -> None:
+    """read_file(bytes, name) -> DataFrame; on_join(bytes, name, left_on, right_on)."""
+    from core.transform import join_lookup
+    with st.container(border=True):
+        ui.section_header(t("join_title"), t("join_sub"))
+        f = st.file_uploader(t("join_upload"), type=["csv", "xlsx", "xls"], key="join_upload")
+        if f is None:
+            return
+        try:
+            right = read_file(f.getvalue(), f.name)
+        except Exception as e:                       # shown, never raised
+            st.error(f"{type(e).__name__}: {e}")
+            return
+        c1, c2 = st.columns(2)
+        text_like = [c for c in df.columns if not pd.api.types.is_float_dtype(df[c])]
+        left_on = c1.selectbox(t("join_left"), text_like, key="join_left")
+        right_on = c2.selectbox(t("join_right"), list(right.columns), key="join_right",
+                                index=next((i for i, c in enumerate(right.columns)
+                                            if str(c).lower() == str(left_on).lower()), 0))
+        _, stats = join_lookup(df.head(5000), right, left_on, right_on)
+        st.caption(t("join_preview", pct=f"{stats['matched_pct']:.0f}",
+                     cols=", ".join(map(str, stats["new_columns"])) or "—"))
+        if stats["right_duplicates"]:
+            st.caption(t("join_dups", n=stats["right_duplicates"]))
+        if st.button(t("join_button"), type="primary", icon=":material/add_link:", key="join_go"):
+            on_join(f.getvalue(), f.name, left_on, right_on)
