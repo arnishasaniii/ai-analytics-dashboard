@@ -195,6 +195,14 @@ def tour_card() -> None:
 def _legal_dialog(kind: str) -> None:
     st.subheader(t(kind))
     st.markdown(t(f"{kind}_text"))
+    if kind == "privacy":
+        st.markdown(t("privacy_extra"))
+
+
+@st.dialog(" ", width="large")
+def _about_dialog() -> None:
+    st.subheader(theme.APP_NAME)
+    st.markdown(t("about_text"))
 
 
 def footer(feedback_url: str | None, source_url: str | None) -> None:
@@ -204,6 +212,8 @@ def footer(feedback_url: str | None, source_url: str | None) -> None:
             _legal_dialog("privacy")
         if st.button(t("terms"), type="tertiary", key="ft_terms", icon=":material/gavel:"):
             _legal_dialog("terms")
+        if st.button(t("about"), type="tertiary", key="ft_about", icon=":material/info:"):
+            _about_dialog()
         if feedback_url:
             st.link_button(t("feedback"), feedback_url, type="tertiary", icon=":material/chat_bubble:")
         if source_url:

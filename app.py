@@ -24,7 +24,8 @@ st.set_page_config(page_title=f"{theme.APP_NAME} · free data analysis", page_ic
                    layout="wide", initial_sidebar_state="auto")
 
 from ai import groq_client  # noqa: E402
-from core import auth, profiles  # noqa: E402
+from core import auth, profiles, share  # noqa: E402
+from core.monitoring import init_monitoring  # noqa: E402
 from core.advanced import detect_marketing_columns, guess_order_column, looks_like_budget  # noqa: E402
 from core.analysis import (ColumnConfig, Filters, apply_filters, label_for, ratio_table, run_analysis,  # noqa: E402
                            top_n_with_other)
@@ -128,7 +129,29 @@ def admin_view():
             st.dataframe(pd.DataFrame(usage_tracker().stats()).fillna(0), hide_index=True, width="stretch")
 
 
+init_monitoring(get_secret("SENTRY_DSN"))
 current_visitor()
+
+
+def app_url() -> str:
+    configured = get_secret("APP_URL")
+    if configured:
+        return str(configured).rstrip("/")
+    try:
+        return str(st.context.url).split("?")[0].rstrip("/")
+    except Exception:
+        return ""
+
+
+@st.cache_resource(ttl="1h")
+def share_owner(token: str) -> str | None:
+    return share.token_owner(token)
+
+
+@st.cache_data(ttl="10m", max_entries=64, show_spinner=False)
+def load_shared(gist_id: str) -> dict:
+    token = get_secret("GIST_TOKEN")
+    return share.load_snapshot(gist_id, token, share_owner(token) if token else None)
 
 
 # --------------------------------------------------------------------------- auth (optional, for private use)
@@ -154,6 +177,20 @@ def check_password() -> bool:
 
 
 if not check_password():
+    st.stop()
+
+
+# --------------------------------------------------------------------------- shared report links (?report=<id>)
+
+if st.query_params.get("report"):
+    ui.brand_header()
+    try:
+        views.shared_report(load_shared(str(st.query_params["report"])), app_url() or ".")
+        usage_tracker().event("shared_view", current_visitor())
+    except share.ShareError as e:
+        st.error(t(f"share_err_{e.code}"), icon=":material/link_off:")
+        st.link_button(t("shared_cta"), app_url() or ".", icon=":material/arrow_forward:")
+    page_footer()
     st.stop()
 
 
@@ -743,6 +780,23 @@ def build_xlsx() -> bytes:
     )
 
 
+def create_share_link():
+    ps = analysis.period_series
+    snap = share.build_snapshot(
+        title=t("report_title"), source=source_name, date_span=span_text, filters=[c for c, _, _ in chips],
+        kpis=[(kpi_label(k, labels, cfg.agg), k.display, k.delta_pct) for k in analysis.kpis],
+        insights=localized_insights(), trend=ps.values if ps is not None else None, trend_label=labels.metric,
+        top=analysis.category_table, top_label=labels.category.lower(), language=lang(), app_name=theme.APP_NAME)
+    try:
+        gist_id = share.save_snapshot(snap, get_secret("GIST_TOKEN"))
+    except share.ShareError as e:
+        state["share_error"] = t(f"share_err_{e.code}")
+        return
+    base = app_url()
+    state["share_link"] = f"{base}/?report={gist_id}" + (f"&lang={lang()}" if lang() != "en" else "")
+    usage_tracker().event("share", current_visitor())
+
+
 def export_buttons(key: str):
     stamp = f"{datetime.now():%Y%m%d_%H%M}"
     with st.container(horizontal=True):
@@ -754,6 +808,16 @@ def export_buttons(key: str):
         st.download_button(t("export_csv"), data=lambda: df.to_csv(index=False).encode("utf-8"),
                            on_click="ignore", file_name=f"cleaned_data_{stamp}.csv", mime="text/csv",
                            icon=":material/download:", key=f"csv_{key}")
+        if get_secret("GIST_TOKEN") and key == "overview":
+            with st.popover(t("share"), icon=":material/share:"):
+                st.caption(t("share_confirm"))
+                if st.button(t("share_create"), type="primary", key="share_create", icon=":material/link:"):
+                    create_share_link()
+                if state.get("share_link"):
+                    st.success(t("share_done"))
+                    st.code(state["share_link"], language=None, wrap_lines=True)
+                if state.get("share_error"):
+                    st.error(state.pop("share_error"))
 
 
 # ---- data fixes (callbacks used by the Data tab)

@@ -854,3 +854,63 @@ _SQ_C3 = {
 }
 STRINGS["en"].update(_EN_C3)
 STRINGS["sq"].update(_SQ_C3)
+
+
+_EN_C4 = {
+    "share": "Share link",
+    "share_confirm": "Creates a read-only link that anyone with the link can open. It contains the summary, "
+                     "KPIs, findings and charts shown here, never your rows. Links can't be withdrawn from the app.",
+    "share_create": "Create link", "share_done": "Your link is ready. Copy it below:",
+    "share_err_storage_failed": "Couldn't create the link right now. Try again in a moment.",
+    "share_err_too_big": "This report is too large to share.",
+    "share_err_not_found": "This shared report doesn't exist or was removed.",
+    "share_err_bad_report": "This shared report can't be displayed.",
+    "shared_banner": "Shared report · read only", "shared_cta": "Analyse your own data, free",
+    "shared_trend": "Trend", "shared_top": "Top {label}",
+    "about": "About",
+    "about_text": (
+        "**TesseraAnalysis** turns a spreadsheet into a dashboard with written findings in seconds: cleaning, "
+        "KPIs, trends, forecasts, comparisons and plain-language questions, in English and Albanian.\n\n"
+        "It is free to use, with no sign-up, and the code is open source. It was built in Kosovo after an "
+        "internship where reports were still made by hand.\n\n"
+        "Ideas or problems? Use *Send feedback* at the bottom of the page."
+    ),
+}
+_SQ_C4 = {
+    "share": "Lidhje për ndarje",
+    "share_confirm": "Krijon një lidhje vetëm për lexim që mund ta hapë kushdo që e ka. Përmban përmbledhjen, "
+                     "shifrat kryesore, gjetjet dhe grafikët që shihen këtu, kurrë rreshtat e tu. Lidhjet nuk mund "
+                     "të tërhiqen nga aplikacioni.",
+    "share_create": "Krijo lidhjen", "share_done": "Lidhja është gati. Kopjoje më poshtë:",
+    "share_err_storage_failed": "Lidhja nuk u krijua dot tani. Provo përsëri pas pak.",
+    "share_err_too_big": "Ky raport është shumë i madh për t'u ndarë.",
+    "share_err_not_found": "Ky raport i ndarë nuk ekziston ose është hequr.",
+    "share_err_bad_report": "Ky raport i ndarë nuk mund të shfaqet.",
+    "shared_banner": "Raport i ndarë · vetëm për lexim", "shared_cta": "Analizo të dhënat e tua, falas",
+    "shared_trend": "Trendi", "shared_top": "Kryesorët: {label}",
+    "about": "Rreth nesh",
+    "about_text": (
+        "**TesseraAnalysis** e kthen një tabelë në panel me gjetje të shkruara për pak sekonda: pastrim, shifra "
+        "kryesore, trende, parashikime, krahasime dhe pyetje në gjuhë të thjeshtë, në shqip dhe anglisht.\n\n"
+        "Është falas, pa regjistrim, dhe kodi është i hapur. U ndërtua në Kosovë pas një praktike ku raportet "
+        "ende bëheshin me dorë.\n\n"
+        "Ide apo probleme? Përdor *Dërgo koment* në fund të faqes."
+    ),
+}
+STRINGS["en"].update(_EN_C4)
+STRINGS["sq"].update(_SQ_C4)
+
+
+STRINGS["en"]["privacy_extra"] = (
+    "**Shared links.** If you choose *Share link*, a snapshot of the summary, KPIs, findings and charts (never your "
+    "rows) is stored as an unlisted GitHub Gist so the link works. Anyone with the link can view it.\n\n"
+    "**Error reports.** If something breaks, the app may send the type of error and where in the code it happened "
+    "to Sentry. Error messages, data values, IP addresses and other personal details are removed first."
+)
+STRINGS["sq"]["privacy_extra"] = (
+    "**Lidhjet e ndara.** Nëse zgjedh *Lidhje për ndarje*, një pamje e përmbledhjes, shifrave kryesore, gjetjeve dhe "
+    "grafikëve (kurrë rreshtat e tu) ruhet si GitHub Gist i palistuar që lidhja të funksionojë. Kushdo që e ka "
+    "lidhjen mund ta shohë.\n\n"
+    "**Raportet e gabimeve.** Nëse diçka prishet, aplikacioni mund t'i dërgojë Sentry-t llojin e gabimit dhe vendin "
+    "në kod ku ndodhi. Mesazhet e gabimit, vlerat e të dhënave, adresat IP dhe detaje të tjera personale hiqen më parë."
+)

@@ -47,3 +47,27 @@ def test_saved_profile_skips_confirm_step():
     assert not fresh.exception
     assert not [b for b in fresh.button if b.label == "Build dashboard"]
     assert len(fresh.metric) >= 3
+
+
+def test_shared_report_page(monkeypatch):
+    from core import share
+    from tests.test_share import _snap
+    monkeypatch.setattr(share, "load_snapshot", lambda gid, token, owner: share.validate_snapshot(_snap()))
+    at = _app()
+    at.query_params["report"] = "b" * 32
+    at.run()
+    assert not at.exception
+    assert any(m.label == "Revenue" for m in at.metric)
+
+
+def test_shared_report_missing(monkeypatch):
+    from core import share
+
+    def missing(*a):
+        raise share.ShareError("not_found")
+
+    monkeypatch.setattr(share, "load_snapshot", missing)
+    at = _app()
+    at.query_params["report"] = "c" * 32
+    at.run()
+    assert not at.exception and at.error

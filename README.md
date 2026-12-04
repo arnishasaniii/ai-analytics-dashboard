@@ -23,7 +23,10 @@ branded PDF, a formatted Excel workbook or a clean CSV.
 | **Retention** | Monthly customer cohorts: who comes back, and when. |
 | **Explore** | Build any chart from your columns (bar, line, area, scatter, box; split by a category). |
 | **Ask your data** | Plain-language questions become a validated query plan that runs locally with pandas; answers come with a chart, the calculation steps and a copy button. |
-| **Export** | Branded PDF, formatted Excel (Summary, Findings, Data, Data quality), cleaned CSV. |
+| **Budget, marketing, baskets** | Budget vs actual variance; return on ad spend and cost per conversion by channel; products bought together (lift). |
+| **Targets** | Set a target per period and see on-track / off-track with a run-rate projection. |
+| **Fix data** | Rename, change types, fill or drop missing values, remove columns, join a second file; every step can be undone. Shopify, Stripe, Google Ads and Meta Ads exports are recognised. |
+| **Export & share** | Branded PDF, formatted Excel (Summary, Findings, Data, Data quality), cleaned CSV, and read-only share links (summary only, never rows). |
 | **Everywhere** | English and Albanian, light and dark mode, works on phones. |
 
 ## Free by design
@@ -38,6 +41,9 @@ Everything runs on free services:
 - **No paid analytics:** anonymous usage counts are kept in memory and shown only to the
   owner (`?admin=<ADMIN_TOKEN>`).
 - **Feedback:** a link to GitHub issues, or any free form via `FEEDBACK_URL`.
+- **Share links:** stored as unlisted GitHub Gists (free) with a token that only has the `gist` scope (`GIST_TOKEN`).
+- **Error reports:** Sentry's free tier (`SENTRY_DSN`), with messages and data stripped before sending.
+- **Website for search engines:** `docs/index.html`, served free by GitHub Pages.
 
 Limits: files up to 25 MB and 500,000 rows.
 
@@ -89,6 +95,9 @@ python scripts/make_sample_data.py
 3. Paste your secrets into **Secrets** (see `.streamlit/secrets.example.toml`). For the
    public app, **do not** set `APP_PASSWORD`.
 4. Deploy. Later pushes to `main` redeploy automatically.
+
+Website: in the GitHub repository go to **Settings → Pages**, choose *Deploy from a branch*, branch
+`main`, folder `/docs`. The page appears at `https://<user>.github.io/<repo>/`.
 
 Notes: the free tier has about 1 GB of memory and the app sleeps after a few days
 without visitors (the first visit wakes it). Usage counts and saved column mappings

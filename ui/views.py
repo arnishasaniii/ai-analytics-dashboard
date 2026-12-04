@@ -363,3 +363,41 @@ def join_panel(df: pd.DataFrame, read_file, on_join) -> None:
             st.caption(t("join_dups", n=stats["right_duplicates"]))
         if st.button(t("join_button"), type="primary", icon=":material/add_link:", key="join_go"):
             on_join(f.getvalue(), f.name, left_on, right_on)
+
+
+# ---------------------------------------------------------------- shared report (read-only)
+
+def shared_report(snap: dict, app_url: str) -> None:
+    """Render a validated snapshot. All text goes through escaping components."""
+    from core.insights import Insight
+    st.badge(t("shared_banner"), icon=":material/visibility:", color="blue")
+    ui.section_header(snap["title"], " · ".join(x for x in [snap["source"], snap["date_span"]] if x))
+    if snap["filters"]:
+        st.caption("; ".join(snap["filters"]))
+    with st.container(key="kpi_grid"):
+        for k in snap["kpis"]:
+            st.metric(k["label"], k["value"], delta=f"{k['delta']:+.1f}%" if k["delta"] is not None else None,
+                      border=True)
+    items = [Insight(kind=i["kind"], key=f"shared_{n}", headline=i["headline"], text=i["text"])
+             for n, i in enumerate(snap["insights"])]
+    tags = {i["kind"]: i["tag"] for i in snap["insights"]}
+    with st.container(key="insight_grid"):
+        for n, item in enumerate(items):
+            with st.container(border=True):
+                st.html(f'<div class="ax-insight-head"><span class="ax-tag-pill ax-tag-{item.kind}">'
+                        f'{ui.html.escape(tags.get(item.kind, ""))}</span></div>'
+                        f'<div class="ax-headline">{ui.html.escape(item.headline)}</div>'
+                        f'<div class="ax-insight-text">{ui._rich(item.text)}</div>')
+    left, right = st.columns([3, 2])
+    if snap.get("trend"):
+        tr = snap["trend"]
+        series = pd.Series(tr["y"], index=pd.to_datetime(tr["x"], errors="coerce")).dropna()
+        with left, st.container(border=True):
+            ui.section_header(f"{tr['label']} · {t('shared_trend')}")
+            ui.chart(charts.trend(series, tr["label"], height=320))
+    if snap.get("top"):
+        tp = snap["top"]
+        with right, st.container(border=True):
+            ui.section_header(t("shared_top", label=tp["label"]))
+            ui.chart(charts.category_bars(pd.Series(tp["y"], index=tp["x"]), tp["label"], top_n=12))
+    st.link_button(t("shared_cta"), app_url, type="primary", icon=":material/arrow_forward:")
