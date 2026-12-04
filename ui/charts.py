@@ -19,7 +19,8 @@ def _bar_colors(index) -> list:
 
 def trend(series: pd.Series, label: str, *, moving_avg: int | None = None, partial_last: bool = False,
           anomalies: pd.DataFrame | None = None, forecast=None, title: str | None = None,
-          height: int = 340) -> go.Figure:
+          height: int = 340, marks: pd.Series | None = None, marks_label: str = "") -> go.Figure:
+    """marks: date -> short text (public holidays, the user's notes), drawn as thin vertical lines."""
     fig = go.Figure()
     main = series.iloc[:-1] if partial_last and len(series) > 2 else series
     fig.add_trace(go.Scatter(x=main.index, y=main.values, mode="lines", name=label,
@@ -55,8 +56,31 @@ def trend(series: pd.Series, label: str, *, moving_avg: int | None = None, parti
         bridge_y = [series.values[-1], *forecast.values.values]
         fig.add_trace(go.Scatter(x=bridge_x, y=bridge_y, mode="lines", name=t("ch_forecast", method=t("m_" + forecast.method)),
                                  line=dict(color=theme.tok("accent"), width=2, dash="dash")))
+    if marks is not None and len(marks) and len(series):
+        lo, hi = series.index.min(), series.index.max() + pd.Timedelta(days=31)
+        marks = marks[(marks.index >= lo) & (marks.index <= hi)]
+        for when in marks.index:
+            fig.add_vline(x=when, line=dict(color=theme.tok("muted"), width=1, dash="dot"))
+        if len(marks):
+            top = float(pd.Series(series.values).max()) if len(series) else 0
+            fig.add_trace(go.Scatter(x=list(marks.index), y=[top] * len(marks), mode="markers", name=marks_label,
+                                     marker=dict(symbol="triangle-down", size=9, color=theme.tok("muted")),
+                                     text=[str(v) for v in marks.values],
+                                     hovertemplate="%{x|%d %b %Y}: %{text}<extra></extra>"))
     fig.update_layout(title=title, hovermode="x unified", showlegend=len(fig.data) > 1)
     return theme.style(fig, height)
+
+
+def index_bars(index: pd.Series, title: str | None = None) -> go.Figure:
+    """Bars around 100 (= average), in the series' own order: above average in accent, below in grey."""
+    colors = [theme.tok("accent") if v >= 100 else theme.tok("other") for v in index.values]
+    fig = go.Figure(go.Bar(x=[str(i) for i in index.index], y=index.values - 100, base=100, marker_color=colors,
+                           hovertemplate="%{x}: %{customdata:+.0f}% vs average<extra></extra>",
+                           customdata=index.values - 100))
+    fig.add_hline(y=100, line=dict(color=theme.tok("axis"), width=1))
+    fig.update_layout(title=title, showlegend=False)
+    fig.update_yaxes(ticksuffix="", title=None)
+    return theme.style(fig, height=260)
 
 
 def category_bars(values: pd.Series, metric_label: str, top_n: int = 10, title: str | None = None) -> go.Figure:

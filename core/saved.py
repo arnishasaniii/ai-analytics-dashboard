@@ -44,6 +44,28 @@ def _list(v, n=300) -> list | None:
     return [str(x)[:200] for x in v[:n]]
 
 
+def clean_goal(raw) -> dict | None:
+    """{"period": month|quarter|year, "amount": > 0} or None."""
+    if not isinstance(raw, dict) or raw.get("period") not in ("month", "quarter", "year"):
+        return None
+    try:
+        amount = float(raw.get("amount"))
+    except (TypeError, ValueError):
+        return None
+    return {"period": raw["period"], "amount": amount} if 0 < amount < 1e15 else None
+
+
+def clean_notes(raw) -> list:
+    """Up to 20 dated notes: [{"date": "YYYY-MM-DD", "text": "..."}]."""
+    out = []
+    for n in raw if isinstance(raw, list) else []:
+        if isinstance(n, dict) and isinstance(n.get("date"), str) and _DATE.match(n["date"]):
+            text = _s(n.get("text"), 80)
+            if text:
+                out.append({"date": n["date"], "text": text})
+    return out[:20]
+
+
 def clean_view(raw: dict) -> dict:
     if not isinstance(raw, dict) or raw.get("v") != VERSION:
         raise ViewError("bad")
@@ -93,6 +115,8 @@ def clean_view(raw: dict) -> dict:
         "top_seg": raw.get("top_seg") if raw.get("top_seg") in TOPS else "all",
         "target": target if target == target and target < 1e15 else 0.0,
         "alerts": clean_rules(raw.get("alerts")),
+        "goal": clean_goal(raw.get("goal")),
+        "notes": clean_notes(raw.get("notes")),
         "lang": raw.get("lang") if raw.get("lang") in ("en", "sq") else "en",
     }
 

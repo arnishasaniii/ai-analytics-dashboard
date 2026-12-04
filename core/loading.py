@@ -132,12 +132,34 @@ def _read_csv(file_bytes: bytes) -> pd.DataFrame:
     return _apply_header(raw)
 
 
+ALL_SHEETS = "__all__"
+
+
+def combine_sheets(file_bytes: bytes) -> pd.DataFrame:
+    """Every sheet of a workbook stacked into one table, with a Sheet column saying where each row came from.
+    Sheets are matched by column name (e.g. one sheet per month or per store with the same layout)."""
+    frames = []
+    for name, raw in pd.read_excel(io.BytesIO(file_bytes), sheet_name=None, header=None).items():
+        if raw.dropna(how="all").empty:
+            continue
+        part = _apply_header(raw)
+        if part.empty:
+            continue
+        part.insert(0, "Sheet", str(name))
+        frames.append(part)
+    if not frames:
+        return pd.DataFrame()
+    return pd.concat(frames, ignore_index=True, sort=False)
+
+
 def read_table(file_bytes: bytes, file_name: str, sheet: str | None = None) -> pd.DataFrame:
     """Read CSV or Excel, finding the real header row. Raises LoadError for user-fixable problems."""
     size_mb = len(file_bytes) / 1_048_576
     if size_mb > MAX_FILE_MB:
         raise LoadError("too_big", mb=round(size_mb, 1), limit=MAX_FILE_MB)
-    if is_excel(file_name):
+    if is_excel(file_name) and sheet == ALL_SHEETS:
+        df = combine_sheets(file_bytes)
+    elif is_excel(file_name):
         raw = pd.read_excel(io.BytesIO(file_bytes), sheet_name=sheet or 0, header=None)
         df = _apply_header(raw)
     else:

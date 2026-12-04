@@ -37,7 +37,7 @@ from core.detection import (existing_date_columns, find_first_match, guess_categ
                             guess_entity_column, guess_quantity_column, looks_like_fmcg)
 from core.forecast import backtest_mae, holt_winters_forecast, linear_forecast  # noqa: E402
 from core.insights import fmt_num  # noqa: E402
-from core.loading import (SAMPLES, LoadError, fetch_google_sheet, is_excel, list_sheets, read_sample,  # noqa: E402
+from core.loading import (ALL_SHEETS, SAMPLES, LoadError, fetch_google_sheet, is_excel, list_sheets, read_sample,  # noqa: E402
                           read_table)
 from core.metrics import AGGREGATIONS, GRANULARITIES, auto_granularity  # noqa: E402
 from core.templates import match_template  # noqa: E402
@@ -49,7 +49,8 @@ from core.usage import UsageTracker, visitor_id  # noqa: E402
 from reports.excel import build_excel  # noqa: E402
 from reports.pdf import ReportData, build_report  # noqa: E402
 from reports.slides import build_deck  # noqa: E402
-from ui import charts, commands, views, views_plus  # noqa: E402
+from ui import charts, commands, recent, views, views_biz, views_plus  # noqa: E402
+from core.business import goal_status, holidays_between  # noqa: E402
 from ui import components as ui  # noqa: E402
 from ui.i18n import (alert_message, alert_rule_text, brief_sentences, fmt_date, insight_text,  # noqa: E402
                      kpi_label, lang, period_label, sample_questions, t)
@@ -204,6 +205,17 @@ commands.install()
 # --------------------------------------------------------------------------- shared report links (?report=<id>)
 
 if st.query_params.get("report"):
+    part = st.query_params.get("only")
+    if part in views.EMBED_PARTS:
+        # an embedded piece: no header, sidebar or footer, just the one chart or the key figures
+        st.html('<style>[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], header '
+                '{ display: none !important; } [data-testid="stMainBlockContainer"] { padding: 12px 16px !important; }'
+                '</style>')
+        try:
+            views.shared_part(load_shared(str(st.query_params["report"])), part, app_url() or ".")
+        except share.ShareError as e:
+            st.error(t(f"share_err_{e.code}"), icon=":material/link_off:")
+        st.stop()
     ui.brand_header()
     try:
         views.shared_report(load_shared(str(st.query_params["report"])), app_url() or ".")
@@ -292,6 +304,18 @@ def open_saved_view():
     state["pending_view"] = view
 
 
+def open_sample_link():
+    """?sample=<key> (from the examples page on the website): open that demo straight away."""
+    key = st.query_params.get("sample")
+    if not key:
+        return
+    st.query_params.pop("sample", None)
+    if key in SAMPLES and not state.get("source"):
+        sample = SAMPLES[key]
+        data, name = read_sample(key)
+        set_source(data, name, fmcg=sample.fmcg, label=key, sample=key, kind="sample")
+
+
 def landing():
     ui.brand_header()
     if state.get("load_error"):
@@ -322,6 +346,7 @@ def landing():
                     load_google_sheet()
                     st.rerun()
 
+    recent.landing_list()
     ui.section_header(t("samples_title"))
     with st.container(key="sample_grid"):
         for sample in SAMPLES.values():
@@ -348,6 +373,7 @@ def landing():
 
 
 open_saved_view()
+open_sample_link()
 if "source" not in state:
     state.pop("_cmd_tabs", None)
     landing()
@@ -359,7 +385,8 @@ source = state["source"]
 def source_label(src: dict) -> str:
     if src.get("sample"):
         return f"{t(f'sample_{src['sample']}_title')} ({t('sample_suffix')})"
-    return src["label"] + (f" · {src['sheet']}" if src.get("sheet") and len(src.get("sheets", [])) > 1 else "")
+    sheet = t("sheet_all_short") if src.get("sheet") == ALL_SHEETS else src.get("sheet")
+    return src["label"] + (f" · {sheet}" if sheet and len(src.get("sheets", [])) > 1 else "")
 
 
 # sheet picker for workbooks with several sheets
@@ -367,7 +394,8 @@ if source.get("sheets") and source.get("sheet") is None:
     ui.brand_header()
     ui.step_indicator(1)
     with st.container(border=True, width=520):
-        picked = st.radio(t("sheet_pick"), source["sheets"], key="sheet_choice")
+        picked = st.radio(t("sheet_pick"), source["sheets"] + [ALL_SHEETS], key="sheet_choice",
+                          format_func=lambda s: t("sheet_all", n=len(source["sheets"])) if s == ALL_SHEETS else s)
         if st.button(t("continue"), type="primary", icon=":material/arrow_forward:"):
             source["sheet"] = picked
             st.rerun()
@@ -465,8 +493,10 @@ def _guess_auto() -> ColumnConfig:
         or (numeric_cols[0] if numeric_cols else None)
     quantity = guess_quantity_column(df_full, numeric_cols, exclude=(metric,))
     # a secondary metric only makes sense when it's something to compare against
+    # a cost per unit is for the profit view, not a total to compare against
+    unit_costs = tuple(c for c in numeric_cols if "cost" in c.lower() and ("unit" in c.lower() or "each" in c.lower()))
     secondary = first_match(("budget", "target", "plan", "stock", "inventory", "on_hand", "cost", "spend"),
-                            exclude=(metric,))
+                            exclude=(metric,) + unit_costs)
     # with a quantity column, the product is the most useful grouping (price/volume/mix works per item)
     product = next((c for k in ("product", "item", "article", "sku") for c in ranked if k in c.lower()), None)
     category = (product if quantity and product else None) or (ranked[0] if ranked else None)
@@ -624,6 +654,9 @@ def apply_saved_view(view: dict) -> bool:
     if view["target"]:
         state[f"target_{view['gran'] or 'week'}"] = view["target"]
     state["alerts"] = view["alerts"]
+    if view.get("goal"):
+        state["goal_period"], state["goal_amount"] = view["goal"]["period"], view["goal"]["amount"]
+    state["notes"] = list(view.get("notes") or [])
     return True
 
 
@@ -683,6 +716,31 @@ def category_filter(col: str, label: str, key: str):
     return tuple(selected) if selected else None
 
 
+def clicked_value(chart_key: str) -> str | None:
+    """The bar or slice clicked in a chart drawn with on_select (horizontal bars carry it in y, pies in label)."""
+    try:
+        points = state[chart_key]["selection"]["points"]
+    except (KeyError, TypeError):
+        return None
+    if not points:
+        return None
+    p = points[0]
+    value = p.get("label") if p.get("label") is not None else (p.get("y") if isinstance(p.get("y"), str) else p.get("x"))
+    return None if value is None else str(value)
+
+
+def filter_by_click(chart_key: str, filter_key: str, col: str):
+    """Clicking a bar filters the dashboard to that value (shown as a filter chip); clicking it again clears it."""
+    def run():
+        value = clicked_value(chart_key)
+        if value is None or not col or value not in set(df_full[col].astype(str)):
+            return                                     # e.g. the folded "Other" bar
+        current = list(state.get(f"flt_{filter_key}") or [])
+        state[f"flt_{filter_key}"] = [] if current == [value] else [value]
+        state[f"top_{filter_key}"] = "all"
+    return run
+
+
 def edit_mapping():
     state["cfg_draft"] = asdict(cfg)
     state["skip_profile"] = True
@@ -722,6 +780,8 @@ with st.sidebar:
     date_range = None
     granularity = "week"
     target_value = 0.0
+    goal = None
+    hol_country = ""
     dmin = dmax = None
     if cfg.date_col and df_full[cfg.date_col].notna().any():
         dmin, dmax = df_full[cfg.date_col].min().date(), df_full[cfg.date_col].max().date()
@@ -739,6 +799,12 @@ with st.sidebar:
             target_value = st.number_input(t("target_input", gran=t(f"gran_{granularity}")), min_value=0.0,
                                            step=None, placeholder="—", key=f"target_{granularity}",
                                            help=t("target_help"), **seeded(f"target_{granularity}", value=None)) or 0.0
+        if cfg.metric_col and cfg.agg == "sum":
+            goal = views_biz.goal_inputs(state)
+        views_biz.notes_panel(state, dmin, dmax)
+        hol_country = st.selectbox(t("holidays_country"), list(views_biz.HOLIDAY_COUNTRIES), key="hol_country",
+                                   format_func=lambda c: views_biz.HOLIDAY_COUNTRIES[c], placeholder=t("holidays_none"),
+                                   **seeded("hol_country", index=None)) or ""
     cat_filter = category_filter(cfg.category_col, labels.category, "cat") if cfg.category_col else None
     seg_filter = category_filter(cfg.segment_col, labels.segment, "seg") if cfg.segment_col else None
     mapping_box = st.expander(t("mapping_section"), icon=":material/tune:")
@@ -918,8 +984,18 @@ def report_data() -> ReportData:
         labels={"kpis": t("pdf_kpis"), "findings": t("pdf_findings"), "filters": t("pdf_filters"),
                 "no_filters": t("pdf_no_filters"), "generated": t("pdf_generated"), "page": t("pdf_page"),
                 "of": t("pdf_of"), "trend": t("pdf_trend"), "top": t("pdf_top"), "forecast": t("pdf_forecast"),
-                "incomplete": t("ch_incomplete")},
+                "incomplete": t("ch_incomplete"), "notes": t("notes_section"), "goal": t("goal_section")},
+        notes=[(n["date"], n["text"]) for n in state.get("notes") or []],
+        goal=goal_line(),
     )
+
+
+def goal_line() -> str | None:
+    """One line on the goal for reports and the copy-to-Slack text."""
+    if not goal:
+        return None
+    gs = goal_status(df, cfg.date_col, cfg.metric_col, goal["period"], goal["amount"])
+    return views_biz.goal_text(gs) if gs else None
 
 
 def build_pdf() -> bytes:
@@ -996,7 +1072,31 @@ def current_view(to_latest: bool) -> dict:
         "cat": list(state.get("flt_cat") or []) or None, "seg": list(state.get("flt_seg") or []) or None,
         "top_cat": state.get("top_cat") or "all", "top_seg": state.get("top_seg") or "all",
         "target": target_value or 0.0, "alerts": state.get("alerts", []), "lang": lang(),
+        "goal": goal, "notes": list(state.get("notes") or []),
     }
+
+
+@st.cache_data(show_spinner=False, max_entries=16, ttl="12h")
+def cached_holidays(country: str, start: pd.Timestamp, end: pd.Timestamp) -> pd.Series:
+    return holidays_between(country, start, end)
+
+
+def chart_marks() -> tuple:
+    """(date -> text, label) for the user's notes and, if chosen, public holidays; (None, "") when there are none."""
+    parts = []
+    notes = views_biz.notes_series(state)
+    if len(notes):
+        parts.append(notes)
+    if hol_country and analysis.date_span:
+        hol = cached_holidays(hol_country, pd.Timestamp(analysis.date_span[0]), pd.Timestamp(analysis.date_span[1]))
+        if len(hol):
+            parts.append(hol)
+    if not parts:
+        return None, ""
+    marks = pd.concat(parts).groupby(level=0).agg(lambda v: " · ".join(map(str, v)))
+    label = t("notes_marks") if len(parts) == 1 and len(notes) else (
+        t("holidays_marks") if not len(notes) else t("notes_marks") + " / " + t("holidays_marks").lower())
+    return marks, label
 
 
 def save_view_popover():
@@ -1046,6 +1146,13 @@ def export_buttons(key: str):
                 if state.get("share_link"):
                     st.success(t("share_done"))
                     st.code(state["share_link"], language=None, wrap_lines=True)
+                    st.markdown(f"**{t('embed_title')}**")
+                    st.caption(t("embed_help"))
+                    part = st.segmented_control(t("embed_part"), views.EMBED_PARTS, default="trend", required=True,
+                                                format_func=lambda p: t(f"embed_{p}"), key="embed_part")
+                    src = f"{state['share_link']}&only={part}&embed=true"
+                    st.code(f'<iframe src="{src}" width="100%" height="{180 if part == "kpis" else 420}" '
+                            f'style="border:0" loading="lazy"></iframe>', language="html", wrap_lines=True)
                 if state.get("share_error"):
                     st.error(state.pop("share_error"))
 
@@ -1125,6 +1232,8 @@ if tabs["overview"].open:
         if target_value and cfg.agg == "sum":
             views.target_block(analysis.period_series, target_value, labels, granularity,
                                analysis.date_span[1] if analysis.date_span else None)
+        if goal:
+            views_biz.goal_card(goal_status(df, cfg.date_col, cfg.metric_col, goal["period"], goal["amount"]), labels)
 
         ui.section_header(t("findings"), t("findings_sub"))
         ui.insight_grid(analysis.insights, labels, granularity)
@@ -1134,14 +1243,17 @@ if tabs["overview"].open:
             ui.section_header(t("over_time", metric=labels.metric), t("per_gran", gran=gran_name(granularity)))
             ps = analysis.period_series
             if ps is not None and len(ps.values) > 1:
+                marks, marks_label = chart_marks()
                 ui.chart(charts.trend(ps.values, labels.metric, partial_last=ps.partial_last,
-                                      anomalies=analysis.anomalies, height=320))
+                                      anomalies=analysis.anomalies, height=320, marks=marks, marks_label=marks_label))
             else:
                 st.caption(t("need_trend"))
         with right, st.container(border=True):
             ui.section_header(t("top_of", category=labels.category.lower()), t("by_of", metric=labels.metric.lower()))
             if analysis.category_table is not None:
-                ui.chart(charts.category_bars(analysis.category_table, labels.metric, top_n=8))
+                ui.chart(charts.category_bars(analysis.category_table, labels.metric, top_n=8), key="click_over_cat",
+                         on_select=filter_by_click("click_over_cat", "cat", cfg.category_col))
+                st.caption(t("click_to_filter"))
             else:
                 st.caption(t("need_group"))
 
@@ -1255,7 +1367,9 @@ if "category" in tabs and tabs["category"].open:
             left, right = st.columns([3, 2])
             with left, st.container(border=True):
                 ui.section_header(t("metric_by", metric=labels.metric, category=labels.category.lower()))
-                ui.chart(charts.category_bars(analysis.category_table, labels.metric, top_n=12))
+                ui.chart(charts.category_bars(analysis.category_table, labels.metric, top_n=12), key="click_cat_bars",
+                         on_select=filter_by_click("click_cat_bars", "cat", cfg.category_col))
+                st.caption(t("click_to_filter"))
             with right, st.container(border=True):
                 ui.section_header(t("share_total"))
                 if cfg.agg == "sum":
@@ -1264,6 +1378,7 @@ if "category" in tabs and tabs["category"].open:
                     st.caption(t("shares_sum_only"))
             if cfg.agg == "sum":
                 views.pareto_block(analysis.category_table, labels)
+            views_biz.profit_block(df, cfg, labels, numeric_cols)
             with st.container(border=True):
                 ui.section_header(t("growth_title"), t("growth_sub"))
                 g = analysis.growth_table
@@ -1329,8 +1444,9 @@ if "trends" in tabs and tabs["trends"].open:
                 n_anom = 0 if analysis.anomalies is None else len(analysis.anomalies)
                 ui.section_header(t("metric_per_gran", metric=labels.metric, gran=gran_name(granularity)),
                                   t("moving_avg_sub") + (t("unusual_marked", n=n_anom) if n_anom else ""))
+                marks, marks_label = chart_marks()
                 ui.chart(charts.trend(ps.values, labels.metric, moving_avg=4, partial_last=ps.partial_last,
-                                      anomalies=analysis.anomalies))
+                                      anomalies=analysis.anomalies, marks=marks, marks_label=marks_label))
             with st.container(border=True):
                 ui.section_header(t("fc_title"), t("fc_sub"))
                 lin, hw, scores = forecasts(ps.complete, granularity)
@@ -1364,6 +1480,7 @@ if "trends" in tabs and tabs["trends"].open:
                     bucket = df[cfg.date_col].dt.to_period(GRANULARITIES[line_gran]).dt.start_time
                     multi = df.assign(**{cfg.date_col: bucket}).dropna(subset=[cfg.date_col])
                     ui.chart(charts.lines_by_category(multi, cfg.date_col, cfg.category_col, cfg.metric_col))
+            views_biz.seasonality_block(df, cfg, labels)
             views_plus.busy_hours_block(df, cfg, labels)
 
 
@@ -1376,6 +1493,7 @@ if "compare" in tabs and tabs["compare"].open:
 # ---- retention
 if "retention" in tabs and tabs["retention"].open:
     with tabs["retention"]:
+        views_biz.customers_block(df, cfg, labels)
         views.retention_tab(df, cfg)
 
 
@@ -1437,6 +1555,7 @@ if "subs" in tabs and tabs["subs"].open:
 # ---- what if
 if "whatif" in tabs and tabs["whatif"].open:
     with tabs["whatif"]:
+        views_biz.discount_block(df, cfg, labels, numeric_cols)
         views_plus.whatif_tab(df, cfg, labels, span_text)
 
 
@@ -1477,4 +1596,10 @@ if tabs["data"].open:
                 st.markdown(f"**{t('health_title', n=len(health_issues))}**")
                 views_plus.health_list(health_issues, labels)
 
+# remember this dashboard on the device (a saved-view link only; the data never leaves the session)
+try:
+    with st.sidebar, st.container(key="recent_js"):
+        recent.remember(source_name, f"{app_url()}/?view={saved.encode_view(current_view(False))}", span_text or "")
+except Exception:
+    pass
 page_footer()

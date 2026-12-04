@@ -11,7 +11,8 @@ import os
 import re
 import tempfile
 
-from reports.pdf import BAD, DEFAULT_LABELS, GOOD, INK, INK_2, MUTED, TAG, ReportData, render_bars_png, render_trend_png
+from reports.pdf import (BAD, DEFAULT_LABELS, GOOD, INK, INK_2, MUTED, TAG, ReportData, note_lines, render_bars_png,
+                         render_trend_png)
 
 ACCENT = (42, 120, 214)
 FONT = "Calibri"
@@ -81,6 +82,10 @@ def build_deck(data: ReportData, summary: list | None = None) -> tuple[bytes, li
     filters = "; ".join(data.filters) if data.filters else lb["no_filters"]
     _text(s, Inches(0.8), Inches(4.1), Inches(11.5), Inches(0.5), f"{lb['filters']}: {filters}", size=13,
           color=MUTED)
+    extra = ([f"{lb['goal']}: {data.goal}"] if data.goal else []) + (
+        [f"{lb['notes']}: {note_lines(data.notes)}"] if data.notes else [])
+    for n, line in enumerate(extra):
+        _text(s, Inches(0.8), Inches(4.6 + 0.5 * n), Inches(11.5), Inches(0.5), line, size=13, color=MUTED)
     foot = f"{data.app_name}" + (f" · {lb['generated']} {data.generated}" if data.generated else "")
     _text(s, Inches(0.8), Inches(6.6), Inches(11.5), Inches(0.4), foot, size=11, color=MUTED)
 
@@ -153,7 +158,8 @@ def build_deck(data: ReportData, summary: list | None = None) -> tuple[bytes, li
 
     if data.trend is not None and len(data.trend) > 1:
         chart_slide(lb["trend"].format(metric=data.trend_label), render_trend_png, data.trend,
-                    partial_last=data.partial_last, partial_label=lb["incomplete"])
+                    partial_last=data.partial_last, partial_label=lb["incomplete"],
+                    marks=[w for w, _ in data.notes] or None)
     if data.categories is not None and len(data.categories):
         chart_slide(lb["top"].format(category=data.category_label), render_bars_png, data.categories.head(12))
     history = data.forecast_history if data.forecast_history is not None else data.trend

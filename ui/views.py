@@ -369,6 +369,32 @@ def join_panel(df: pd.DataFrame, read_file, on_join) -> None:
 
 # ---------------------------------------------------------------- shared report (read-only)
 
+EMBED_PARTS = ("kpis", "trend", "top")
+
+
+def shared_part(snap: dict, part: str, app_url: str) -> None:
+    """One read-only piece of a shared report, for embedding in another page (an iframe)."""
+    if part == "kpis":
+        with st.container(key="kpi_grid"):
+            for k in snap["kpis"]:
+                st.metric(k["label"], k["value"], delta=f"{k['delta']:+.1f}%" if k["delta"] is not None else None,
+                          border=True)
+    elif part == "trend" and snap.get("trend"):
+        tr = snap["trend"]
+        series = pd.Series(tr["y"], index=pd.to_datetime(tr["x"], errors="coerce")).dropna()
+        ui.section_header(f"{tr['label']} · {t('shared_trend')}")
+        ui.chart(charts.trend(series, tr["label"], height=300))
+    elif part == "top" and snap.get("top"):
+        tp = snap["top"]
+        ui.section_header(t("shared_top", label=tp["label"]))
+        ui.chart(charts.category_bars(pd.Series(tp["y"], index=tp["x"]), tp["label"], top_n=12))
+    else:
+        st.caption(t("embed_missing"))
+    st.caption(" · ".join(x for x in [snap["source"], snap["date_span"]] if x))
+    st.html(f'<div class="ax-embed-foot"><a href="{ui.html.escape(app_url, quote=True)}" target="_blank" '
+            f'rel="noopener">{ui.html.escape(t("embed_made_with"))}</a></div>')
+
+
 def shared_report(snap: dict, app_url: str) -> None:
     """Render a validated snapshot. All text goes through escaping components."""
     from core.insights import Insight

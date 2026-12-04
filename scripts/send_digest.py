@@ -4,7 +4,9 @@ Send the weekly email digest for saved views (run by .github/workflows/digest.ym
 Configuration comes from environment variables (GitHub Actions secrets):
 
     DIGESTS         JSON list, e.g.
-                    [{"view": "https://<app>/?view=eJy...", "to": ["me@example.com"], "only_on_alert": false}]
+                    [{"view": "https://<app>/?view=eJy...", "to": ["me@example.com"], "only_on_alert": false,
+                      "pdf": true}]
+                    "pdf": true attaches the PDF report (the same one the app exports).
     RESEND_API_KEY  free Resend API key (https://resend.com). Without it, emails are only written
                     to digest_out/ as HTML files (a dry run).
     DIGEST_FROM     sender, e.g. "TesseraAnalysis <digest@yourdomain.com>" (a domain verified in Resend;
@@ -19,6 +21,7 @@ Only views built on a demo dataset or a public Google Sheet can be sent: uploade
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
@@ -31,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import streamlit as st  # noqa: E402  (the text helpers read the language from session state)
 
-from core.digest import DigestError, build_email, load_source, prepare  # noqa: E402
+from core.digest import DigestError, build_email, load_source, prepare, report_pdf  # noqa: E402
 from core.loading import LoadError  # noqa: E402
 from core.saved import ViewError, decode_view, encode_view  # noqa: E402
 
@@ -39,9 +42,11 @@ EMAIL = re.compile(r"^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$")
 OUT = Path("digest_out")
 
 
-def send(api_key: str, sender: str, to: list, mail: dict) -> None:
-    body = json.dumps({"from": sender, "to": to, "subject": mail["subject"], "html": mail["html"],
-                       "text": mail["text"]}).encode("utf-8")
+def send(api_key: str, sender: str, to: list, mail: dict, pdf: bytes | None = None) -> None:
+    payload = {"from": sender, "to": to, "subject": mail["subject"], "html": mail["html"], "text": mail["text"]}
+    if pdf:
+        payload["attachments"] = [{"filename": "report.pdf", "content": base64.b64encode(pdf).decode("ascii")}]
+    body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request("https://api.resend.com/emails", data=body, method="POST",
                                  headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json",
                                           "User-Agent": "TesseraAnalysis-digest/1.0"})
@@ -94,11 +99,19 @@ def main() -> int:
             if entry.get("only_on_alert") and not mail["alerts"]:
                 print(f"{label}: no alerts, skipped")
                 continue
+            pdf = None
+            if entry.get("pdf"):
+                try:
+                    pdf, _ = report_pdf(view, prepared, source_label(view))
+                except Exception as e:                  # the email still goes out without the attachment
+                    print(f"{label}: PDF skipped ({type(e).__name__})")
             if dry or not api_key:
                 (OUT / f"digest_{n}.html").write_text(mail["html"], encoding="utf-8")
-                print(f"{label}: written ({mail['subject']})")
+                if pdf:
+                    (OUT / f"digest_{n}.pdf").write_bytes(pdf)
+                print(f"{label}: written ({mail['subject']})" + (" + PDF" if pdf else ""))
             else:
-                send(api_key, sender, to, mail)
+                send(api_key, sender, to, mail, pdf)
                 print(f"{label}: sent to {len(to)} recipient(s)")     # addresses are not logged
         except (ViewError, DigestError, LoadError, ValueError, urllib.error.URLError, OSError) as e:
             failures += 1

@@ -7,3 +7,4 @@ __pycache__/
 .venv/
 profiles/
 digest_out/
+uptime_failure.png

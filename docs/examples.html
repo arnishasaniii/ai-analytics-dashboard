@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="goatcounter" content="">
+<title>Examples: try a ready-made dashboard · TesseraAnalysis</title>
+<meta name="description" content="Ready-made example dashboards for shops, restaurants, subscriptions, marketing, stock, finance and HR. Open any of them in one click, free.">
+<link rel="canonical" href="https://arnishasaniii.github.io/ai-analytics-dashboard/examples.html">
+<meta property="og:title" content="Example dashboards · TesseraAnalysis">
+<meta property="og:image" content="https://arnishasaniii.github.io/ai-analytics-dashboard/img/overview_light.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0F1B2D; --ink2:#475467; --muted:#626B7E; --page:#F7F7F5; --surface:#FFFFFF; --line:#E4E7EC;
+        --accent:#2A78D6; --accent-strong:#256ABF; --navy:#0F1B2D; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink:#E6EBF2; --ink2:#AEB8C6; --muted:#8E99AB; --page:#0B1320; --surface:#141E2E; --line:#24324A;
+          --accent:#3987E5; --accent-strong:#5598E7; }
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--page);
+       color:var(--ink); line-height:1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+header { display:flex; align-items:center; gap:10px; padding:20px 0; }
+.mark { width:30px; height:30px; border-radius:8px; background:var(--accent); display:grid; place-items:center; }
+.mark i { display:grid; grid-template-columns:1fr 1fr; gap:2px; width:14px; height:14px; }
+.mark b { background:#fff; border-radius:2px; } .mark b:nth-child(2), .mark b:nth-child(3) { opacity:.55; }
+.brand { font-weight:700; letter-spacing:-.01em; }
+.hero { background: var(--navy); color:#fff; border-radius:18px; padding:56px 44px; margin:8px 0 40px;
+        background-image: radial-gradient(circle at 85% 20%, rgba(57,135,229,.38), transparent 45%); }
+.pill { display:inline-block; font-size:.76rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+        padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.12); margin-bottom:16px; }
+h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height:1.1; letter-spacing:-.03em; margin:0 0 14px; max-width:780px; }
+.hero p { color:#C6D2E3; font-size:1.08rem; max-width:640px; margin:0 0 26px; }
+.cta { display:inline-block; background:#fff; color:#0F1B2D; font-weight:600; padding:12px 22px; border-radius:10px;
+       text-decoration:none; } .cta:hover { background:#EAF2FC; }
+.cta.alt { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.35); margin-left:8px; }
+h2 { font-size:1.35rem; letter-spacing:-.02em; margin: 0 0 16px; }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:16px; margin-bottom:44px; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; }
+.card h3 { margin:0 0 6px; font-size:1rem; } .card p { margin:0; color:var(--ink2); font-size:.93rem; }
+ol.steps { display:flex; flex-wrap:wrap; gap:10px; padding:0; list-style:none; margin:0 0 44px; counter-reset:s; }
+ol.steps li { counter-increment:s; background:var(--surface); border:1px solid var(--line); border-radius:999px;
+              padding:8px 16px 8px 8px; font-size:.93rem; display:flex; align-items:center; gap:10px; }
+ol.steps li::before { content: counter(s); width:24px; height:24px; border-radius:999px; background:var(--accent);
+                      color:#fff; display:grid; place-items:center; font-size:.8rem; font-weight:600; }
+.shot { width:100%; border-radius:14px; border:1px solid var(--line); box-shadow:0 8px 30px rgba(16,24,40,.12);
+        display:block; margin:0 0 44px; }
+footer { color:var(--muted); font-size:.85rem; padding:24px 0 40px; border-top:1px solid var(--line); }
+footer a { color:var(--accent-strong); }
+@media (max-width: 640px) { .hero { padding:34px 22px; } .cta.alt { margin:10px 0 0; } }
+
+article { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:28px 32px; margin:0 0 20px; }
+article h2 { margin-top:0; } article h3 { margin:22px 0 6px; font-size:1.02rem; }
+article p, article li { color:var(--ink2); } article strong { color:var(--ink); }
+nav.toc { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px; }
+nav.toc a { background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:6px 14px;
+            color:var(--ink); text-decoration:none; font-size:.9rem; } nav.toc a:hover { border-color:var(--accent); }
+.ex { border-left:3px solid var(--accent); background:var(--page); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; }
+kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 6px; font-size:.85em; background:var(--page); }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+.gallery { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin:0 0 44px; }
+.ex-card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px;
+           display:flex; flex-direction:column; gap:8px; }
+.ex-card .for { font-size:.74rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--accent-strong); }
+.ex-card h2 { margin:0; font-size:1.12rem; } .ex-card p { margin:0; color:var(--ink2); font-size:.94rem; }
+.ex-card ul { margin:4px 0 8px 18px; padding:0; color:var(--ink2); font-size:.92rem; }
+.try { margin-top:auto; align-self:flex-start; background:var(--accent); color:#fff; font-weight:600; padding:10px 18px;
+       border-radius:10px; text-decoration:none; } .try:hover { background:var(--accent-strong); }
+.try:focus-visible, .cta:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="./" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none"><div class="mark"><i><b></b><b></b><b></b><b></b></i></div><span class="brand">TesseraAnalysis</span></a></header>
+  <section class="hero" style="padding:40px 44px">
+    <span class="pill">Examples</span>
+    <h1>Pick an example that looks like your business</h1>
+    <p>Each one opens a full dashboard on realistic demo data, so you can see what you would get before uploading your own file. Free, no sign-up.</p>
+    <a class="cta" href="https://analyze-52zvneu2jgjkyefn6budkm.streamlit.app/">Open the app</a><a class="cta alt" href="guide.html">Read the guide</a>
+  </section>
+  <main class="gallery">
+<article class="ex-card"><span class="for">Online shop</span><h2>E-commerce orders</h2><p>9,000 orders from 2,200 customers across products, countries and channels, with unit costs and discounts.</p><ul><li>Customers: new, active, gone quiet and lost</li><li>Profit and margin by product</li><li>Do discounts pay for themselves?</li><li>Products bought together</li></ul><a class="try" href="https://analyze-52zvneu2jgjkyefn6budkm.streamlit.app/?sample=ecommerce" aria-label="Try the E-commerce orders example">Try it</a></article>
+<article class="ex-card"><span class="for">Restaurant or café</span><h2>Restaurant sales</h2><p>31,000 till receipt lines from two locations, with the time of every sale.</p><ul><li>Busiest days and hours, for staff planning</li><li>Best-selling items</li><li>Weekday pattern</li></ul><a class="try" href="https://analyze-52zvneu2jgjkyefn6budkm.streamlit.app/?sample=restaurant" aria-label="Try the Restaurant sales example">Try it</a></article>
+<article class="ex-card"><span class="for">Wholesale / FMCG</span><h2>FMCG sales</h2><p>Two years of daily sell-in across 10 retail accounts, 5 products and seasonal campaigns.</p><ul><li>Seasonal pattern by month</li><li>Which accounts grew or fell</li><li>Stock against sales</li></ul><a class="try" href="https://analyze-52zvneu2jgjkyefn6budkm.streamlit.app/?sample=fmcg" aria-label="Try the FMCG sales example">Try it</a></article>
+<article class="ex-card"><span class="for">Subscription business</span><h2>SaaS subscriptions</h2><p>1,700 subscriptions on three plans, with start and cancel dates.</p><ul><li>MRR over time</li><li>New vs cancelled MRR</li><li>Monthly churn</li></ul><a class="try" href="https://analyze-52zvneu2jgjkyefn6budkm.streamlit.app/?sample=saas" aria-label="Try the SaaS subscriptions example">Try it</a></article>
+<article class="ex-card"><span class="for">Marketing team</span><h2>Marketing campaigns</h2><p>Daily spend, clicks, conversions and revenue across five channels.</p><ul><li>Cost per conversion and return on spend by channel</li><li>Trend and forecast</li><li>Unusual days</li></ul><a class="try" href="https://analyze-52zvneu2jgjkyefn6budkm.streamlit.app/?sample=marketing" aria-label="Try the Marketing campaigns example">Try it</a></article>
+<article class="ex-card"><span class="for">Warehouse / stock</span><h2>Inventory</h2><p>Weekly stock and sales for 12 products in two warehouses, with reorders and a few stock-outs.</p><ul><li>Weeks of cover per item</li><li>Items running low</li><li>Overstock tying up cash</li></ul><a class="try" href="https://analyze-52zvneu2jgjkyefn6budkm.streamlit.app/?sample=inventory" aria-label="Try the Inventory example">Try it</a></article>
+<article class="ex-card"><span class="for">Finance / controlling</span><h2>Budget vs actual</h2><p>Monthly budget and actual cost by department and cost category.</p><ul><li>Over- and under-spend by department</li><li>Year to date vs budget</li><li>Biggest movers</li></ul><a class="try" href="https://analyze-52zvneu2jgjkyefn6budkm.streamlit.app/?sample=finance" aria-label="Try the Budget vs actual example">Try it</a></article>
+<article class="ex-card"><span class="for">People / HR</span><h2>HR workforce</h2><p>420 employees with departments, salaries, performance scores and hire and exit dates.</p><ul><li>Headcount and pay by department</li><li>Performance spread</li><li>Hires and leavers</li></ul><a class="try" href="https://analyze-52zvneu2jgjkyefn6budkm.streamlit.app/?sample=hr" aria-label="Try the HR workforce example">Try it</a></article>
+  </main>
+  <footer>TesseraAnalysis is free and open source. · <a href="./">Home</a> · <a href="guide.html">Guide</a> · <a href="https://github.com/arnishasaniii/ai-analytics-dashboard">GitHub</a></footer>
+</div>
+<script>
+(function () {
+  var code = (document.querySelector('meta[name="goatcounter"]') || {}).content || "";
+  if (!/^[a-z0-9-]{2,50}$/.test(code)) return;
+  var s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + code + ".goatcounter.com/count");
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

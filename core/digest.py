@@ -129,6 +129,55 @@ def bars_html(values, color: str = "#2A78D6", height: int = 60) -> str:
     return f'<table role="presentation" style="border-collapse:collapse;height:{height}px"><tr>{cells}</tr></table>'
 
 
+def goal_text_for(view: dict, p: Prepared) -> str | None:
+    """The saved view's goal (month / quarter / year total) as one line, or None."""
+    goal = view.get("goal")
+    if not (goal and p.cfg.date_col and p.cfg.metric_col and p.cfg.agg == "sum"):
+        return None
+    from core.business import goal_status
+    from ui.views_biz import goal_text
+    gs = goal_status(p.data, p.cfg.date_col, p.cfg.metric_col, goal["period"], goal["amount"])
+    return goal_text(gs) if gs else None
+
+
+def report_pdf(view: dict, p: Prepared, source_label: str) -> tuple[bytes, list]:
+    """The same PDF report the app exports, for attaching to the email."""
+    from datetime import datetime
+
+    from core.analysis import top_n_with_other
+    from core.forecast import backtest_mae, holt_winters_forecast, linear_forecast
+    from reports.pdf import ReportData, build_report
+    from ui.i18n import fmt_date, insight_text, kpi_label, t
+    a, labels = p.analysis, p.cfg.labels()
+    ps = a.period_series
+    fc = None
+    if ps is not None and len(ps.complete) >= 6:
+        fc = linear_forecast(ps.complete, periods_ahead=4)
+        try:                                       # same choice as the app: the lower back-test error wins
+            hw = holt_winters_forecast(ps.complete, p.granularity, periods_ahead=4)
+            scores = backtest_mae(ps.complete, p.granularity)
+            if hw is not None and scores.get(hw.method, float("inf")) < scores.get(fc.method if fc else "", float("inf")):
+                fc = hw
+        except Exception:
+            pass
+    tags = {"opportunity": t("tag_opportunity"), "risk": t("tag_risk"), "info": t("tag_info")}
+    span = f"{fmt_date(a.date_span[0])} – {fmt_date(a.date_span[1])}" if a.date_span else None
+    data = ReportData(
+        title=t("report_title"), app_name="TesseraAnalysis", source_label=source_label, date_span=span,
+        kpis=[(kpi_label(k, labels, p.cfg.agg), k.display, k.delta_pct, k.higher_is_better) for k in a.kpis],
+        insights=[(i.kind, tags[i.kind], i.headline, insight_text(i, labels, p.granularity)) for i in a.insights],
+        trend=ps.values if ps is not None else None, trend_label=labels.metric,
+        partial_last=bool(ps and ps.partial_last), forecast=fc,
+        forecast_history=ps.complete if ps is not None else None,
+        generated=f"{fmt_date(datetime.now())} {datetime.now():%H:%M}",
+        categories=top_n_with_other(a.category_table, 10) if a.category_table is not None else None,
+        category_label=labels.category.lower(),
+        notes=[(n["date"], n["text"]) for n in view.get("notes") or []],
+        goal=goal_text_for(view, p),
+    )
+    return build_report(data)
+
+
 def build_email(view: dict, p: Prepared, source_label: str, link: str | None) -> dict:
     """Subject, plain text and HTML in the view's language. Text helpers come from ui.i18n."""
     from ui.i18n import alert_message, brief_sentences, fmt_date, insight_text, kpi_label, t
@@ -154,11 +203,14 @@ def build_email(view: dict, p: Prepared, source_label: str, link: str | None) ->
                 f"{name} {'+' if v >= 0 else '−'}{fmt_num(abs(v))}" for name, v in week["movers"])
     ps = a.period_series
     trend = ps.complete.tail(12) if ps is not None else None
+    goal_line = goal_text_for(view, p)
 
     subject = t("dg_subject", source=source_label) + (f" · {t('dg_alerts_n', n=len(hits))}" if hits else "")
     plain = [subject, span, ""]
     if alert_lines:
         plain += [t("dg_alerts")] + [f"! {x}" for x in alert_lines] + [""]
+    if goal_line:
+        plain += [t("goal_section"), goal_line, ""]
     if week_line:
         plain += ["Since last week", week_line.replace("**", ""), ""]
     plain += [f"{l}: {v}" + (f" ({d:+.1f}%)" if d is not None else "") for l, v, d in kpis] + [""]
@@ -188,6 +240,10 @@ def build_email(view: dict, p: Prepared, source_label: str, link: str | None) ->
         parts.append('<div style="background:#FEF3F2;border:1px solid #FECDCA;border-radius:8px;padding:12px 16px;'
                      f'margin-bottom:16px"><b>{html.escape(t("dg_alerts"))}</b><ul style="margin:6px 0 0 18px;'
                      f'padding:0">{"".join(f"<li>{_rich(x)}</li>" for x in alert_lines)}</ul></div>')
+    if goal_line:
+        parts.append('<div style="background:#ECFDF3;border:1px solid #ABEFC6;border-radius:8px;padding:12px 16px;'
+                     f'margin-bottom:16px"><b>{html.escape(t("goal_section"))}</b>'
+                     f'<div style="margin-top:4px">{html.escape(goal_line)}</div></div>')
     if week_line:
         parts.append('<div style="background:#F2F7FE;border:1px solid #CDE2FB;border-radius:8px;padding:12px 16px;'
                      f'margin-bottom:16px"><b>Since last week</b><div style="margin-top:4px">{_rich(week_line)}</div></div>')

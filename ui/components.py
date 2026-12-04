@@ -149,13 +149,18 @@ def chart_description(fig) -> str:
     return (f"{title}. " if title else "") + ("; ".join(parts) if parts else "Chart")
 
 
-def chart(fig, key: str | None = None) -> None:
+def chart(fig, key: str | None = None, on_select=None) -> None:
+    """on_select: a callback run when a bar / slice is clicked (needs a key); see app.filter_by_click."""
     try:
         st.html(f'<p class="ax-sr">{html.escape(chart_description(fig))}</p>')
     except Exception:
         pass                           # a description must never break the chart
     if fig.layout.paper_bgcolor is None:
         fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+    if on_select is not None and key:
+        st.plotly_chart(fig, width="stretch", config=theme.CHART_CONFIG, key=key, theme=None,
+                        on_select=on_select, selection_mode="points")
+        return
     st.plotly_chart(fig, width="stretch", config=theme.CHART_CONFIG, key=key, theme=None)  # our template, not Streamlit's
 
 

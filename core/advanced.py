@@ -252,6 +252,8 @@ def detect_marketing_columns(numeric_cols) -> dict:
     for role, hints in MARKETING_ROLES.items():
         for col in numeric_cols:
             name = str(col).lower()
+            if role == "spend" and ("unit" in name or "each" in name or "cogs" in name):
+                continue                       # a product's cost per unit is not ad spend
             if col not in found.values() and any(h in name for h in hints):
                 found[role] = col
                 break

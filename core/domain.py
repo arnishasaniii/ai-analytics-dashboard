@@ -111,4 +111,32 @@ def busy_insights(df: pd.DataFrame, cfg, metric_label: str) -> list:
 def extra_insights(df: pd.DataFrame, cfg, labels) -> list:
     _, stats = subscription_view(df, cfg)
     return (subscription_insights(stats, labels.metric) + stock_insights(stock_view(df, cfg), labels.category)
-            + busy_insights(df, cfg, labels.metric))
+            + busy_insights(df, cfg, labels.metric) + business_insights(df, cfg, labels))
+
+
+def business_insights(df: pd.DataFrame, cfg, labels) -> list:
+    """Customers gone quiet, discount effect, seasonality and profit, each only when the data allows."""
+    from core import business as b
+    out = []
+    metric = labels.metric if cfg.metric_col else "Rows"
+    try:
+        if cfg.date_col and cfg.entity_col and cfg.entity_col in df.columns:
+            out += b.customer_insights(b.customer_groups(df, cfg.date_col, cfg.entity_col,
+                                                         cfg.metric_col if cfg.agg == "sum" else None,
+                                                         cfg.order_col), metric)
+        numeric = [c for c in df.columns if pd.api.types.is_numeric_dtype(df[c])]
+        if cfg.metric_col:
+            col = b.find_discount_column(numeric, exclude=(cfg.metric_col,))
+            if col:
+                out += b.discount_insights(b.discount_effect(df, col, cfg.metric_col, cfg.quantity_col,
+                                                             cfg.category_col), metric)
+        if cfg.date_col:
+            out += b.seasonality_insights(b.seasonality(df, cfg.date_col, cfg.metric_col, cfg.agg), metric)
+        if cfg.metric_col and cfg.agg == "sum":
+            found = b.find_cost_column(numeric, cfg.metric_col)
+            if found:
+                out += b.profit_insights(b.profit_table(df, cfg.metric_col, found[0], found[1], cfg.quantity_col,
+                                                        cfg.category_col), metric)
+    except Exception:
+        pass                                   # an extra finding must never break the analysis
+    return out

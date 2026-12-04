@@ -522,6 +522,8 @@ _EN_NEW = {
         "5 example values per text column and the answer table (max 20 rows) sent. You can switch AI off in the sidebar.\n\n"
         "**Saved column mappings.** If you tick *Remember this mapping*, the app stores your column names and "
         "choices (never data) so the same layout opens faster next time.\n\n"
+        "**Recent dashboards.** The start page lists dashboards you opened. The list is kept only in your own "
+        "browser (local storage), holds settings links and never data, and *Clear list* removes it.\n\n"
         "**Usage counts.** The app counts anonymous events (visits, files loaded, questions asked) in memory to "
         "keep the free AI quota fair. Visitors are identified by a one-way hash, never by name or raw IP address. "
         "No cookies are used for tracking and nothing is sold or shared."
@@ -546,7 +548,7 @@ _EN_NEW = {
     "tour_4": "Download a PDF, Excel or CSV at the bottom of the overview.",
     "tour_dismiss": "Got it",
     # new tabs
-    "tab_compare": "Compare", "tab_explore": "Explore", "tab_retention": "Retention",
+    "tab_compare": "Compare", "tab_explore": "Explore", "tab_retention": "Customers",
     "cmp_title": "Compare two periods", "cmp_preset": "Periods",
     "cmp_last_30": "Last 30 days vs previous 30", "cmp_last_90": "Last 90 days vs previous 90",
     "cmp_last_month_yoy": "Last full month vs same month last year",
@@ -1233,5 +1235,61 @@ STRINGS["en"].update({
     "kpi_items_low": "Items running low",
     "health_unit_days": "days", "health_unit_weeks": "weeks",
     "health_note": "Nothing is changed automatically. Use Fix data in the Data tab if something needs correcting.",
+    "sheet_all": "All {n} sheets combined (adds a Sheet column)", "sheet_all_short": "all sheets",
+    "recent_title": "Recent dashboards on this device", "recent_clear": "Clear list",
+    "recent_sub": "Kept only in this browser. Each link reopens the dashboard with its settings; "
+                  "for an uploaded file you are asked for the file again.",
+    "recent_open": "Open this dashboard",
+    "click_to_filter": "Click a bar to show only that one; click it again to show all.",
+    "embed_title": "Embed a chart", "embed_part": "Show",
+    "embed_help": "Paste this into a website, Notion or an intranet page. It shows a read-only copy of the "
+                  "shared report (a snapshot, not live data).",
+    "embed_kpis": "Key figures", "embed_trend": "Trend", "embed_top": "Top items",
+    "embed_missing": "This part is not in the shared report.", "embed_made_with": "Made with TesseraAnalysis",
+    # goals
+    "goal_title": "Goal for {period}", "goal_sub": "Data up to {as_of}",
+    "goal_progress": "**{actual}** of **{goal}** ({pct}% done, {elapsed}% of the period gone)",
+    "goal_reached": "Goal reached", "goal_on_pace": "On pace: about {projected} by the end",
+    "goal_behind": "Behind: about {projected} by the end",
+    "goal_missed": "Period ended {short} short",
+    "goal_needed": "{per_day} a day is needed for the {days} days left.",
+    "goal_section": "Goal", "goal_period": "Period",
+    "goal_p_month": "Month", "goal_p_quarter": "Quarter", "goal_p_year": "Year",
+    "goal_amount": "Target", "goal_help": "The total you want to reach in the current month, quarter or year. "
+                                         "The overview shows progress and whether you are on pace.",
+    # notes
+    "notes_section": "Notes", "notes_help": "Mark a date (a campaign, a price change, an outage). Notes show on the "
+                                            "trend charts and in reports and saved links.",
+    "notes_remove": "Remove this note", "notes_date": "Date", "notes_text": "Note",
+    "notes_placeholder": "e.g. Summer campaign started", "notes_add": "Add note", "notes_marks": "Notes",
+    "holidays_marks": "Public holidays", "holidays_country": "Show public holidays for",
+    "holidays_none": "None",
+    # customers
+    "cust_title": "Customers", "cust_sub": "Grouped by when they last bought. A typical customer buys every {gap} days.",
+    "cust_new": "New", "cust_active": "Active", "cust_at_risk": "Gone quiet", "cust_lost": "Lost",
+    "cust_new_help": "First purchase in the last {gap} days.",
+    "cust_active_help": "Bought before, and again in the last {gap2} days.",
+    "cust_at_risk_help": "Last purchase {gap2} to {gap4} days ago.",
+    "cust_lost_help": "No purchase for more than {gap4} days.",
+    "cust_value_by": "Total {metric} by group", "cust_per_customer": "{metric} per active customer, by month",
+    "cust_per_customer_short": "Per customer", "cust_quiet_list": "{n} customers who have gone quiet",
+    "cust_download": "Download list",
+    # discounts
+    "disc_title": "Discounts", "disc_sub": "Sales with a value in {col} compared with sales at full price.",
+    "disc_share": "Sales with a discount", "disc_value_per_sale": "Value per discounted sale",
+    "disc_units_per_sale": "Units per discounted sale", "disc_avg": "Average discount",
+    "disc_vs_full": "Compared with sales without a discount.",
+    "disc_by_group": "Share of sales made at a discount, by {category} (%)",
+    # seasonality
+    "season_title": "Seasonal pattern", "season_sub": "100 = an average month or weekday",
+    "season_month": "By month", "season_weekday": "By weekday",
+    "season_note": "Values are per day and adjusted for overall growth, so a growing business does not make the "
+                   "latest months look seasonal. Months need at least 13 months of data.",
+    # profit
+    "profit_title": "Profit by {category}", "profit_sub": "Revenue minus {col}.",
+    "profit_sub_unit": "Revenue minus {col} × {qty}.",
+    "profit_total": "Profit", "profit_margin": "Margin", "profit_best": "Best margin", "profit_worst": "Lowest margin",
+    "profit_by": "Profit", "profit_share_vs": "Share of revenue vs share of profit",
+    "profit_rev_share": "Revenue share", "profit_profit_share": "Profit share",
 })
 STRINGS["sq"].update(_SQ_C8)

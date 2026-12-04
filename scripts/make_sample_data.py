@@ -104,6 +104,9 @@ CATALOG = {  # product: (category, base price €)
     "Trail Bottle": ("Outdoor", 22.0), "Day Pack": ("Outdoor", 75.0), "Camp Stove": ("Outdoor", 110.0),
     "Gift Card": ("Gifts", 50.0),
 }
+# what each item costs the shop (fixed, so margins differ by product: gift cards and mugs earn little)
+UNIT_COST = {"Linen Shirt": 17.0, "Denim Jacket": 41.0, "Wool Scarf": 9.5, "Ceramic Mug": 10.5, "Oak Lamp": 27.0,
+             "Cotton Throw": 19.0, "Trail Bottle": 8.0, "Day Pack": 33.0, "Camp Stove": 52.0, "Gift Card": 47.5}
 COUNTRIES = {"Kosovo": 0.34, "Albania": 0.22, "North Macedonia": 0.12, "Germany": 0.18, "Switzerland": 0.14}
 
 
@@ -138,7 +141,8 @@ def ecommerce_demo(rng: np.random.Generator, n_customers: int = 2200) -> pd.Data
                 rows.append({
                     "Order Date": when.date(), "Order ID": f"SO-{order_no}", "Customer ID": f"C{10000 + c}",
                     "Country": country, "Channel": channel, "Category": category, "Product": product,
-                    "Quantity": qty, "Unit Price (€)": round(price, 2), "Discount": discount,
+                    "Quantity": qty, "Unit Price (€)": round(price, 2), "Unit Cost (€)": UNIT_COST[product],
+                    "Discount": discount,
                     "Revenue (€)": round(qty * price * (1 - discount), 2),
                 })
             # loyal customers come back sooner and more often

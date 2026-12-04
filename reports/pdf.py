@@ -49,13 +49,26 @@ class ReportData:
     categories: pd.Series | None = None
     category_label: str = ""
     labels: dict = field(default_factory=dict)            # translated section titles
+    notes: list = field(default_factory=list)            # (ISO date, text): the user's dated notes
+    goal: str | None = None                              # e.g. "Month goal 100k: 62% done, on pace"
+
+
+def note_lines(notes: list) -> str:
+    out = []
+    for when, text in notes:
+        try:
+            when = pd.Timestamp(when).strftime("%d %b %Y")
+        except (ValueError, TypeError):
+            pass
+        out.append(f"{when}: {text}")
+    return "; ".join(out)
 
 
 DEFAULT_LABELS = {
     "kpis": "Key figures", "findings": "Findings", "charts": "Charts", "filters": "Filters",
     "no_filters": "None (all data)", "generated": "Generated", "page": "Page", "of": "of",
     "trend": "{metric} over time", "top": "Top {category}", "forecast": "Forecast",
-    "incomplete": "Incomplete period",
+    "incomplete": "Incomplete period", "notes": "Notes", "goal": "Goal",
 }
 
 
@@ -88,9 +101,16 @@ def _clean_axes(ax, grid_axis="y"):
 
 
 def render_trend_png(series: pd.Series, path: str, forecast=None, partial_last=False,
-                     forecast_label: str = "Forecast", partial_label: str = "Incomplete period") -> None:
+                     forecast_label: str = "Forecast", partial_label: str = "Incomplete period",
+                     marks: list | None = None) -> None:
     plt = _matplotlib()
     fig, ax = plt.subplots(figsize=(9, 3.2), dpi=160)
+    if marks and len(series):
+        lo, hi = series.index.min(), series.index.max()
+        for when in marks:
+            when = pd.Timestamp(when)
+            if lo <= when <= hi:
+                ax.axvline(when, color=HEX["muted"], linestyle=":", linewidth=1, zorder=1)
     ax.plot(series.index, series.values, color=HEX["accent"], linewidth=2)
     ax.fill_between(series.index, series.values, color=HEX["accent"], alpha=0.08)
     if partial_last and len(series):
@@ -187,6 +207,16 @@ class _Report:
         pdf.multi_cell(self.width - 18, 5, "; ".join(d.filters) if d.filters else self.lb["no_filters"],
                        new_x="LMARGIN", new_y="NEXT")
         pdf.ln(4)
+        extra = ([(self.lb["goal"], d.goal)] if d.goal else []) + (
+            [(self.lb["notes"], note_lines(d.notes))] if d.notes else [])
+        for head, text in extra:
+            pdf.set_text_color(*INK_2)
+            pdf.set_font("DejaVu", "B", 8.5)
+            pdf.cell(18, 5, f"{head}:")
+            pdf.set_font("DejaVu", "", 8.5)
+            pdf.multi_cell(self.width - 18, 5, text, new_x="LMARGIN", new_y="NEXT")
+        if extra:
+            pdf.ln(3)
 
     def _fit(self, text, width):
         """Truncate text with an ellipsis so it fits the current font in `width` mm."""
@@ -312,7 +342,8 @@ class _Report:
         self.insight_cards()
         if d.trend is not None and len(d.trend) > 1:
             self.chart(lb["trend"].format(metric=d.trend_label), render_trend_png, d.trend,
-                       partial_last=d.partial_last, partial_label=lb["incomplete"])
+                       partial_last=d.partial_last, partial_label=lb["incomplete"],
+                       marks=[w for w, _ in d.notes] or None)
         if d.categories is not None and len(d.categories) > 0:
             self.chart(lb["top"].format(category=d.category_label), render_bars_png, d.categories)
         history = d.forecast_history if d.forecast_history is not None else d.trend
