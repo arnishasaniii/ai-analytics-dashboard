@@ -1015,3 +1015,90 @@ _SQ_C5 = {
 }
 STRINGS["en"].update(_EN_C5)
 STRINGS["sq"].update(_SQ_C5)
+
+
+# ---------------------------------------------------------------- saved views, alerts, digest
+_EN_C6 = {
+    "sv_button": "Save view",
+    "sv_confirm": "Creates a link that reopens this dashboard as it is now: data source, column mapping, fixes, "
+                  "filters, period, target and alerts. Nothing is stored on our side; it's all in the link.",
+    "sv_file_note": "Your file isn't stored. Whoever opens the link will be asked to upload the same file.",
+    "sv_latest": "Keep the date range up to the latest data",
+    "sv_latest_help": "Useful for Google Sheets that keep growing: the view always ends at the newest date.",
+    "sv_create": "Create link", "sv_done": "Bookmark or share this link:",
+    "sv_digest": "Want this every Monday by email? See [Weekly email digest]({url}), free on GitHub Actions.",
+    "sv_err_too_big": "Too many filter values to fit in a link. Remove some and try again.",
+    "sv_opened": "Saved view opened.",
+    "sv_bad": "This saved-view link is broken or incomplete.",
+    "sv_need_file": "This saved view was made with the file **{name}**. Upload it (or another file with the same "
+                    "columns) to open the view.",
+    "sv_mismatch": "This file's columns don't match the saved view, so it was opened without it.",
+    "sv_cancel": "Open without the saved view",
+    "al_title": "Alerts",
+    "al_sub": "Checked against the latest complete {gran}. Alerts are kept in saved views and the email digest.",
+    "al_when": "Alert when {metric}",
+    "al_kind_drop_pct": "drops by at least (%)", "al_kind_rise_pct": "rises by at least (%)",
+    "al_kind_below": "is below", "al_kind_above": "is above",
+    "al_value": "Value", "al_add": "Add alert", "al_remove": "Remove alert",
+    "al_rule_drop_pct": "Drops {value}% or more", "al_rule_rise_pct": "Rises {value}% or more",
+    "al_rule_below": "Below {value}", "al_rule_above": "Above {value}",
+    "al_msg_drop_pct": "{metric} fell {actual}% in {period} (your alert: a drop of {value}% or more).",
+    "al_msg_rise_pct": "{metric} rose {actual}% in {period} (your alert: a rise of {value}% or more).",
+    "al_msg_below": "{metric} was {actual} in {period}, below your limit of {value}.",
+    "al_msg_above": "{metric} was {actual} in {period}, above your limit of {value}.",
+    "al_needs_time": "Alerts need a date column and a main metric.",
+    "dg_subject": "{source}: weekly summary", "dg_alerts_n": "{n} alert(s)", "dg_alerts": "Alerts",
+    "dg_title": "Weekly summary", "dg_open": "Open the dashboard",
+    "dg_footer": "Sent by TesseraAnalysis because this saved view is on the weekly digest list.",
+}
+_SQ_C6 = {
+    "sv_button": "Ruaj pamjen",
+    "sv_confirm": "Krijon një lidhje që e rihap këtë panel siç është tani: burimin e të dhënave, hartëzimin e "
+                  "kolonave, rregullimet, filtrat, periudhën, objektivin dhe alarmet. Asgjë nuk ruhet te ne; "
+                  "gjithçka është në lidhje.",
+    "sv_file_note": "Skedari yt nuk ruhet. Kush e hap lidhjen do t'i kërkohet të ngarkojë të njëjtin skedar.",
+    "sv_latest": "Mbaje periudhën deri te të dhënat më të reja",
+    "sv_latest_help": "E dobishme për Google Sheets që rriten vazhdimisht: pamja mbaron gjithmonë te data më e re.",
+    "sv_create": "Krijo lidhjen", "sv_done": "Ruaje ose ndaje këtë lidhje:",
+    "sv_digest": "E do këtë çdo të hënë me email? Shih [Përmbledhja javore me email]({url}), falas me GitHub Actions.",
+    "sv_err_too_big": "Shumë vlera filtrash për t'u futur në një lidhje. Hiq disa dhe provo përsëri.",
+    "sv_opened": "Pamja e ruajtur u hap.",
+    "sv_bad": "Kjo lidhje e pamjes së ruajtur është e prishur ose e paplotë.",
+    "sv_need_file": "Kjo pamje u krijua me skedarin **{name}**. Ngarkoje atë (ose një skedar tjetër me të njëjtat "
+                    "kolona) për ta hapur pamjen.",
+    "sv_mismatch": "Kolonat e këtij skedari nuk përputhen me pamjen e ruajtur, ndaj u hap pa të.",
+    "sv_cancel": "Hap pa pamjen e ruajtur",
+    "al_title": "Alarmet",
+    "al_sub": "Kontrollohen ndaj periudhës së fundit të plotë ({gran}). Alarmet ruhen në pamjet e ruajtura dhe në emailin përmbledhës.",
+    "al_when": "Alarm kur {metric}",
+    "al_kind_drop_pct": "bie të paktën (%)", "al_kind_rise_pct": "rritet të paktën (%)",
+    "al_kind_below": "është nën", "al_kind_above": "është mbi",
+    "al_value": "Vlera", "al_add": "Shto alarm", "al_remove": "Hiq alarmin",
+    "al_rule_drop_pct": "Bie {value}% ose më shumë", "al_rule_rise_pct": "Rritet {value}% ose më shumë",
+    "al_rule_below": "Nën {value}", "al_rule_above": "Mbi {value}",
+    "al_msg_drop_pct": "{metric} ra {actual}% në {period} (alarmi yt: rënie {value}% ose më shumë).",
+    "al_msg_rise_pct": "{metric} u rrit {actual}% në {period} (alarmi yt: rritje {value}% ose më shumë).",
+    "al_msg_below": "{metric} ishte {actual} në {period}, nën kufirin tënd prej {value}.",
+    "al_msg_above": "{metric} ishte {actual} në {period}, mbi kufirin tënd prej {value}.",
+    "al_needs_time": "Alarmet kërkojnë një kolonë date dhe një metrikë kryesore.",
+    "dg_subject": "{source}: përmbledhja javore", "dg_alerts_n": "{n} alarm(e)", "dg_alerts": "Alarmet",
+    "dg_title": "Përmbledhja javore", "dg_open": "Hap panelin",
+    "dg_footer": "Dërguar nga TesseraAnalysis sepse kjo pamje e ruajtur është në listën e përmbledhjes javore.",
+}
+STRINGS["en"].update(_EN_C6)
+STRINGS["sq"].update(_SQ_C6)
+
+
+def _alert_value(kind: str, value: float) -> str:
+    from core.insights import fmt_num
+    return f"{value:g}" if kind.endswith("_pct") else fmt_num(value)
+
+
+def alert_rule_text(rule: dict) -> str:
+    return t(f"al_rule_{rule['kind']}", value=_alert_value(rule["kind"], rule["value"]))
+
+
+def alert_message(rule: dict, actual: float, metric: str, period: str) -> str:
+    shown = f"{abs(actual):.1f}" if rule["kind"].endswith("_pct") else _alert_value(rule["kind"], actual)
+    return t(f"al_msg_{rule['kind']}", metric=metric, actual=shown, period=period,
+             value=_alert_value(rule["kind"], rule["value"]))

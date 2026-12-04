@@ -1,0 +1,29 @@
+# Weekly email digest for saved views. Free on GitHub Actions; see "Weekly email digest" in the README.
+name: Weekly digest
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"          # Mondays 07:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Send digests
+        env:
+          DIGESTS: ${{ secrets.DIGESTS }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          DIGEST_FROM: ${{ secrets.DIGEST_FROM }}
+          APP_URL: ${{ secrets.APP_URL }}
+        run: python scripts/send_digest.py

@@ -25,7 +25,7 @@ st.set_page_config(page_title=f"{theme.APP_NAME} · free data analysis", page_ic
                    layout="wide", initial_sidebar_state="auto")
 
 from ai import groq_client  # noqa: E402
-from core import auth, profiles, share  # noqa: E402
+from core import alerts, auth, profiles, saved, share  # noqa: E402
 from core.monitoring import init_monitoring  # noqa: E402
 from core.advanced import detect_marketing_columns, guess_order_column, looks_like_budget  # noqa: E402
 from core.analysis import (ColumnConfig, Filters, apply_filters, label_for, ratio_table, run_analysis,  # noqa: E402
@@ -45,14 +45,15 @@ from reports.excel import build_excel  # noqa: E402
 from reports.pdf import ReportData, build_report  # noqa: E402
 from ui import charts, views, views_plus  # noqa: E402
 from ui import components as ui  # noqa: E402
-from ui.i18n import (brief_sentences, fmt_date, insight_text, kpi_label, lang, period_label,  # noqa: E402
-                     sample_questions, t)
+from ui.i18n import (alert_message, alert_rule_text, brief_sentences, fmt_date, insight_text,  # noqa: E402
+                     kpi_label, lang, period_label, sample_questions, t)
 
 theme.register_plotly_template()
 theme.inject_css()
 state = st.session_state
 NONE = "(none)"
 REPO_URL = "https://github.com/arnishasaniii/ai-analytics-dashboard"
+DIGEST_DOCS = f"{REPO_URL}#weekly-email-digest"
 
 
 # --------------------------------------------------------------------------- helpers
@@ -204,7 +205,7 @@ def set_source(file_bytes: bytes, file_name: str, fmcg: bool, label: str, sample
                        "id": hashlib.sha1(file_bytes).hexdigest()[:12], "sheets": sheets,
                        "sheet": sheets[0] if len(sheets) == 1 else None}
     state["fmcg_mode"] = fmcg
-    for k in ("cfg", "chat_history", "load_error", "ops", "join_files"):
+    for k in ("cfg", "chat_history", "load_error", "ops", "join_files", "sv_show", "alerts"):
         state.pop(k, None)
     usage_tracker().event(kind, current_visitor())
 
@@ -220,7 +221,8 @@ def on_upload():
     except Exception as e:
         state["load_error"] = load_error_message(e)
         return
-    set_source(data, f.name, fmcg=looks_like_fmcg(header), label=f.name)
+    pending = state.get("pending_view")
+    set_source(data, f.name, fmcg=pending["fmcg"] if pending else looks_like_fmcg(header), label=f.name)
 
 
 def load_google_sheet():
@@ -232,13 +234,56 @@ def load_google_sheet():
     except Exception as e:
         state["load_error"] = load_error_message(e)
         return
+    state.pop("pending_view", None)
     set_source(data, "google_sheet.csv", fmcg=looks_like_fmcg(header), label="Google Sheet", kind="gsheet")
+    state["source"]["url"] = url.strip()
+
+
+def open_saved_view():
+    """?view=<token>: load the view's source now; the rest is applied once the data is read."""
+    token = st.query_params.get("view")
+    if not token or state.get("view_token") == token:
+        return
+    state["view_token"] = token
+    try:
+        view = saved.decode_view(str(token))
+    except saved.ViewError:
+        state["load_error"] = t("sv_bad")
+        return
+    if "lang" not in st.query_params:
+        state["lang"] = view["lang"]
+        if view["lang"] != "en":
+            st.query_params["lang"] = view["lang"]
+    src = view["src"]
+    try:
+        if src["kind"] == "sample" and src.get("sample") in SAMPLES:
+            data, name = read_sample(src["sample"])
+            set_source(data, name, fmcg=view["fmcg"], label=src["sample"], sample=src["sample"], kind="saved_view")
+        elif src["kind"] == "gsheet":
+            with st.spinner(t("gsheet_loading")):
+                data = fetch_google_sheet(src["url"])
+            set_source(data, "google_sheet.csv", fmcg=view["fmcg"], label=src.get("name") or "Google Sheet",
+                       kind="saved_view")
+            state["source"]["url"] = src["url"]
+        else:
+            state.pop("source", None)                # the landing page asks for the file
+    except Exception as e:
+        state["load_error"] = load_error_message(e)
+        return
+    state["pending_view"] = view
 
 
 def landing():
     ui.brand_header()
     if state.get("load_error"):
         st.error(state.pop("load_error"), icon=":material/error:")
+    pending = state.get("pending_view")
+    if pending and pending["src"]["kind"] == "file":
+        with st.container(border=True):
+            st.markdown(t("sv_need_file", name=pending["src"]["name"] or "?"))
+            if st.button(t("sv_cancel"), type="tertiary", icon=":material/close:", key="sv_cancel"):
+                state.pop("pending_view", None)
+                st.rerun()
 
     # above the fold: the promise on the left, the action on the right
     hero_col, start_col = st.columns([3, 2], gap="medium")
@@ -266,6 +311,7 @@ def landing():
                 st.caption(t(f"sample_{sample.key}_desc"))
                 if st.button(t("open_demo"), key=f"sample_{sample.key}", icon=":material/play_arrow:",
                              width="stretch"):
+                    state.pop("pending_view", None)
                     data, name = read_sample(sample.key)
                     set_source(data, name, fmcg=sample.fmcg, label=sample.key, sample=sample.key, kind="sample")
                     st.rerun()
@@ -282,6 +328,7 @@ def landing():
     page_footer()
 
 
+open_saved_view()
 if "source" not in state:
     landing()
     st.stop()
@@ -312,8 +359,9 @@ source_name = source_label(source)
 # --------------------------------------------------------------------------- sidebar: data settings
 
 def start_over():
-    for k in ("source", "cfg", "chat_history", "cfg_draft", "skip_profile"):
+    for k in ("source", "cfg", "chat_history", "cfg_draft", "skip_profile", "pending_view"):
         state.pop(k, None)
+    st.query_params.pop("view", None)
 
 
 with st.sidebar:
@@ -341,6 +389,8 @@ def join_frames() -> dict:
 
 
 df_base = df_full
+if state.get("pending_view"):
+    state["ops"] = list(state["pending_view"]["ops"])
 if state.get("ops"):
     try:
         df_full = apply_ops(df_base, state["ops"], join_frames())
@@ -520,6 +570,43 @@ def render_data_quality():
 
 
 layout_sig = profiles.signature(df_full.columns, fmcg_mode)
+file_sig = profiles.signature(df_base.columns, fmcg_mode)
+
+
+def apply_saved_view(view: dict) -> bool:
+    """Put a saved view's mapping, filters, period, target and alerts into the session."""
+    vcfg = view["cfg"]
+    if (view["src"]["kind"] == "file" and view["src"]["sig"] and view["src"]["sig"] != file_sig) or any(
+            v and v not in df_full.columns for k, v in vcfg.items() if k != "agg"):
+        return False
+    apply_config(vcfg, remember=False)
+    if view["gran"]:
+        state["granularity"] = view["gran"]
+    date_col = vcfg.get("date_col")
+    if view["dates"] and date_col and df_full[date_col].notna().any():
+        lo, hi = df_full[date_col].min().date(), df_full[date_col].max().date()
+        start = max(lo, pd.Timestamp(view["dates"][0]).date())
+        end = hi if view["to_latest"] else min(hi, pd.Timestamp(view["dates"][1]).date())
+        if start <= end:
+            state["flt_dates"] = (start, end)
+    for key, col in (("cat", vcfg.get("category_col")), ("seg", vcfg.get("segment_col"))):
+        if col and view[key]:
+            present = set(df_full[col].astype(str))
+            state[f"flt_{key}"] = [v for v in view[key] if v in present]
+        state[f"top_{key}"] = view[f"top_{key}"]
+    if view["target"]:
+        state[f"target_{view['gran'] or 'week'}"] = view["target"]
+    state["alerts"] = view["alerts"]
+    return True
+
+
+if state.get("pending_view"):
+    if apply_saved_view(state.pop("pending_view")):
+        st.toast(t("sv_opened"), icon=":material/bookmark:")
+    else:
+        state["ops"] = []
+        st.toast(t("sv_mismatch"), icon=":material/warning:")
+        st.rerun()
 
 
 def config_is_current() -> bool:
@@ -551,13 +638,18 @@ def top_label(option: str) -> str:
     return t("top_all") if option == "all" else t("top_n", n=option)
 
 
+def seeded(key: str, **defaults) -> dict:
+    """Widget defaults only when the session doesn't already hold a value (e.g. from a saved view)."""
+    return {} if key in state else defaults
+
+
 def category_filter(col: str, label: str, key: str):
     """Empty selection means 'all'. Long lists also get a Top-N shortcut."""
     values = sorted(df_full[col].astype(str).unique().tolist())
     selected = st.multiselect(label, values, key=f"flt_{key}", placeholder=t("all_of", label=label.lower()))
     if len(values) > MANY_VALUES and cfg.metric_col:
         top = st.segmented_control(t("show_top", label=label), TOP_N_OPTIONS, format_func=top_label,
-                                   key=f"top_{key}", default="all")
+                                   key=f"top_{key}", **seeded(f"top_{key}", default="all"))
         if top and top != "all" and not selected:
             ranked = df_full.groupby(col)[cfg.metric_col].sum().sort_values(ascending=False)
             return tuple(ranked.index[:int(top)].astype(str))
@@ -570,6 +662,34 @@ def edit_mapping():
     state.pop("cfg", None)
 
 
+def add_alert():
+    rule = {"kind": state.get("al_kind"), "value": state.get("al_value")}
+    state["alerts"] = alerts.clean_rules(state.get("alerts", []) + [rule])
+
+
+def remove_alert(i: int):
+    rules = list(state.get("alerts", []))
+    if 0 <= i < len(rules):
+        rules.pop(i)
+    state["alerts"] = rules
+
+
+def alerts_panel():
+    rules = state.get("alerts", [])
+    with st.expander(t("al_title"), icon=":material/notifications:"):
+        if not (cfg.date_col and cfg.metric_col):
+            st.caption(t("al_needs_time"))
+            return
+        st.caption(t("al_sub", gran=t(f"gran_{state.get('granularity') or 'week'}")))
+        for i, rule in enumerate(rules):                    # each rule is a chip; click to remove it
+            st.button(alert_rule_text(rule), key=f"al_rm_{i}", icon=":material/close:", icon_position="right",
+                      help=t("al_remove"), on_click=remove_alert, args=(i,))
+        st.selectbox(t("al_when", metric=labels.metric.lower()), alerts.KINDS, key="al_kind",
+                     format_func=lambda k: t(f"al_kind_{k}"))
+        st.number_input(t("al_value"), min_value=0.0, value=10.0, step=1.0, key="al_value")
+        st.button(t("al_add"), icon=":material/add_alert:", on_click=add_alert, key="al_add", width="stretch")
+
+
 with st.sidebar:
     st.header(t("filters"))
     date_range = None
@@ -578,19 +698,20 @@ with st.sidebar:
     dmin = dmax = None
     if cfg.date_col and df_full[cfg.date_col].notna().any():
         dmin, dmax = df_full[cfg.date_col].min().date(), df_full[cfg.date_col].max().date()
-        picked = st.date_input(t("date_range"), value=(dmin, dmax), min_value=dmin, max_value=dmax, key="flt_dates")
+        picked = st.date_input(t("date_range"), min_value=dmin, max_value=dmax, key="flt_dates",
+                               **seeded("flt_dates", value=(dmin, dmax)))
         if isinstance(picked, tuple) and len(picked) == 2 and picked != (dmin, dmax):
             date_range = picked
         default_gran = auto_granularity(df_full[cfg.date_col])
         granularity = st.segmented_control(
-            t("compare_by"), list(GRANULARITIES), default=default_gran, required=True,
+            t("compare_by"), list(GRANULARITIES), required=True, **seeded("granularity", default=default_gran),
             format_func=lambda g: t(f"gran_title_{g}"), key="granularity", help=t("compare_help"),
         ) or default_gran
         target_value = 0.0
         if cfg.metric_col:
             target_value = st.number_input(t("target_input", gran=t(f"gran_{granularity}")), min_value=0.0,
-                                           value=None, step=None, placeholder="—", key=f"target_{granularity}",
-                                           help=t("target_help")) or 0.0
+                                           step=None, placeholder="—", key=f"target_{granularity}",
+                                           help=t("target_help"), **seeded(f"target_{granularity}", value=None)) or 0.0
     cat_filter = category_filter(cfg.category_col, labels.category, "cat") if cfg.category_col else None
     seg_filter = category_filter(cfg.segment_col, labels.segment, "seg") if cfg.segment_col else None
     mapping_box = st.expander(t("mapping_section"), icon=":material/tune:")
@@ -606,6 +727,8 @@ with st.sidebar:
                 profiles.delete(layout_sig)
                 state["profile_name"] = None
                 st.rerun()
+
+    alerts_panel()
 
     st.header(t("ai_header"))
     ai_disabled_by_admin = str(get_secret("DISABLE_AI", "")).lower() in {"1", "true", "yes"}
@@ -809,6 +932,48 @@ def create_share_link():
     usage_tracker().event("share", current_visitor())
 
 
+def source_kind() -> str:
+    return "sample" if source.get("sample") else ("gsheet" if source.get("url") else "file")
+
+
+def current_view(to_latest: bool) -> dict:
+    return {
+        "v": saved.VERSION,
+        "src": {"kind": source_kind(), "sample": source.get("sample"), "url": source.get("url"),
+                "name": source["label"] if source_kind() != "sample" else "", "sig": file_sig},
+        "fmcg": fmcg_mode, "cfg": asdict(cfg),
+        "ops": [o for o in state.get("ops", []) if o.get("op") != "join"],      # joined files aren't kept
+        "gran": granularity if cfg.date_col else None,
+        "dates": [str(d) for d in date_range] if date_range else None, "to_latest": bool(to_latest),
+        "cat": list(state.get("flt_cat") or []) or None, "seg": list(state.get("flt_seg") or []) or None,
+        "top_cat": state.get("top_cat") or "all", "top_seg": state.get("top_seg") or "all",
+        "target": target_value or 0.0, "alerts": state.get("alerts", []), "lang": lang(),
+    }
+
+
+def save_view_popover():
+    with st.popover(t("sv_button"), icon=":material/bookmark_add:"):
+        st.caption(t("sv_confirm"))
+        if source_kind() == "file":
+            st.caption(t("sv_file_note"))
+        latest = False
+        if date_range:
+            latest = st.checkbox(t("sv_latest"), value=date_range[1] == dmax, key="sv_latest",
+                                 help=t("sv_latest_help"))
+        if st.button(t("sv_create"), type="primary", key="sv_create", icon=":material/link:"):
+            state["sv_show"] = True
+        if state.get("sv_show"):                                   # always reflects the current set-up
+            try:
+                link = f"{app_url()}/?view={saved.encode_view(current_view(latest))}"
+            except saved.ViewError:
+                st.error(t("sv_err_too_big"))
+                return
+            st.success(t("sv_done"))
+            st.code(link, language=None, wrap_lines=True)
+            if source_kind() != "file":
+                st.caption(t("sv_digest", url=DIGEST_DOCS))
+
+
 def export_buttons(key: str):
     stamp = f"{datetime.now():%Y%m%d_%H%M}"
     with st.container(horizontal=True):
@@ -820,6 +985,8 @@ def export_buttons(key: str):
         st.download_button(t("export_csv"), data=lambda: df.to_csv(index=False).encode("utf-8"),
                            on_click="ignore", file_name=f"cleaned_data_{stamp}.csv", mime="text/csv",
                            icon=":material/download:", key=f"csv_{key}")
+        if key == "overview":
+            save_view_popover()
         if get_secret("GIST_TOKEN") and key == "overview":
             with st.popover(t("share"), icon=":material/share:"):
                 st.caption(t("share_confirm"))
@@ -887,6 +1054,11 @@ def add_join(data: bytes, name: str, left_on: str, right_on: str):
 if tabs["overview"].open:
     with tabs["overview"]:
         ui.tour_card()
+        if analysis.comparison is not None:
+            for rule, actual in alerts.check(state.get("alerts", []), analysis.comparison):
+                st.warning(alert_message(rule, actual, labels.metric,
+                                         period_label(analysis.comparison.current_start, granularity)),
+                           icon=":material/notifications_active:")
         ui.kpi_row(analysis.kpis, labels, cfg.agg)
         if (cap := comparison_caption()):
             st.caption(cap)

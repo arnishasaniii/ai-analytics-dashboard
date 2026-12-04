@@ -135,3 +135,19 @@ recommend action, and make that free for anyone.
 
 Python, Streamlit, pandas, NumPy, Plotly, statsmodels, Groq API, fpdf2, matplotlib,
 XlsxWriter.
+
+## Weekly email digest
+
+Get a short summary (key figures, written summary, alerts, top findings) every Monday, free:
+
+1. In the app, set up the dashboard (a demo dataset or a public Google Sheet), add any alerts in the sidebar, then use **Save view → Create link** and copy the link.
+2. Create a free [Resend](https://resend.com) account and an API key.
+3. In this GitHub repository, open **Settings → Secrets and variables → Actions** and add:
+   - `DIGESTS`: `[{"view": "<your saved-view link>", "to": ["you@example.com"], "only_on_alert": false}]`
+   - `RESEND_API_KEY`: your Resend key
+   - `DIGEST_FROM` (optional): a sender on a domain verified in Resend. Without one, Resend's test sender only delivers to your own Resend account address.
+   - `APP_URL` (optional): the public app address, for the "Open the dashboard" button
+4. The **Weekly digest** workflow runs every Monday at 07:00 UTC; run it by hand from the **Actions** tab to test.
+
+Uploaded files are never stored, so views built on an uploaded file can't be emailed. Try it locally without sending anything:
+`python scripts/send_digest.py --dry-run` (writes the emails to `digest_out/`).
