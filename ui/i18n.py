@@ -445,6 +445,8 @@ def _kpi_label(kpi, labels, agg: str) -> str:
         return t("kpi_metric_sum" if agg == "sum" else "kpi_metric_mean", metric=labels.metric.lower())
     if kpi.key == "secondary":
         return t("kpi_secondary", secondary=labels.secondary.lower())
+    if kpi.key == "mrr_now":
+        return t("subs_mrr")
     if kpi.key == "secondary_latest":
         return t("kpi_secondary_latest", secondary=labels.secondary)
     if kpi.key == "records":

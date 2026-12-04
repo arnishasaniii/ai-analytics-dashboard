@@ -123,11 +123,36 @@ def _latest_per_period(df, date_col, col, granularity) -> PeriodSeries | None:
     return ps
 
 
+def _mrr_now(df, cfg: ColumnConfig) -> KPI | None:
+    """
+    For a subscription list (start, cancel date, monthly amount) adding up the amounts of every
+    subscription ever started means nothing; the MRR of the ones still active does.
+    """
+    if not (cfg.metric_col and cfg.agg == "sum" and cfg.date_col):
+        return None
+    from core.saas import detect_subscription_columns, subscription_stats
+    date_cols = [c for c in df.columns if pd.api.types.is_datetime64_any_dtype(df[c])]
+    cols = detect_subscription_columns(date_cols, [cfg.metric_col])
+    if not cols or cols["start"] != cfg.date_col:
+        return None
+    stats = subscription_stats(df, cols["start"], cols["end"], cols["amount"])
+    if stats is None or stats.table.empty:
+        return None
+    mrr = stats.table["mrr"]
+    value = float(mrr.iloc[-1])
+    prev = float(mrr.iloc[-2]) if len(mrr) > 1 else 0.0
+    delta = (value / prev - 1) * 100 if prev else None
+    return KPI("mrr_now", "MRR now", value, fmt_num(value), delta, spark=[float(v) for v in mrr.tail(12)])
+
+
 def build_kpis(df, cfg: ColumnConfig, granularity: str, ps_metric: PeriodSeries | None) -> list:
     lb = cfg.labels()
     has_time = bool(cfg.date_col)
     kpis = []
-    if cfg.metric_col:
+    mrr = _mrr_now(df, cfg)
+    if mrr is not None:
+        kpis.append(mrr)
+    elif cfg.metric_col:
         value = df[cfg.metric_col].sum() if cfg.agg == "sum" else df[cfg.metric_col].mean()
         delta, spark = _delta(ps_metric)
         kpis.append(KPI("metric", f"{'Total' if cfg.agg == 'sum' else 'Average'} {lb.metric.lower()}",
@@ -158,7 +183,7 @@ def build_kpis(df, cfg: ColumnConfig, granularity: str, ps_metric: PeriodSeries 
         kpis.append(KPI("avg_per_record", f"Average {lb.metric.lower()} per record", avg, fmt_num(avg),
                         delta, spark=spark))
     for k in kpis:
-        k.granularity = granularity
+        k.granularity = "month" if k.key == "mrr_now" else granularity
         if k.spark and max(k.spark) == min(k.spark):
             # a flat line and +0.0% tell the reader nothing
             k.spark = []

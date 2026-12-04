@@ -100,3 +100,13 @@ def test_command_bar_switches_tab_and_language(tmp_path, monkeypatch):
     assert not at.exception
     assert at.session_state["lang"] == "sq"
     assert at.query_params.get("lang") in ("sq", ["sq"])
+
+
+def test_subscription_list_shows_mrr_now_not_a_sum():
+    cfg = ColumnConfig(date_col="start_date", metric_col="mrr")
+    kpis = build_kpis(_subs(), cfg, "month", None)
+    k = kpis[0]
+    assert k.key == "mrr_now" and k.value == 160.0                # not 210 (the sum of every subscription)
+    assert k.delta_pct == pytest.approx((160 / 180 - 1) * 100) and k.granularity == "month"
+    other = build_kpis(_subs(), ColumnConfig(date_col="cancel_date", metric_col="mrr"), "month", None)
+    assert other[0].key == "metric"                               # only when the timeline is the start date
