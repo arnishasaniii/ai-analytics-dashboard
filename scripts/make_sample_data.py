@@ -189,6 +189,101 @@ def finance_demo(rng: np.random.Generator) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def inventory_demo(rng: np.random.Generator) -> pd.DataFrame:
+    """Weekly stock snapshots per SKU and warehouse, with reorders and a few stock-outs."""
+    items = {  # product: (category, unit cost €, avg weekly units, seasonality)
+        "Espresso Beans 1kg": ("Coffee", 11.0, 38, 0.15), "Filter Coffee 500g": ("Coffee", 6.5, 30, 0.15),
+        "Green Tea 100 bags": ("Tea", 3.2, 22, 0.30), "Herbal Tea 50 bags": ("Tea", 2.8, 18, 0.35),
+        "Oat Milk 1L": ("Dairy-free", 1.4, 70, 0.05), "Almond Milk 1L": ("Dairy-free", 1.6, 45, 0.05),
+        "Dark Chocolate 100g": ("Snacks", 1.1, 60, 0.40), "Granola 500g": ("Snacks", 2.9, 26, 0.10),
+        "Honey 450g": ("Pantry", 4.5, 14, 0.25), "Olive Oil 750ml": ("Pantry", 6.8, 20, 0.05),
+        "Paper Cups 50": ("Supplies", 2.2, 34, 0.20), "Reusable Bottle": ("Supplies", 5.5, 9, 0.45),
+    }
+    warehouses = {"Prishtina DC": 1.0, "Prizren DC": 0.55}
+    weeks = pd.date_range("2025-01-06", "2026-09-28", freq="W-MON")
+    rows = []
+    for (wh, size) in warehouses.items():
+        for sku_n, (product, (cat, cost, base, seas)) in enumerate(items.items(), 1):
+            mean = base * size
+            reorder = round(mean * 2)
+            stock = round(mean * 6)
+            on_order = 0
+            # two items run short in the second year (late reorders)
+            fragile = product in ("Oat Milk 1L", "Dark Chocolate 100g") and wh == "Prishtina DC"
+            for w in weeks:
+                stock += on_order
+                on_order = 0
+                season = 1 + seas * np.sin((w.dayofyear - 80) / 365 * 2 * np.pi)
+                growth = 1 + 0.15 * (w - weeks[0]).days / 630
+                demand = rng.poisson(max(mean * season * growth, 0.5))
+                sold = min(stock, demand)
+                stock -= sold
+                late = fragile and w.year == 2026 and rng.random() < 0.5
+                if stock <= reorder and not late:
+                    on_order = round(mean * season * growth * 5)
+                rows.append({"Week": w.date(), "SKU": f"SKU-{100 + sku_n}", "Product": product, "Category": cat,
+                             "Warehouse": wh, "Units Sold": sold, "Stock On Hand": stock,
+                             "Unit Cost (€)": cost, "Reorder Point": reorder})
+    return pd.DataFrame(rows)
+
+
+def saas_demo(rng: np.random.Generator) -> pd.DataFrame:
+    """One row per subscription: plan, monthly recurring revenue, start and (if any) cancel date."""
+    plans = {"Starter": (29, 0.045), "Team": (99, 0.025), "Business": (299, 0.012)}   # MRR €, monthly churn
+    countries = {"Kosovo": 0.3, "Albania": 0.25, "Germany": 0.2, "Switzerland": 0.1, "North Macedonia": 0.15}
+    channels = {"Organic": 0.4, "Paid search": 0.3, "Partners": 0.15, "Referral": 0.15}
+    end = pd.Timestamp("2026-09-30")
+    rows, n = [], 0
+    for month in pd.date_range("2024-01-01", "2026-09-01", freq="MS"):
+        signups = rng.poisson(28 + 1.4 * ((month - pd.Timestamp("2024-01-01")).days / 30))
+        for _ in range(signups):
+            n += 1
+            plan = rng.choice(list(plans), p=[0.62, 0.3, 0.08])
+            mrr, churn = plans[plan]
+            start = month + pd.Timedelta(days=int(rng.integers(0, month.days_in_month)))
+            months_kept = rng.geometric(churn * (1.6 if start >= pd.Timestamp("2026-03-01") else 1.0))
+            cancel = start + pd.DateOffset(months=int(months_kept)) + pd.Timedelta(days=int(rng.integers(0, 20)))
+            rows.append({"Customer ID": f"CUS-{10000 + n}", "Plan": plan, "MRR (€)": mrr,
+                         "Start Date": start.date(), "Cancel Date": cancel.date() if cancel <= end else None,
+                         "Country": rng.choice(list(countries), p=list(countries.values())),
+                         "Acquisition Channel": rng.choice(list(channels), p=list(channels.values())),
+                         "Status": "Canceled" if cancel <= end else "Active"})
+    return pd.DataFrame(rows)
+
+
+def restaurant_demo(rng: np.random.Generator) -> pd.DataFrame:
+    """Point-of-sale line items with a time of day, for two locations."""
+    menu = {  # item: (category, price €, popularity)
+        "Burger": ("Mains", 7.5, 1.0), "Pasta Carbonara": ("Mains", 8.0, 0.8), "Grilled Chicken": ("Mains", 9.0, 0.7),
+        "Margherita Pizza": ("Mains", 6.5, 1.1), "Caesar Salad": ("Starters", 5.0, 0.6),
+        "Soup of the Day": ("Starters", 3.5, 0.5), "Fries": ("Starters", 2.5, 1.2),
+        "Espresso": ("Drinks", 1.2, 1.4), "Cappuccino": ("Drinks", 1.8, 1.0), "Lemonade": ("Drinks", 2.5, 0.8),
+        "Craft Beer": ("Drinks", 3.0, 0.7), "Tiramisu": ("Desserts", 4.0, 0.5), "Baklava": ("Desserts", 3.0, 0.4),
+    }
+    names = list(menu)
+    weights = np.array([menu[m][2] for m in names])
+    weights = weights / weights.sum()
+    hours = np.arange(8, 23)
+    hour_w = np.array([3, 4, 3, 3, 7, 9, 6, 3, 2, 3, 6, 8, 7, 4, 2], dtype=float)
+    hour_w /= hour_w.sum()
+    rows, ticket = [], 0
+    for loc, size in (("Old Town", 1.0), ("Riverside", 0.7)):
+        for day in pd.date_range("2026-03-01", "2026-09-30", freq="D"):
+            busy = (1.35 if day.dayofweek >= 4 else 1.0) * (1.2 if day.month in (6, 7, 8) else 1.0)
+            for _ in range(rng.poisson(34 * size * busy)):
+                ticket += 1
+                hour = int(rng.choice(hours, p=hour_w))
+                ts = day + pd.Timedelta(hours=hour, minutes=int(rng.integers(0, 60)))
+                dining = "Dine in" if rng.random() < 0.7 else "Takeaway"
+                for item in rng.choice(names, size=int(rng.integers(1, 4)), replace=False, p=weights):
+                    cat, price, _ = menu[item]
+                    qty = int(rng.choice([1, 1, 1, 2]))
+                    rows.append({"Date": ts.strftime("%Y-%m-%d %H:%M"), "Ticket ID": f"T{100000 + ticket}",
+                                 "Location": loc, "Dining Option": dining, "Category": cat, "Item": item,
+                                 "Qty": qty, "Net Sales (€)": round(qty * price, 2)})
+    return pd.DataFrame(rows)
+
+
 def write_with_title(df: pd.DataFrame, path: Path, title: str) -> None:
     """Like a real ERP export: a title line and a blank line above the header."""
     with open(path, "w", encoding="utf-8", newline="") as fh:
@@ -238,6 +333,9 @@ def main():
     marketing_demo(np.random.default_rng(31)).to_csv(SAMPLES / "marketing_campaigns_demo.csv", index=False)
     write_with_title(finance_demo(np.random.default_rng(41)), SAMPLES / "finance_budget_demo.csv",
                      "Budget vs actual export,,,,\nGenerated by Finance System,,,,")
+    inventory_demo(np.random.default_rng(51)).to_csv(SAMPLES / "inventory_demo.csv", index=False)
+    saas_demo(np.random.default_rng(61)).to_csv(SAMPLES / "saas_subscriptions_demo.csv", index=False)
+    restaurant_demo(np.random.default_rng(71)).to_csv(SAMPLES / "restaurant_pos_demo.csv", index=False)
     fixtures(np.random.default_rng(3))
     print("written:", *sorted(p.relative_to(ROOT).as_posix() for p in [*SAMPLES.glob("*.csv"), *FIXTURES.glob("*.csv")]))
 

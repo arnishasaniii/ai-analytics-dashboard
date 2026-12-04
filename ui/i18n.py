@@ -445,6 +445,8 @@ def _kpi_label(kpi, labels, agg: str) -> str:
         return t("kpi_metric_sum" if agg == "sum" else "kpi_metric_mean", metric=labels.metric.lower())
     if kpi.key == "secondary":
         return t("kpi_secondary", secondary=labels.secondary.lower())
+    if kpi.key == "secondary_latest":
+        return t("kpi_secondary_latest", secondary=labels.secondary)
     if kpi.key == "records":
         return t("kpi_records")
     if kpi.key == "categories":
@@ -724,6 +726,12 @@ SAMPLE_QUESTIONS = {
                     "Actual cost per month this year", "Which department spent the most on travel?"],
         "hr": ["Average monthly salary by department", "How many employees per location?",
                "Average performance score by level", "How many people left per department?"],
+        "inventory": ["Units sold by category", "Stock on hand by warehouse", "Top 5 products by units sold",
+                      "Units sold per month this year"],
+        "saas": ["MRR by plan", "How many customers per country?", "Signups per month this year",
+                 "Average MRR by acquisition channel"],
+        "restaurant": ["Top 5 items by net sales", "Net sales by location", "Net sales per month by category",
+                       "How many tickets per dining option?"],
     },
     "sq": {
         "fmcg": ["Top 5 llogaritë sipas të ardhurave", "Të ardhurat për çdo muaj këtë vit", "Njësitë sipas rajonit",
@@ -736,6 +744,12 @@ SAMPLE_QUESTIONS = {
                     "Kostoja reale për çdo muaj këtë vit", "Cili departament shpenzoi më shumë për udhëtime?"],
         "hr": ["Paga mesatare mujore sipas departamentit", "Sa punonjës ka në çdo lokacion?",
                "Vlerësimi mesatar i performancës sipas nivelit", "Sa persona u larguan nga çdo departament?"],
+        "inventory": ["Njësitë e shitura sipas kategorisë", "Stoku sipas magazinës", "Top 5 produktet sipas njësive",
+                      "Njësitë e shitura për çdo muaj këtë vit"],
+        "saas": ["MRR sipas planit", "Sa klientë ka në çdo shtet?", "Regjistrimet për çdo muaj këtë vit",
+                 "MRR mesatar sipas kanalit të blerjes"],
+        "restaurant": ["Top 5 artikujt sipas shitjeve neto", "Shitjet neto sipas lokacionit",
+                       "Shitjet neto për muaj sipas kategorisë", "Sa fatura ka për çdo mënyrë shërbimi?"],
     },
 }
 
@@ -905,14 +919,20 @@ STRINGS["en"]["privacy_extra"] = (
     "**Shared links.** If you choose *Share link*, a snapshot of the summary, KPIs, findings and charts (never your "
     "rows) is stored as an unlisted GitHub Gist so the link works. Anyone with the link can view it.\n\n"
     "**Error reports.** If something breaks, the app may send the type of error and where in the code it happened "
-    "to Sentry. Error messages, data values, IP addresses and other personal details are removed first."
+    "to Sentry. Error messages, data values, IP addresses and other personal details are removed first.\n\n"
+    "**Visitor counts.** The app may count anonymous events (a visit, a dashboard opened, a download) with "
+    "GoatCounter. Only the event name and a random-looking visitor code are sent: no cookies, no IP address, "
+    "no file names and no data."
 )
 STRINGS["sq"]["privacy_extra"] = (
     "**Lidhjet e ndara.** Nëse zgjedh *Lidhje për ndarje*, një pamje e përmbledhjes, shifrave kryesore, gjetjeve dhe "
     "grafikëve (kurrë rreshtat e tu) ruhet si GitHub Gist i palistuar që lidhja të funksionojë. Kushdo që e ka "
     "lidhjen mund ta shohë.\n\n"
     "**Raportet e gabimeve.** Nëse diçka prishet, aplikacioni mund t'i dërgojë Sentry-t llojin e gabimit dhe vendin "
-    "në kod ku ndodhi. Mesazhet e gabimit, vlerat e të dhënave, adresat IP dhe detaje të tjera personale hiqen më parë."
+    "në kod ku ndodhi. Mesazhet e gabimit, vlerat e të dhënave, adresat IP dhe detaje të tjera personale hiqen më parë.\n\n"
+    "**Numërimi i vizitorëve.** Aplikacioni mund të numërojë ngjarje anonime (një vizitë, një panel i hapur, një "
+    "shkarkim) me GoatCounter. Dërgohet vetëm emri i ngjarjes dhe një kod i rastësishëm vizitori: pa cookies, pa "
+    "adresë IP, pa emra skedarësh dhe pa të dhëna."
 )
 
 STRINGS["en"]["landing_shot"] = "A dashboard built from the e-commerce sample"
@@ -1102,3 +1122,84 @@ def alert_message(rule: dict, actual: float, metric: str, period: str) -> str:
     shown = f"{abs(actual):.1f}" if rule["kind"].endswith("_pct") else _alert_value(rule["kind"], actual)
     return t(f"al_msg_{rule['kind']}", metric=metric, actual=shown, period=period,
              value=_alert_value(rule["kind"], rule["value"]))
+
+STRINGS["en"]["export_pptx"] = "Slides (PowerPoint)"
+STRINGS["sq"]["export_pptx"] = "Prezantim (PowerPoint)"
+
+
+# ---------------------------------------------------------------- new samples, subscriptions, stock, busy hours
+_EN_C7 = {
+    "kpi_secondary_latest": "{secondary} (latest)",
+    "sample_inventory_title": "Inventory",
+    "sample_inventory_desc": "Weekly stock and sales for 12 products in two warehouses, with reorders and a few stock-outs.",
+    "sample_saas_title": "SaaS subscriptions",
+    "sample_saas_desc": "1,700 subscriptions on three plans with start and cancel dates: MRR, growth and churn.",
+    "sample_restaurant_title": "Restaurant sales",
+    "sample_restaurant_desc": "31,000 till receipt lines from two locations, with the time of each sale.",
+    "tab_subs": "Subscriptions",
+    "subs_mrr": "MRR now", "subs_mrr_help": "Monthly recurring revenue from subscriptions active at the end of the latest month.",
+    "subs_arr": "ARR", "subs_arr_help": "Annual run rate: MRR × 12.",
+    "subs_customers": "Active subscriptions",
+    "subs_churn": "Monthly churn", "subs_churn_help": "Average share of subscriptions cancelled per month, last 6 complete months.",
+    "subs_net_new": "Net new MRR", "subs_net_new_help": "New MRR minus cancelled MRR in the latest complete month.",
+    "subs_mrr_title": "MRR over time", "subs_mrr_sub": "Subscriptions active at each month end",
+    "subs_moves_title": "New and cancelled MRR per month", "subs_moves_sub": "Green: new · red: cancelled · line: net",
+    "subs_new": "New MRR", "subs_churned": "Cancelled MRR", "subs_net": "Net new MRR",
+    "subs_by": "MRR now by {group}",
+    "subs_cols": "Based on {start} (start), {end} (cancel) and {amount} (monthly amount).",
+    "subs_month": "Month", "subs_churn_col": "Churn %",
+    "stk_title": "Weeks of stock cover by {category}",
+    "stk_sub": "Stock at the latest date ÷ average weekly {sales} over the last 8 weeks",
+    "stk_stock": "Stock now", "stk_weekly": "Weekly sales", "stk_cover": "Weeks of cover", "stk_status": "Status",
+    "stk_out": "Out of stock", "stk_low": "Low (under 2 weeks)", "stk_ok": "Healthy", "stk_high": "Overstock (over 12 weeks)",
+    "stk_summary": "{out} out of stock · {low} low · {high} overstocked",
+    "busy_title": "Busiest times: {metric}", "busy_sub": "Average per day, by weekday and hour",
+    "weekdays": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
+}
+_SQ_C7 = {
+    "kpi_secondary_latest": "{secondary} (më e fundit)",
+    "sample_inventory_title": "Inventari",
+    "sample_inventory_desc": "Stoku dhe shitjet javore për 12 produkte në dy magazina, me porosi rimbushjeje dhe disa mungesa.",
+    "sample_saas_title": "Abonime SaaS",
+    "sample_saas_desc": "1.700 abonime në tre plane me data fillimi dhe anulimi: MRR, rritja dhe largimi i klientëve.",
+    "sample_restaurant_title": "Shitjet e restorantit",
+    "sample_restaurant_desc": "31.000 rreshta faturash nga dy lokacione, me orën e çdo shitjeje.",
+    "tab_subs": "Abonimet",
+    "subs_mrr": "MRR tani", "subs_mrr_help": "Të ardhurat mujore të përsëritura nga abonimet aktive në fund të muajit të fundit.",
+    "subs_arr": "ARR", "subs_arr_help": "Ritmi vjetor: MRR × 12.",
+    "subs_customers": "Abonime aktive",
+    "subs_churn": "Largimi mujor", "subs_churn_help": "Pjesa mesatare e abonimeve të anuluara në muaj, 6 muajt e fundit të plotë.",
+    "subs_net_new": "MRR neto i ri", "subs_net_new_help": "MRR i ri minus MRR i anuluar në muajin e fundit të plotë.",
+    "subs_mrr_title": "MRR në kohë", "subs_mrr_sub": "Abonimet aktive në fund të çdo muaji",
+    "subs_moves_title": "MRR i ri dhe i anuluar për muaj", "subs_moves_sub": "E gjelbër: i ri · e kuqe: i anuluar · vija: neto",
+    "subs_new": "MRR i ri", "subs_churned": "MRR i anuluar", "subs_net": "MRR neto i ri",
+    "subs_by": "MRR tani sipas {group}",
+    "subs_cols": "Bazuar në {start} (fillimi), {end} (anulimi) dhe {amount} (shuma mujore).",
+    "subs_month": "Muaji", "subs_churn_col": "Largimi %",
+    "stk_title": "Javë mbulimi me stok sipas {category}",
+    "stk_sub": "Stoku në datën e fundit ÷ {sales} mesatare javore në 8 javët e fundit",
+    "stk_stock": "Stoku tani", "stk_weekly": "Shitjet javore", "stk_cover": "Javë mbulimi", "stk_status": "Statusi",
+    "stk_out": "Pa stok", "stk_low": "I ulët (nën 2 javë)", "stk_ok": "Në rregull", "stk_high": "Tepricë (mbi 12 javë)",
+    "stk_summary": "{out} pa stok · {low} të ulët · {high} me tepricë",
+    "busy_title": "Oraret më të ngarkuara: {metric}", "busy_sub": "Mesatarja për ditë, sipas ditës së javës dhe orës",
+    "weekdays": "Hën,Mar,Mër,Enj,Pre,Sht,Die",
+}
+STRINGS["en"].update(_EN_C7)
+STRINGS["sq"].update(_SQ_C7)
+
+
+_EN_C8 = {
+    "kb_title": "Keyboard shortcuts", "kb_cmd": "Open the command bar (jump to a tab, switch language, start over)",
+    "kb_tabs": "Go to the 1st to 9th tab", "kb_ask": "Type a question", "kb_help": "Show this list",
+    "cmd_title": "Go to", "cmd_search": "Search", "cmd_placeholder": "Type to find a tab or action…", "cmd_none": "Nothing matches.",
+    "cmd_hint": "Tip: Ctrl + K (⌘ K on Mac) opens this from anywhere.", "cmd_lang": "Switch language to {name}",
+}
+_SQ_C8 = {
+    "kb_title": "Shkurtesat e tastierës", "kb_cmd": "Hap shiritin e komandave (shko te një skedë, ndrysho gjuhën, fillo nga e para)",
+    "kb_tabs": "Shko te skeda e 1-rë deri e 9-ta", "kb_ask": "Shkruaj një pyetje", "kb_help": "Shfaq këtë listë",
+    "cmd_title": "Shko te", "cmd_search": "Kërko", "cmd_placeholder": "Shkruaj për të gjetur një skedë ose veprim…",
+    "cmd_none": "Asgjë nuk përputhet.", "cmd_hint": "Këshillë: Ctrl + K (⌘ K në Mac) e hap këtë nga kudo.",
+    "cmd_lang": "Ndrysho gjuhën në {name}",
+}
+STRINGS["en"].update(_EN_C8)
+STRINGS["sq"].update(_SQ_C8)

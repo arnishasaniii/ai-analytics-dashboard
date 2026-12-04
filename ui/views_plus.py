@@ -188,3 +188,100 @@ def file_compare_panel(df: pd.DataFrame, cfg, labels, read_file) -> None:
                                         n: st.column_config.NumberColumn(format="compact"),
                                         ch: st.column_config.NumberColumn(format="compact"),
                                         chp: st.column_config.NumberColumn(format="%+.1f%%")})
+
+
+# ---------------------------------------------------------------- subscriptions (MRR, churn)
+
+def subscriptions_tab(df: pd.DataFrame, cols: dict, group_col: str | None, group_label: str) -> None:
+    from core.analysis import label_for
+    from core.saas import recent_churn, subscription_stats
+    stats = subscription_stats(df, cols["start"], cols["end"], cols["amount"])
+    if stats is None or stats.table.empty:
+        st.info(t("not_enough_dates", gran=t("gran_month")))
+        return
+    tab, done = stats.table, stats.complete
+    last = tab.iloc[-1]
+    churn = recent_churn(stats)
+    with st.container(key="kpi_grid"):
+        prev = tab["mrr"].iloc[-2] if len(tab) > 1 else None
+        st.metric(t("subs_mrr"), fmt_num(last["mrr"]), help=t("subs_mrr_help"), border=True,
+                  delta=f"{(last['mrr'] / prev - 1) * 100:+.1f}%" if prev else None,
+                  chart_data=tab["mrr"].tail(12).tolist(), chart_type="area")
+        st.metric(t("subs_arr"), fmt_num(last["mrr"] * 12), help=t("subs_arr_help"), border=True)
+        st.metric(t("subs_customers"), f"{int(last['customers']):,}", border=True)
+        st.metric(t("subs_churn"), f"{churn:.1f}%" if churn is not None else "—", help=t("subs_churn_help"),
+                  border=True)
+    if len(done):
+        st.caption(t("subs_net_new") + f" ({period_label(done.index[-1], 'month')}): "
+                   + signed(done["net_new_mrr"].iloc[-1]) + " · " + t("subs_cols", start=label_for(cols["start"]),
+                                                                       end=label_for(cols["end"]),
+                                                                       amount=label_for(cols["amount"])))
+    left, right = st.columns(2)
+    with left, st.container(border=True):
+        ui.section_header(t("subs_mrr_title"), t("subs_mrr_sub"))
+        ui.chart(charts.trend(tab["mrr"], "MRR", partial_last=stats.partial_last, height=320), key="subs_mrr")
+    with right, st.container(border=True):
+        ui.section_header(t("subs_moves_title"), t("subs_moves_sub"))
+        ui.chart(charts.mrr_movements(tab.tail(18), t("subs_new"), t("subs_churned"), t("subs_net")),
+                 key="subs_moves")
+    if group_col and group_col in df.columns:
+        end = df[cols["end"]]
+        active = df[end.isna() | (end > df[cols["start"]].max())]
+        by = active.groupby(group_col)[cols["amount"]].sum().sort_values(ascending=False)
+        if len(by):
+            with st.container(border=True):
+                ui.section_header(t("subs_by", group=group_label.lower()))
+                ui.chart(charts.category_bars(by, "MRR", top_n=10), key="subs_by")
+    with st.expander(t("cmp_detail"), icon=":material/table:"):
+        m, n, c, ch = t("subs_new"), t("subs_churned"), t("subs_net"), t("subs_churn_col")
+        st.dataframe(tab.iloc[::-1].rename(columns={"mrr": "MRR", "customers": t("subs_customers"), "new_mrr": m,
+                                                    "churned_mrr": n, "net_new_mrr": c, "churn_pct": ch})
+                     .rename_axis(t("subs_month")),
+                     width="stretch", height=320,
+                     column_config={"MRR": st.column_config.NumberColumn(format="compact"),
+                                    m: st.column_config.NumberColumn(format="compact"),
+                                    n: st.column_config.NumberColumn(format="compact"),
+                                    c: st.column_config.NumberColumn(format="compact"),
+                                    ch: st.column_config.NumberColumn(format="%.1f%%"),
+                                    t("subs_month"): st.column_config.DateColumn(format="MMM YYYY")})
+
+
+# ---------------------------------------------------------------- stock cover
+
+def stock_cover_block(df: pd.DataFrame, cfg, labels) -> None:
+    from core.operations import stock_cover
+    table = stock_cover(df, cfg.date_col, cfg.category_col, cfg.metric_col, cfg.secondary_col)
+    if table is None or table.empty:
+        return
+    counts = table["status"].value_counts()
+    with st.container(border=True):
+        ui.section_header(t("stk_title", category=labels.category.lower()),
+                          t("stk_sub", sales=labels.metric.lower()))
+        st.caption(t("stk_summary", out=int(counts.get("out", 0)), low=int(counts.get("low", 0)),
+                     high=int(counts.get("high", 0))))
+        s_, w_, c_, st_ = t("stk_stock"), t("stk_weekly"), t("stk_cover"), t("stk_status")
+        shown = table.assign(status=table["status"].map(lambda x: t(f"stk_{x}")),
+                             weeks_cover=table["weeks_cover"].replace(float("inf"), float("nan")))
+        st.dataframe(shown.rename(columns={"stock": s_, "weekly_sales": w_, "weeks_cover": c_, "status": st_})
+                     .rename_axis(labels.category),
+                     width="stretch", height=min(420, 38 * len(table) + 40),
+                     column_config={s_: st.column_config.NumberColumn(format="compact"),
+                                    w_: st.column_config.NumberColumn(format="%.1f"),
+                                    c_: st.column_config.ProgressColumn(format="%.1f", min_value=0, max_value=16)})
+
+
+# ---------------------------------------------------------------- busy hours
+
+def busy_hours_block(df: pd.DataFrame, cfg, labels) -> None:
+    from core.operations import busy_hours, has_time_of_day
+    if not cfg.date_col or not has_time_of_day(df[cfg.date_col]):
+        return
+    grid = busy_hours(df, cfg.date_col, cfg.metric_col if cfg.agg == "sum" else None)
+    if grid is None or grid.empty:
+        return
+    days = t("weekdays").split(",")
+    grid = grid.rename(index=lambda d: days[int(d)], columns=lambda h: f"{int(h):02d}:00")
+    with st.container(border=True):
+        ui.section_header(t("busy_title", metric=(labels.metric if cfg.metric_col else t("records"))),
+                          t("busy_sub"))
+        ui.chart(charts.heatmap(grid), key="busy_hours")

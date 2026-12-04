@@ -43,6 +43,9 @@ SAMPLES = {
     "marketing": Sample("marketing", ROOT / "data/samples/marketing_campaigns_demo.csv", False),
     "finance": Sample("finance", ROOT / "data/samples/finance_budget_demo.csv", False),
     "hr": Sample("hr", ROOT / "data/samples/hr_demo.csv", False),
+    "inventory": Sample("inventory", ROOT / "data/samples/inventory_demo.csv", False),
+    "saas": Sample("saas", ROOT / "data/samples/saas_subscriptions_demo.csv", False),
+    "restaurant": Sample("restaurant", ROOT / "data/samples/restaurant_pos_demo.csv", False),
 }
 
 

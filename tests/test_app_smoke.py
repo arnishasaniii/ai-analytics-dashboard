@@ -25,7 +25,7 @@ def test_landing_shows_samples():
     assert {"sample_fmcg", "sample_hr"} <= keys
 
 
-@pytest.mark.parametrize("sample", ["fmcg", "hr", "ecommerce", "marketing", "finance"])
+@pytest.mark.parametrize("sample", ["fmcg", "hr", "ecommerce", "marketing", "finance", "inventory", "saas", "restaurant"])
 def test_sample_to_dashboard(sample):
     at = _app().run()
     at.button(key=f"sample_{sample}").click().run()

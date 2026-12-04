@@ -218,6 +218,9 @@ def footer(feedback_url: str | None, source_url: str | None) -> None:
             _legal_dialog("terms")
         if st.button(t("about"), type="tertiary", key="ft_about", icon=":material/info:"):
             _about_dialog()
+        if st.button(t("kb_title"), type="tertiary", key="ft_keys", icon=":material/keyboard:"):
+            from ui.commands import shortcuts_dialog
+            shortcuts_dialog()
         if feedback_url:
             st.link_button(t("feedback"), feedback_url, type="tertiary", icon=":material/chat_bubble:")
         if source_url:

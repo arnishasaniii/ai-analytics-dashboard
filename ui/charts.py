@@ -361,3 +361,17 @@ def pair_bars(pairs: pd.DataFrame, value_col: str = "lift", top_n: int = 12) -> 
     fig.update_yaxes(showgrid=False, showline=False)
     fig.update_xaxes(range=[0, float(d[value_col].max()) * 1.2])
     return theme.style(fig, height=max(240, 32 * len(d) + 70), hover_format=".2f")
+
+
+def mrr_movements(table: pd.DataFrame, new_label: str, churn_label: str, net_label: str) -> go.Figure:
+    """New MRR up (green), cancelled MRR down (red), net as a line."""
+    fig = go.Figure()
+    fig.add_trace(go.Bar(x=table.index, y=table["new_mrr"], name=new_label, marker_color=theme.tok("good"),
+                         hovertemplate="%{x|%b %Y}<br>%{y:,.0f}<extra></extra>"))
+    fig.add_trace(go.Bar(x=table.index, y=-table["churned_mrr"], name=churn_label, marker_color=theme.tok("bad"),
+                         hovertemplate="%{x|%b %Y}<br>%{y:,.0f}<extra></extra>"))
+    fig.add_trace(go.Scatter(x=table.index, y=table["net_new_mrr"], name=net_label, mode="lines+markers",
+                             line=dict(color=theme.tok("ink2"), width=2), marker=dict(size=5)))
+    fig.update_layout(barmode="relative", hovermode="x unified")
+    fig.add_hline(y=0, line=dict(color=theme.tok("axis"), width=1))
+    return theme.style(fig, 340)

@@ -26,8 +26,9 @@ def visitor_id(headers: dict | None, ip: str | None, session_id: str, salt: str 
 
 
 class UsageTracker:
-    def __init__(self, per_visitor: int = DEFAULT_PER_VISITOR, global_cap: int = DEFAULT_GLOBAL):
+    def __init__(self, per_visitor: int = DEFAULT_PER_VISITOR, global_cap: int = DEFAULT_GLOBAL, on_event=None):
         self.per_visitor = per_visitor
+        self.on_event = on_event                          # optional callback(name, visitor), e.g. GoatCounter
         self.global_cap = global_cap
         self._lock = threading.Lock()
         self._day = date.today()
@@ -62,6 +63,11 @@ class UsageTracker:
             self._events[day][name] += 1
             if visitor:
                 self._visitors[day].add(visitor)
+        if self.on_event:
+            try:
+                self.on_event(name, visitor)
+            except Exception:
+                pass
 
     def stats(self, days: int = 14) -> list:
         with self._lock:

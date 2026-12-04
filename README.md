@@ -19,19 +19,26 @@ branded PDF, a formatted Excel workbook or a clean CSV.
 
 | Area | What you get |
 |---|---|
-| **Import** | CSV (any encoding or delimiter), Excel with a sheet picker, public Google Sheets links. Title lines above the real header are skipped automatically. Five sample datasets to try in one click. |
+| **Import** | CSV (any encoding or delimiter), Excel with a sheet picker, public Google Sheets links. Title lines above the real header are skipped automatically. Eight sample datasets to try in one click (FMCG, e-commerce, marketing, finance, HR, inventory, SaaS subscriptions, restaurant till). |
 | **Cleaning** | Duplicates, dates, numbers and missing values handled; every change is listed in the *Data quality* panel. Missing numbers stay blank, never silently 0. |
 | **Overview** | KPI cards with change vs the previous *complete* period and sparklines, a written summary, Risk / Opportunity / Info finding cards, trend and top-groups charts. |
 | **Compare** | Last 30/90 days, last month vs the same month last year, year to date vs last year, or custom dates. Biggest movers, and a price / volume / mix breakdown of revenue changes. |
+| **Why did it change?** | Under every period comparison: which groups drove the change, how much each one explains, and what partly offset it. |
+| **What if** | Change price and volume (with an optional price sensitivity), override single groups, and see the new total next to today's, plus the volume needed to break even on a price cut. |
+| **Compare two versions** | Load an older or newer copy of the same file to see new, gone and changed rows by group. |
 | **Breakdowns** | Groups and segments, share of total, an 80/20 view, heatmaps, first-half vs second-half growth. |
 | **Trends** | Moving average, anomaly markers, and a forecast: linear baseline or Holt-Winters, picked by a backtest, with an uncertainty band. |
 | **Retention** | Monthly customer cohorts: who comes back, and when. |
 | **Explore** | Build any chart from your columns (bar, line, area, scatter, box; split by a category). |
 | **Ask your data** | Plain-language questions become a validated query plan that runs locally with pandas; answers come with a chart, the calculation steps and a copy button. |
 | **Budget, marketing, baskets** | Budget vs actual variance; return on ad spend and cost per conversion by channel; products bought together (lift). |
+| **Subscriptions** | From one row per subscription (start, cancel date, monthly amount): MRR over time, ARR, new vs cancelled MRR and monthly churn. |
+| **Stock and opening hours** | Weeks of stock cover per item (out, low, healthy, overstocked) when there is a stock column; a weekday × hour heatmap when dates include times. |
 | **Targets** | Set a target per period and see on-track / off-track with a run-rate projection. |
 | **Fix data** | Rename, change types, fill or drop missing values, remove columns, join a second file; every step can be undone. Shopify, Stripe, Google Ads and Meta Ads exports are recognised. |
-| **Export & share** | Branded PDF, formatted Excel (Summary, Findings, Data, Data quality), cleaned CSV, and read-only share links (summary only, never rows). |
+| **Export & share** | Branded PDF, PowerPoint slides, formatted Excel (Summary, Findings, Data, Data quality), cleaned CSV, and read-only share links (summary only, never rows). |
+| **Saved views & alerts** | Save the current dashboard (filters, mapping, fixes) as a link; set alerts such as "tell me if sales drop more than 10%"; get a free weekly email digest (see below). |
+| **Keyboard** | `Ctrl/⌘ + K` opens a command bar (jump to a tab, switch language, start over), `Alt + 1…9` switches tabs, `/` focuses the question box, `?` lists the shortcuts. |
 | **Everywhere** | English and Albanian, light and dark mode, works on phones. |
 
 ## Free by design
@@ -44,7 +51,10 @@ Everything runs on free services:
   the AI pauses until tomorrow; everything else keeps working. The written summary and
   all findings are computed without AI, so they cost nothing.
 - **No paid analytics:** anonymous usage counts are kept in memory and shown only to the
-  owner (`?admin=<ADMIN_TOKEN>`).
+  owner (`?admin=<ADMIN_TOKEN>`). Optionally, the same anonymous events can go to
+  [GoatCounter](https://www.goatcounter.com) (free, no cookies): set `GOATCOUNTER_CODE` and
+  `GOATCOUNTER_TOKEN` in the app secrets, and put your code in the `goatcounter` meta tag of
+  `docs/index.html` to count website visits too.
 - **Feedback:** a link to GitHub issues, or any free form via `FEEDBACK_URL`.
 - **Share links:** stored as unlisted GitHub Gists (free) with a token that only has the `gist` scope (`GIST_TOKEN`).
 - **Error reports:** Sentry's free tier (`SENTRY_DSN`), with messages and data stripped before sending.
@@ -65,7 +75,8 @@ Limits: files up to 25 MB and 500,000 rows.
   a JSON query plan that is checked against the real columns and executed by the app's
   own pandas code. Answers are stripped of links and images.
 - Visitors are counted by a salted one-way hash, never by name or raw IP address. No
-  tracking cookies.
+  tracking cookies. If GoatCounter is switched on, only the event name (for example
+  `export_pdf`) and that hash are sent: no IP address, file names or data.
 - Saved column mappings contain column names and choices only, never data.
 - Google Sheets import only accepts `docs.google.com` links.
 
@@ -119,8 +130,9 @@ core/                   loading, cleaning, detection, metrics, insights, anomali
 ai/                     query_plan (validated JSON plans run with pandas), groq_client
 ui/                     theme (light/dark tokens, chart templates, CSS), components, charts,
                         views (compare, explore, retention), i18n (English + Albanian)
-reports/                pdf (fpdf2 + matplotlib, DejaVu font), excel (xlsxwriter)
-data/samples/           demo datasets (FMCG, e-commerce, marketing, finance, HR)
+reports/                pdf (fpdf2 + matplotlib, DejaVu font), slides (python-pptx), excel (xlsxwriter)
+data/samples/           demo datasets (FMCG, e-commerce, marketing, finance, HR, inventory,
+                        SaaS subscriptions, restaurant till)
 tests/                  pytest suite + fixtures
 ```
 
@@ -134,7 +146,7 @@ recommend action, and make that free for anyone.
 ## Stack
 
 Python, Streamlit, pandas, NumPy, Plotly, statsmodels, Groq API, fpdf2, matplotlib,
-XlsxWriter.
+XlsxWriter, python-pptx.
 
 ## Weekly email digest
 

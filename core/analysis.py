@@ -13,6 +13,7 @@ import pandas as pd
 from core.anomalies import MIN_POINTS, detect_anomalies
 from core.insights import (Labels, anomaly_insights, category_growth_table, category_totals, fmt_num,
                            generate_insights)
+from core.operations import looks_like_stock
 from core.metrics import (GRANULARITIES, PeriodComparison, PeriodSeries, aggregate_periods,
                           period_label, period_over_period)
 
@@ -109,6 +110,19 @@ def _distinct_per_period(df, date_col, col, granularity) -> PeriodSeries | None:
     return ps
 
 
+def _latest_per_period(df, date_col, col, granularity) -> PeriodSeries | None:
+    """Level at the last date of each period (for snapshot columns such as stock on hand)."""
+    data = df.dropna(subset=[date_col])
+    if data.empty:
+        return None
+    ps = aggregate_periods(data, date_col, None, granularity)
+    per_date = data.groupby(date_col)[col].sum()
+    last = per_date.groupby(per_date.index.to_period(GRANULARITIES[granularity])).last()
+    last.index = last.index.start_time
+    ps.values = last.reindex(ps.values.index).ffill().astype(float)
+    return ps
+
+
 def build_kpis(df, cfg: ColumnConfig, granularity: str, ps_metric: PeriodSeries | None) -> list:
     lb = cfg.labels()
     has_time = bool(cfg.date_col)
@@ -118,7 +132,13 @@ def build_kpis(df, cfg: ColumnConfig, granularity: str, ps_metric: PeriodSeries 
         delta, spark = _delta(ps_metric)
         kpis.append(KPI("metric", f"{'Total' if cfg.agg == 'sum' else 'Average'} {lb.metric.lower()}",
                         value, fmt_num(value), delta, spark=spark))
-    if cfg.secondary_col:
+    if cfg.secondary_col and has_time and looks_like_stock(cfg.secondary_col):
+        # stock is a snapshot: adding up weekly counts means nothing, the latest level does
+        ps = _latest_per_period(df, cfg.date_col, cfg.secondary_col, granularity)
+        value = float(ps.values.iloc[-1]) if ps is not None and len(ps.values) else float("nan")
+        delta, spark = _delta(ps)
+        kpis.append(KPI("secondary_latest", f"{lb.secondary} (latest)", value, fmt_num(value), delta, spark=spark))
+    elif cfg.secondary_col:
         value = df[cfg.secondary_col].sum()
         ps = aggregate_periods(df, cfg.date_col, cfg.secondary_col, granularity) if has_time else None
         delta, spark = _delta(ps)

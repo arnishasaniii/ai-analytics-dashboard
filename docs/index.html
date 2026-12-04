@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Cookie-free visitor counts: put your GoatCounter code here (e.g. "tessera"); empty = off -->
+<meta name="goatcounter" content="">
 <title>TesseraAnalysis · Free data analysis for spreadsheets</title>
 <meta name="description" content="Free online data analysis: upload a CSV, Excel file or Google Sheet and get a dashboard, written findings, forecasts and plain-language answers in seconds. No sign-up. English and Albanian.">
 <meta name="keywords" content="free data analysis, excel dashboard, csv analysis, google sheets dashboard, analizë të dhënash falas, panel excel, Kosovo, Albania">
@@ -107,5 +109,15 @@ footer a { color:var(--accent-strong); }
   <footer>TesseraAnalysis is free and open source. Your data is processed in memory for your session only. ·
     <a href="https://github.com/arnishasaniii/ai-analytics-dashboard">GitHub</a></footer>
 </div>
+<script>
+(function () {
+  var code = (document.querySelector('meta[name="goatcounter"]') || {}).content || "";
+  if (!/^[a-z0-9-]{2,50}$/.test(code)) return;
+  var s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + code + ".goatcounter.com/count");
+  document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>

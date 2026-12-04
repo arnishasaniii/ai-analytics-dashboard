@@ -1,0 +1,1667 @@
+Customer ID,Plan,MRR (€),Start Date,Cancel Date,Country,Acquisition Channel,Status
+CUS-10001,Team,99,2024-01-24,2025-12-08,North Macedonia,Referral,Canceled
+CUS-10002,Business,299,2024-01-27,,Germany,Paid search,Active
+CUS-10003,Starter,29,2024-01-06,2024-11-19,Albania,Organic,Canceled
+CUS-10004,Team,99,2024-01-29,2024-02-29,North Macedonia,Referral,Canceled
+CUS-10005,Team,99,2024-01-03,2025-02-16,North Macedonia,Paid search,Canceled
+CUS-10006,Team,99,2024-01-11,2024-06-11,Germany,Referral,Canceled
+CUS-10007,Starter,29,2024-01-31,2024-12-03,Germany,Organic,Canceled
+CUS-10008,Starter,29,2024-01-04,,Albania,Referral,Active
+CUS-10009,Starter,29,2024-01-28,2025-03-09,Switzerland,Referral,Canceled
+CUS-10010,Starter,29,2024-01-17,,Kosovo,Partners,Active
+CUS-10011,Starter,29,2024-01-27,2026-02-08,North Macedonia,Referral,Canceled
+CUS-10012,Starter,29,2024-01-06,2026-03-24,Kosovo,Paid search,Canceled
+CUS-10013,Team,99,2024-01-28,2024-06-16,North Macedonia,Partners,Canceled
+CUS-10014,Starter,29,2024-01-22,2024-08-22,Kosovo,Organic,Canceled
+CUS-10015,Starter,29,2024-01-21,2024-06-05,Germany,Partners,Canceled
+CUS-10016,Starter,29,2024-01-23,,Switzerland,Organic,Active
+CUS-10017,Team,99,2024-01-01,2024-04-06,Albania,Organic,Canceled
+CUS-10018,Starter,29,2024-01-02,2026-03-09,Germany,Organic,Canceled
+CUS-10019,Team,99,2024-01-05,,Germany,Organic,Active
+CUS-10020,Team,99,2024-01-20,,Kosovo,Paid search,Active
+CUS-10021,Business,299,2024-01-15,,Kosovo,Referral,Active
+CUS-10022,Team,99,2024-01-16,2025-08-19,Germany,Partners,Canceled
+CUS-10023,Business,299,2024-01-20,2025-05-25,Germany,Organic,Canceled
+CUS-10024,Starter,29,2024-01-06,2025-05-09,Germany,Referral,Canceled
+CUS-10025,Starter,29,2024-01-10,,Albania,Organic,Active
+CUS-10026,Starter,29,2024-01-30,2025-03-09,North Macedonia,Organic,Canceled
+CUS-10027,Starter,29,2024-02-03,2024-05-06,Kosovo,Referral,Canceled
+CUS-10028,Business,299,2024-02-14,,Kosovo,Organic,Active
+CUS-10029,Starter,29,2024-02-19,2024-04-02,Albania,Organic,Canceled
+CUS-10030,Starter,29,2024-02-13,2025-05-31,Kosovo,Paid search,Canceled
+CUS-10031,Team,99,2024-02-26,2024-04-13,Germany,Organic,Canceled
+CUS-10032,Team,99,2024-02-19,2025-04-07,Kosovo,Organic,Canceled
+CUS-10033,Starter,29,2024-02-03,2024-07-07,Kosovo,Paid search,Canceled
+CUS-10034,Starter,29,2024-02-16,2024-04-18,Kosovo,Referral,Canceled
+CUS-10035,Starter,29,2024-02-26,2025-12-02,Kosovo,Paid search,Canceled
+CUS-10036,Starter,29,2024-02-11,,Germany,Organic,Active
+CUS-10037,Team,99,2024-02-03,2024-06-18,Albania,Referral,Canceled
+CUS-10038,Starter,29,2024-02-05,,Kosovo,Organic,Active
+CUS-10039,Team,99,2024-02-11,,Switzerland,Organic,Active
+CUS-10040,Starter,29,2024-02-20,2024-07-25,Kosovo,Paid search,Canceled
+CUS-10041,Starter,29,2024-02-11,2025-11-22,Kosovo,Organic,Canceled
+CUS-10042,Starter,29,2024-02-29,2024-08-13,Albania,Organic,Canceled
+CUS-10043,Starter,29,2024-02-08,2025-08-12,North Macedonia,Organic,Canceled
+CUS-10044,Business,299,2024-02-04,,Kosovo,Paid search,Active
+CUS-10045,Team,99,2024-02-14,2026-07-14,Kosovo,Organic,Canceled
+CUS-10046,Starter,29,2024-02-01,2025-08-17,Kosovo,Paid search,Canceled
+CUS-10047,Starter,29,2024-02-27,2024-07-06,Kosovo,Paid search,Canceled
+CUS-10048,Starter,29,2024-02-20,2024-06-28,Switzerland,Paid search,Canceled
+CUS-10049,Team,99,2024-02-05,,Kosovo,Paid search,Active
+CUS-10050,Starter,29,2024-02-28,2025-10-04,Kosovo,Paid search,Canceled
+CUS-10051,Starter,29,2024-02-04,2025-11-21,Germany,Partners,Canceled
+CUS-10052,Starter,29,2024-02-28,2025-03-10,North Macedonia,Organic,Canceled
+CUS-10053,Business,299,2024-02-17,,Kosovo,Paid search,Active
+CUS-10054,Starter,29,2024-03-04,2024-06-17,North Macedonia,Referral,Canceled
+CUS-10055,Team,99,2024-03-25,,North Macedonia,Referral,Active
+CUS-10056,Team,99,2024-03-04,2026-05-13,Albania,Partners,Canceled
+CUS-10057,Team,99,2024-03-28,2024-11-02,Albania,Organic,Canceled
+CUS-10058,Starter,29,2024-03-27,,North Macedonia,Referral,Active
+CUS-10059,Team,99,2024-03-02,,Albania,Organic,Active
+CUS-10060,Starter,29,2024-03-21,2025-10-07,Albania,Paid search,Canceled
+CUS-10061,Starter,29,2024-03-06,2024-07-08,Albania,Paid search,Canceled
+CUS-10062,Starter,29,2024-03-18,,Germany,Paid search,Active
+CUS-10063,Team,99,2024-03-03,,Kosovo,Paid search,Active
+CUS-10064,Team,99,2024-03-19,,Switzerland,Paid search,Active
+CUS-10065,Team,99,2024-03-22,2024-06-26,Germany,Organic,Canceled
+CUS-10066,Team,99,2024-03-13,,Germany,Referral,Active
+CUS-10067,Starter,29,2024-03-02,2024-09-15,Albania,Referral,Canceled
+CUS-10068,Starter,29,2024-03-30,2024-11-06,Kosovo,Organic,Canceled
+CUS-10069,Team,99,2024-03-22,,Germany,Partners,Active
+CUS-10070,Starter,29,2024-03-18,2025-04-20,Albania,Organic,Canceled
+CUS-10071,Team,99,2024-03-21,2025-07-02,North Macedonia,Paid search,Canceled
+CUS-10072,Starter,29,2024-03-15,2024-07-16,Germany,Organic,Canceled
+CUS-10073,Team,99,2024-03-26,2026-05-28,Germany,Organic,Canceled
+CUS-10074,Starter,29,2024-03-03,,North Macedonia,Organic,Active
+CUS-10075,Team,99,2024-03-17,,Kosovo,Referral,Active
+CUS-10076,Business,299,2024-03-27,2024-06-06,North Macedonia,Organic,Canceled
+CUS-10077,Starter,29,2024-03-23,,Germany,Paid search,Active
+CUS-10078,Starter,29,2024-03-12,2024-11-12,Albania,Paid search,Canceled
+CUS-10079,Starter,29,2024-03-12,2024-05-17,Germany,Organic,Canceled
+CUS-10080,Starter,29,2024-03-09,2025-04-22,Albania,Paid search,Canceled
+CUS-10081,Business,299,2024-03-24,,Germany,Organic,Active
+CUS-10082,Starter,29,2024-03-11,2025-05-11,Kosovo,Organic,Canceled
+CUS-10083,Team,99,2024-03-24,,Germany,Referral,Active
+CUS-10084,Starter,29,2024-03-05,,Kosovo,Partners,Active
+CUS-10085,Team,99,2024-03-30,2024-06-08,Kosovo,Paid search,Canceled
+CUS-10086,Team,99,2024-03-15,,Switzerland,Organic,Active
+CUS-10087,Business,299,2024-03-16,,Germany,Paid search,Active
+CUS-10088,Starter,29,2024-04-07,,Kosovo,Referral,Active
+CUS-10089,Team,99,2024-04-29,2026-05-17,Albania,Paid search,Canceled
+CUS-10090,Starter,29,2024-04-07,2024-12-16,Kosovo,Paid search,Canceled
+CUS-10091,Starter,29,2024-04-07,2025-01-15,Albania,Paid search,Canceled
+CUS-10092,Starter,29,2024-04-05,,Kosovo,Paid search,Active
+CUS-10093,Starter,29,2024-04-17,2025-08-20,Albania,Organic,Canceled
+CUS-10094,Team,99,2024-04-21,,Germany,Paid search,Active
+CUS-10095,Starter,29,2024-04-29,,Albania,Paid search,Active
+CUS-10096,Starter,29,2024-04-09,,Kosovo,Referral,Active
+CUS-10097,Starter,29,2024-04-12,,Kosovo,Paid search,Active
+CUS-10098,Starter,29,2024-04-10,,Kosovo,Partners,Active
+CUS-10099,Starter,29,2024-04-07,2025-01-16,Kosovo,Partners,Canceled
+CUS-10100,Team,99,2024-04-29,,Albania,Organic,Active
+CUS-10101,Team,99,2024-04-19,,Albania,Referral,Active
+CUS-10102,Starter,29,2024-04-25,,Albania,Organic,Active
+CUS-10103,Team,99,2024-04-29,,North Macedonia,Referral,Active
+CUS-10104,Starter,29,2024-04-11,2024-06-24,Germany,Referral,Canceled
+CUS-10105,Starter,29,2024-04-03,2026-03-10,Germany,Paid search,Canceled
+CUS-10106,Starter,29,2024-04-15,2026-04-25,Albania,Organic,Canceled
+CUS-10107,Starter,29,2024-04-15,,Switzerland,Organic,Active
+CUS-10108,Starter,29,2024-04-06,2026-02-18,North Macedonia,Partners,Canceled
+CUS-10109,Starter,29,2024-04-18,2025-08-28,Germany,Organic,Canceled
+CUS-10110,Team,99,2024-04-17,,Albania,Paid search,Active
+CUS-10111,Starter,29,2024-04-05,2024-09-10,Albania,Partners,Canceled
+CUS-10112,Starter,29,2024-04-21,2024-11-05,Germany,Organic,Canceled
+CUS-10113,Team,99,2024-04-07,2024-08-21,Albania,Organic,Canceled
+CUS-10114,Starter,29,2024-04-29,2024-07-01,Kosovo,Paid search,Canceled
+CUS-10115,Team,99,2024-04-01,2025-02-09,Kosovo,Referral,Canceled
+CUS-10116,Starter,29,2024-04-28,2024-11-30,Germany,Organic,Canceled
+CUS-10117,Starter,29,2024-04-15,2025-02-01,North Macedonia,Paid search,Canceled
+CUS-10118,Team,99,2024-05-14,2025-12-26,Kosovo,Partners,Canceled
+CUS-10119,Starter,29,2024-05-26,2026-02-12,Kosovo,Referral,Canceled
+CUS-10120,Business,299,2024-05-22,,Germany,Paid search,Active
+CUS-10121,Starter,29,2024-05-25,2025-06-13,North Macedonia,Organic,Canceled
+CUS-10122,Starter,29,2024-05-21,,Albania,Organic,Active
+CUS-10123,Starter,29,2024-05-26,2025-04-09,Albania,Organic,Canceled
+CUS-10124,Starter,29,2024-05-24,,Albania,Partners,Active
+CUS-10125,Team,99,2024-05-23,2024-10-30,Albania,Organic,Canceled
+CUS-10126,Starter,29,2024-05-02,,North Macedonia,Referral,Active
+CUS-10127,Starter,29,2024-05-12,2025-03-26,Albania,Partners,Canceled
+CUS-10128,Starter,29,2024-05-02,,North Macedonia,Referral,Active
+CUS-10129,Business,299,2024-05-02,,North Macedonia,Partners,Active
+CUS-10130,Team,99,2024-05-24,2026-03-05,Kosovo,Partners,Canceled
+CUS-10131,Starter,29,2024-05-05,,Kosovo,Referral,Active
+CUS-10132,Starter,29,2024-05-10,2024-12-12,Albania,Paid search,Canceled
+CUS-10133,Starter,29,2024-05-02,2025-06-04,Albania,Partners,Canceled
+CUS-10134,Business,299,2024-05-18,,Germany,Referral,Active
+CUS-10135,Starter,29,2024-05-09,2024-08-28,North Macedonia,Referral,Canceled
+CUS-10136,Starter,29,2024-05-17,2024-12-19,Kosovo,Organic,Canceled
+CUS-10137,Starter,29,2024-05-29,2024-10-05,North Macedonia,Organic,Canceled
+CUS-10138,Starter,29,2024-05-26,2025-11-01,Germany,Referral,Canceled
+CUS-10139,Starter,29,2024-05-25,2024-10-08,Albania,Organic,Canceled
+CUS-10140,Team,99,2024-05-14,,Kosovo,Organic,Active
+CUS-10141,Starter,29,2024-05-18,2024-07-03,Kosovo,Partners,Canceled
+CUS-10142,Team,99,2024-05-19,2026-05-25,Kosovo,Paid search,Canceled
+CUS-10143,Team,99,2024-05-25,2024-09-09,Albania,Referral,Canceled
+CUS-10144,Team,99,2024-05-15,,Germany,Organic,Active
+CUS-10145,Starter,29,2024-05-28,2025-03-17,Albania,Organic,Canceled
+CUS-10146,Starter,29,2024-05-21,,North Macedonia,Organic,Active
+CUS-10147,Team,99,2024-05-16,2024-07-05,Germany,Organic,Canceled
+CUS-10148,Starter,29,2024-05-15,,North Macedonia,Referral,Active
+CUS-10149,Team,99,2024-05-03,,Germany,Referral,Active
+CUS-10150,Starter,29,2024-05-04,,Germany,Paid search,Active
+CUS-10151,Starter,29,2024-05-11,2025-09-29,Albania,Partners,Canceled
+CUS-10152,Starter,29,2024-05-24,,Germany,Partners,Active
+CUS-10153,Starter,29,2024-05-12,,Switzerland,Paid search,Active
+CUS-10154,Starter,29,2024-05-30,2025-10-13,Albania,Paid search,Canceled
+CUS-10155,Team,99,2024-05-10,2026-04-15,North Macedonia,Partners,Canceled
+CUS-10156,Starter,29,2024-05-21,2026-04-01,Kosovo,Referral,Canceled
+CUS-10157,Starter,29,2024-05-02,2026-02-14,Germany,Organic,Canceled
+CUS-10158,Team,99,2024-05-25,,Kosovo,Paid search,Active
+CUS-10159,Starter,29,2024-05-07,2025-10-16,Germany,Organic,Canceled
+CUS-10160,Team,99,2024-05-30,2025-02-11,Kosovo,Organic,Canceled
+CUS-10161,Team,99,2024-05-18,,North Macedonia,Partners,Active
+CUS-10162,Starter,29,2024-05-19,2025-08-25,Kosovo,Paid search,Canceled
+CUS-10163,Starter,29,2024-05-15,2024-06-30,Kosovo,Paid search,Canceled
+CUS-10164,Team,99,2024-05-12,2026-05-28,Albania,Referral,Canceled
+CUS-10165,Starter,29,2024-05-27,2024-09-28,Albania,Partners,Canceled
+CUS-10166,Starter,29,2024-05-23,,Germany,Organic,Active
+CUS-10167,Starter,29,2024-05-24,2025-07-13,Kosovo,Referral,Canceled
+CUS-10168,Team,99,2024-05-07,2026-07-08,North Macedonia,Paid search,Canceled
+CUS-10169,Team,99,2024-05-21,2024-12-08,Kosovo,Paid search,Canceled
+CUS-10170,Starter,29,2024-05-14,,Germany,Partners,Active
+CUS-10171,Team,99,2024-05-10,2025-06-26,Albania,Referral,Canceled
+CUS-10172,Starter,29,2024-05-15,2024-12-19,Germany,Organic,Canceled
+CUS-10173,Business,299,2024-06-28,,Albania,Organic,Active
+CUS-10174,Starter,29,2024-06-09,,Albania,Organic,Active
+CUS-10175,Team,99,2024-06-21,2025-03-06,North Macedonia,Paid search,Canceled
+CUS-10176,Starter,29,2024-06-29,2025-06-01,Germany,Organic,Canceled
+CUS-10177,Starter,29,2024-06-30,,Albania,Paid search,Active
+CUS-10178,Team,99,2024-06-05,2026-02-13,Albania,Organic,Canceled
+CUS-10179,Team,99,2024-06-03,2024-10-18,Germany,Organic,Canceled
+CUS-10180,Team,99,2024-06-09,2025-07-26,Germany,Referral,Canceled
+CUS-10181,Starter,29,2024-06-16,,Switzerland,Organic,Active
+CUS-10182,Team,99,2024-06-04,2025-01-08,Germany,Paid search,Canceled
+CUS-10183,Starter,29,2024-06-07,2024-11-24,Switzerland,Partners,Canceled
+CUS-10184,Starter,29,2024-06-26,2024-11-02,Germany,Organic,Canceled
+CUS-10185,Starter,29,2024-06-10,2025-07-19,North Macedonia,Organic,Canceled
+CUS-10186,Starter,29,2024-06-11,2024-07-18,Germany,Paid search,Canceled
+CUS-10187,Starter,29,2024-06-22,2025-05-30,Kosovo,Paid search,Canceled
+CUS-10188,Starter,29,2024-06-23,,North Macedonia,Paid search,Active
+CUS-10189,Team,99,2024-06-29,2025-01-05,North Macedonia,Organic,Canceled
+CUS-10190,Starter,29,2024-06-03,2026-03-22,Albania,Organic,Canceled
+CUS-10191,Team,99,2024-06-22,2026-09-29,Kosovo,Organic,Canceled
+CUS-10192,Team,99,2024-06-10,,Switzerland,Paid search,Active
+CUS-10193,Starter,29,2024-06-13,2024-12-01,Kosovo,Organic,Canceled
+CUS-10194,Team,99,2024-06-24,2025-11-24,Switzerland,Paid search,Canceled
+CUS-10195,Starter,29,2024-06-04,2024-07-16,North Macedonia,Organic,Canceled
+CUS-10196,Starter,29,2024-06-09,2024-07-20,Germany,Organic,Canceled
+CUS-10197,Starter,29,2024-06-13,,North Macedonia,Paid search,Active
+CUS-10198,Starter,29,2024-06-08,2024-10-22,Kosovo,Paid search,Canceled
+CUS-10199,Starter,29,2024-06-26,2025-11-09,Kosovo,Referral,Canceled
+CUS-10200,Starter,29,2024-06-16,,Kosovo,Paid search,Active
+CUS-10201,Starter,29,2024-06-07,2025-02-13,Albania,Paid search,Canceled
+CUS-10202,Starter,29,2024-06-03,2025-11-12,Kosovo,Paid search,Canceled
+CUS-10203,Business,299,2024-06-12,,Switzerland,Organic,Active
+CUS-10204,Starter,29,2024-06-07,,Albania,Partners,Active
+CUS-10205,Starter,29,2024-07-11,2025-10-12,North Macedonia,Organic,Canceled
+CUS-10206,Starter,29,2024-07-15,2025-08-01,Kosovo,Organic,Canceled
+CUS-10207,Starter,29,2024-07-24,,Germany,Paid search,Active
+CUS-10208,Team,99,2024-07-23,2025-04-24,Germany,Organic,Canceled
+CUS-10209,Starter,29,2024-07-14,,Albania,Referral,Active
+CUS-10210,Team,99,2024-07-02,2026-03-07,Kosovo,Organic,Canceled
+CUS-10211,Starter,29,2024-07-28,,Germany,Organic,Active
+CUS-10212,Starter,29,2024-07-07,2024-08-10,North Macedonia,Paid search,Canceled
+CUS-10213,Starter,29,2024-07-16,2025-12-31,Albania,Organic,Canceled
+CUS-10214,Starter,29,2024-07-17,2025-04-18,North Macedonia,Partners,Canceled
+CUS-10215,Starter,29,2024-07-09,,North Macedonia,Organic,Active
+CUS-10216,Team,99,2024-07-25,,Germany,Paid search,Active
+CUS-10217,Team,99,2024-07-27,,Albania,Organic,Active
+CUS-10218,Team,99,2024-07-25,,Kosovo,Referral,Active
+CUS-10219,Starter,29,2024-07-30,,Germany,Partners,Active
+CUS-10220,Starter,29,2024-07-18,,Albania,Paid search,Active
+CUS-10221,Starter,29,2024-07-29,2026-05-11,North Macedonia,Organic,Canceled
+CUS-10222,Starter,29,2024-07-29,2024-11-12,Kosovo,Partners,Canceled
+CUS-10223,Starter,29,2024-07-20,2026-09-26,North Macedonia,Referral,Canceled
+CUS-10224,Team,99,2024-07-05,,Germany,Paid search,Active
+CUS-10225,Business,299,2024-07-25,,Albania,Paid search,Active
+CUS-10226,Starter,29,2024-07-11,2025-06-27,North Macedonia,Referral,Canceled
+CUS-10227,Team,99,2024-07-15,2025-12-18,Germany,Organic,Canceled
+CUS-10228,Starter,29,2024-07-22,,Kosovo,Organic,Active
+CUS-10229,Starter,29,2024-07-22,2025-06-10,Kosovo,Referral,Canceled
+CUS-10230,Starter,29,2024-07-28,2024-12-03,Albania,Partners,Canceled
+CUS-10231,Team,99,2024-07-18,,Switzerland,Organic,Active
+CUS-10232,Starter,29,2024-07-18,2025-05-21,Kosovo,Paid search,Canceled
+CUS-10233,Starter,29,2024-07-30,,Kosovo,Organic,Active
+CUS-10234,Team,99,2024-07-06,,Germany,Referral,Active
+CUS-10235,Team,99,2024-07-19,2025-02-26,Germany,Organic,Canceled
+CUS-10236,Starter,29,2024-07-23,,Kosovo,Paid search,Active
+CUS-10237,Starter,29,2024-07-10,2024-10-16,Kosovo,Organic,Canceled
+CUS-10238,Starter,29,2024-07-07,2025-03-18,Albania,Paid search,Canceled
+CUS-10239,Starter,29,2024-07-15,2024-09-24,Germany,Paid search,Canceled
+CUS-10240,Starter,29,2024-07-20,2024-08-27,Kosovo,Organic,Canceled
+CUS-10241,Starter,29,2024-07-21,2025-07-01,Kosovo,Organic,Canceled
+CUS-10242,Starter,29,2024-07-06,2026-08-16,Kosovo,Organic,Canceled
+CUS-10243,Starter,29,2024-08-18,2026-04-21,North Macedonia,Organic,Canceled
+CUS-10244,Team,99,2024-08-05,,Kosovo,Organic,Active
+CUS-10245,Starter,29,2024-08-17,2025-05-03,Kosovo,Organic,Canceled
+CUS-10246,Team,99,2024-08-17,,Germany,Organic,Active
+CUS-10247,Team,99,2024-08-22,,Germany,Paid search,Active
+CUS-10248,Starter,29,2024-08-19,2025-01-20,Kosovo,Paid search,Canceled
+CUS-10249,Starter,29,2024-08-26,2025-08-08,Kosovo,Partners,Canceled
+CUS-10250,Starter,29,2024-08-01,,Switzerland,Paid search,Active
+CUS-10251,Team,99,2024-08-14,,North Macedonia,Paid search,Active
+CUS-10252,Starter,29,2024-08-09,2024-12-17,Albania,Organic,Canceled
+CUS-10253,Starter,29,2024-08-31,2024-10-01,Germany,Organic,Canceled
+CUS-10254,Starter,29,2024-08-06,,Germany,Organic,Active
+CUS-10255,Team,99,2024-08-08,2025-12-19,Albania,Partners,Canceled
+CUS-10256,Starter,29,2024-08-01,2024-10-02,North Macedonia,Partners,Canceled
+CUS-10257,Starter,29,2024-08-27,2025-10-27,Kosovo,Organic,Canceled
+CUS-10258,Team,99,2024-08-16,,Kosovo,Paid search,Active
+CUS-10259,Starter,29,2024-08-28,2025-06-09,Kosovo,Organic,Canceled
+CUS-10260,Starter,29,2024-08-17,2024-12-23,Kosovo,Referral,Canceled
+CUS-10261,Business,299,2024-08-29,,Kosovo,Paid search,Active
+CUS-10262,Starter,29,2024-08-02,2025-08-11,North Macedonia,Paid search,Canceled
+CUS-10263,Team,99,2024-08-07,,Switzerland,Referral,Active
+CUS-10264,Team,99,2024-08-08,2026-09-20,Albania,Organic,Canceled
+CUS-10265,Business,299,2024-08-05,,Albania,Organic,Active
+CUS-10266,Starter,29,2024-08-05,,Germany,Organic,Active
+CUS-10267,Starter,29,2024-08-30,2025-12-07,Germany,Organic,Canceled
+CUS-10268,Starter,29,2024-08-21,2024-09-22,Switzerland,Organic,Canceled
+CUS-10269,Starter,29,2024-08-26,2024-10-29,North Macedonia,Organic,Canceled
+CUS-10270,Team,99,2024-08-26,,Germany,Partners,Active
+CUS-10271,Starter,29,2024-08-27,2026-05-12,Kosovo,Referral,Canceled
+CUS-10272,Starter,29,2024-08-12,,North Macedonia,Referral,Active
+CUS-10273,Team,99,2024-08-08,,Albania,Paid search,Active
+CUS-10274,Starter,29,2024-08-07,2025-02-22,Kosovo,Partners,Canceled
+CUS-10275,Team,99,2024-08-11,2025-02-25,Kosovo,Organic,Canceled
+CUS-10276,Starter,29,2024-08-25,,Albania,Partners,Active
+CUS-10277,Team,99,2024-08-05,2026-08-07,Kosovo,Paid search,Canceled
+CUS-10278,Starter,29,2024-08-13,2024-12-29,Albania,Paid search,Canceled
+CUS-10279,Starter,29,2024-08-06,2024-10-06,Kosovo,Organic,Canceled
+CUS-10280,Team,99,2024-08-17,,Albania,Referral,Active
+CUS-10281,Starter,29,2024-09-07,2024-12-23,Albania,Paid search,Canceled
+CUS-10282,Team,99,2024-09-27,,Kosovo,Paid search,Active
+CUS-10283,Starter,29,2024-09-15,2025-03-16,Germany,Organic,Canceled
+CUS-10284,Team,99,2024-09-22,2026-07-01,Kosovo,Paid search,Canceled
+CUS-10285,Starter,29,2024-09-03,,Switzerland,Organic,Active
+CUS-10286,Starter,29,2024-09-23,2025-06-05,Kosovo,Organic,Canceled
+CUS-10287,Team,99,2024-09-09,,Germany,Partners,Active
+CUS-10288,Team,99,2024-09-22,,Albania,Organic,Active
+CUS-10289,Team,99,2024-09-25,,North Macedonia,Referral,Active
+CUS-10290,Starter,29,2024-09-21,2025-01-06,Kosovo,Paid search,Canceled
+CUS-10291,Team,99,2024-09-16,,Switzerland,Partners,Active
+CUS-10292,Team,99,2024-09-05,2025-01-06,North Macedonia,Paid search,Canceled
+CUS-10293,Team,99,2024-09-24,,Kosovo,Paid search,Active
+CUS-10294,Starter,29,2024-09-15,2025-10-24,Albania,Organic,Canceled
+CUS-10295,Starter,29,2024-09-24,2024-10-31,North Macedonia,Organic,Canceled
+CUS-10296,Starter,29,2024-09-07,,Switzerland,Referral,Active
+CUS-10297,Starter,29,2024-09-10,2026-02-14,Germany,Organic,Canceled
+CUS-10298,Starter,29,2024-09-01,2025-08-13,Kosovo,Referral,Canceled
+CUS-10299,Starter,29,2024-09-30,2026-08-09,Kosovo,Organic,Canceled
+CUS-10300,Starter,29,2024-09-13,2025-04-28,Kosovo,Referral,Canceled
+CUS-10301,Starter,29,2024-09-20,,Switzerland,Organic,Active
+CUS-10302,Team,99,2024-09-25,,Kosovo,Organic,Active
+CUS-10303,Team,99,2024-09-05,2025-07-07,Albania,Partners,Canceled
+CUS-10304,Starter,29,2024-09-27,2025-08-06,Germany,Paid search,Canceled
+CUS-10305,Starter,29,2024-09-05,2024-10-20,Germany,Paid search,Canceled
+CUS-10306,Team,99,2024-09-02,,Kosovo,Paid search,Active
+CUS-10307,Team,99,2024-09-02,,Germany,Referral,Active
+CUS-10308,Team,99,2024-09-07,2024-10-23,Albania,Partners,Canceled
+CUS-10309,Starter,29,2024-09-13,2026-02-14,Albania,Partners,Canceled
+CUS-10310,Team,99,2024-09-28,2025-08-05,Kosovo,Organic,Canceled
+CUS-10311,Starter,29,2024-09-16,2025-10-16,Kosovo,Paid search,Canceled
+CUS-10312,Starter,29,2024-09-15,,Germany,Partners,Active
+CUS-10313,Team,99,2024-09-25,,Germany,Partners,Active
+CUS-10314,Starter,29,2024-09-01,,Kosovo,Partners,Active
+CUS-10315,Business,299,2024-09-10,,Germany,Organic,Active
+CUS-10316,Starter,29,2024-09-10,2024-10-18,Albania,Organic,Canceled
+CUS-10317,Starter,29,2024-09-10,,North Macedonia,Referral,Active
+CUS-10318,Starter,29,2024-09-27,2025-10-29,Albania,Partners,Canceled
+CUS-10319,Team,99,2024-09-14,,Albania,Partners,Active
+CUS-10320,Team,99,2024-09-15,2025-06-20,Albania,Paid search,Canceled
+CUS-10321,Team,99,2024-09-03,2025-08-21,Kosovo,Paid search,Canceled
+CUS-10322,Starter,29,2024-09-25,2026-04-12,Germany,Referral,Canceled
+CUS-10323,Starter,29,2024-10-05,2025-05-18,Switzerland,Partners,Canceled
+CUS-10324,Team,99,2024-10-05,,Kosovo,Partners,Active
+CUS-10325,Team,99,2024-10-11,2025-09-18,Albania,Organic,Canceled
+CUS-10326,Starter,29,2024-10-15,2025-07-27,North Macedonia,Organic,Canceled
+CUS-10327,Starter,29,2024-10-04,,Kosovo,Partners,Active
+CUS-10328,Starter,29,2024-10-17,2025-04-23,Albania,Organic,Canceled
+CUS-10329,Starter,29,2024-10-02,,Germany,Paid search,Active
+CUS-10330,Starter,29,2024-10-05,2024-12-11,Kosovo,Organic,Canceled
+CUS-10331,Business,299,2024-10-09,,Albania,Referral,Active
+CUS-10332,Team,99,2024-10-24,,Germany,Referral,Active
+CUS-10333,Team,99,2024-10-19,,North Macedonia,Organic,Active
+CUS-10334,Starter,29,2024-10-12,,Albania,Referral,Active
+CUS-10335,Starter,29,2024-10-27,,Kosovo,Partners,Active
+CUS-10336,Starter,29,2024-10-19,,Albania,Paid search,Active
+CUS-10337,Starter,29,2024-10-17,2025-05-24,Switzerland,Partners,Canceled
+CUS-10338,Team,99,2024-10-24,,Switzerland,Paid search,Active
+CUS-10339,Team,99,2024-10-05,2026-04-09,North Macedonia,Organic,Canceled
+CUS-10340,Starter,29,2024-10-05,2025-01-24,North Macedonia,Referral,Canceled
+CUS-10341,Team,99,2024-10-16,2026-08-20,Kosovo,Paid search,Canceled
+CUS-10342,Starter,29,2024-10-21,2025-12-31,Albania,Paid search,Canceled
+CUS-10343,Team,99,2024-10-31,2025-12-15,Germany,Paid search,Canceled
+CUS-10344,Business,299,2024-10-08,,Kosovo,Referral,Active
+CUS-10345,Starter,29,2024-10-31,2025-08-14,Kosovo,Referral,Canceled
+CUS-10346,Starter,29,2024-10-12,2026-01-16,Kosovo,Organic,Canceled
+CUS-10347,Starter,29,2024-10-29,,North Macedonia,Organic,Active
+CUS-10348,Starter,29,2024-10-20,2024-11-20,Germany,Referral,Canceled
+CUS-10349,Starter,29,2024-10-04,,Albania,Partners,Active
+CUS-10350,Starter,29,2024-10-17,2025-01-17,Albania,Paid search,Canceled
+CUS-10351,Starter,29,2024-10-14,2026-07-30,North Macedonia,Organic,Canceled
+CUS-10352,Business,299,2024-10-21,,Kosovo,Paid search,Active
+CUS-10353,Starter,29,2024-10-20,2026-03-11,Albania,Organic,Canceled
+CUS-10354,Starter,29,2024-10-04,2025-12-07,Kosovo,Paid search,Canceled
+CUS-10355,Starter,29,2024-10-29,2025-07-01,North Macedonia,Paid search,Canceled
+CUS-10356,Starter,29,2024-10-25,2025-12-11,North Macedonia,Organic,Canceled
+CUS-10357,Starter,29,2024-10-18,2025-08-19,Albania,Paid search,Canceled
+CUS-10358,Starter,29,2024-10-05,2025-08-16,Albania,Partners,Canceled
+CUS-10359,Team,99,2024-10-25,,Switzerland,Referral,Active
+CUS-10360,Team,99,2024-10-04,,North Macedonia,Paid search,Active
+CUS-10361,Starter,29,2024-10-02,,Albania,Paid search,Active
+CUS-10362,Starter,29,2024-10-16,,Kosovo,Paid search,Active
+CUS-10363,Starter,29,2024-10-06,2025-11-24,Switzerland,Organic,Canceled
+CUS-10364,Starter,29,2024-10-12,2025-09-12,Albania,Partners,Canceled
+CUS-10365,Team,99,2024-10-03,,Kosovo,Paid search,Active
+CUS-10366,Team,99,2024-11-26,2025-10-01,Kosovo,Partners,Canceled
+CUS-10367,Starter,29,2024-11-16,2025-07-16,Kosovo,Organic,Canceled
+CUS-10368,Team,99,2024-11-28,,Kosovo,Referral,Active
+CUS-10369,Starter,29,2024-11-28,,North Macedonia,Paid search,Active
+CUS-10370,Team,99,2024-11-17,2026-07-29,Germany,Organic,Canceled
+CUS-10371,Starter,29,2024-11-16,2025-01-03,Kosovo,Organic,Canceled
+CUS-10372,Team,99,2024-11-01,,North Macedonia,Paid search,Active
+CUS-10373,Starter,29,2024-11-30,,Switzerland,Paid search,Active
+CUS-10374,Starter,29,2024-11-28,,Kosovo,Paid search,Active
+CUS-10375,Starter,29,2024-11-24,2026-05-12,Albania,Organic,Canceled
+CUS-10376,Starter,29,2024-11-28,2026-02-02,Albania,Paid search,Canceled
+CUS-10377,Starter,29,2024-11-29,2026-05-29,Switzerland,Organic,Canceled
+CUS-10378,Starter,29,2024-11-07,2025-02-24,Switzerland,Partners,Canceled
+CUS-10379,Starter,29,2024-11-27,,Germany,Paid search,Active
+CUS-10380,Starter,29,2024-11-18,2025-04-22,Kosovo,Referral,Canceled
+CUS-10381,Starter,29,2024-11-14,2025-08-01,Kosovo,Organic,Canceled
+CUS-10382,Team,99,2024-11-02,2025-04-19,Kosovo,Paid search,Canceled
+CUS-10383,Team,99,2024-11-21,2025-04-08,Albania,Referral,Canceled
+CUS-10384,Team,99,2024-11-18,,Germany,Organic,Active
+CUS-10385,Team,99,2024-11-22,,Albania,Paid search,Active
+CUS-10386,Starter,29,2024-11-29,,Albania,Referral,Active
+CUS-10387,Starter,29,2024-11-13,2025-04-28,Germany,Paid search,Canceled
+CUS-10388,Starter,29,2024-11-10,,Kosovo,Paid search,Active
+CUS-10389,Starter,29,2024-11-18,2026-06-19,Kosovo,Organic,Canceled
+CUS-10390,Business,299,2024-11-18,,North Macedonia,Organic,Active
+CUS-10391,Starter,29,2024-11-19,,Kosovo,Organic,Active
+CUS-10392,Starter,29,2024-11-30,2026-08-12,Kosovo,Paid search,Canceled
+CUS-10393,Team,99,2024-11-01,2025-09-07,Germany,Paid search,Canceled
+CUS-10394,Team,99,2024-11-11,2026-08-15,Kosovo,Partners,Canceled
+CUS-10395,Starter,29,2024-11-27,2025-03-07,Germany,Organic,Canceled
+CUS-10396,Team,99,2024-11-03,2025-04-14,Albania,Organic,Canceled
+CUS-10397,Starter,29,2024-11-23,2026-06-07,Germany,Paid search,Canceled
+CUS-10398,Starter,29,2024-11-17,2025-03-24,North Macedonia,Partners,Canceled
+CUS-10399,Team,99,2024-11-01,,Albania,Partners,Active
+CUS-10400,Starter,29,2024-11-25,2026-01-03,Germany,Organic,Canceled
+CUS-10401,Team,99,2024-11-15,,Germany,Organic,Active
+CUS-10402,Team,99,2024-11-30,,Germany,Paid search,Active
+CUS-10403,Starter,29,2024-12-24,2026-01-25,Albania,Organic,Canceled
+CUS-10404,Starter,29,2024-12-10,,Switzerland,Organic,Active
+CUS-10405,Team,99,2024-12-13,,Kosovo,Organic,Active
+CUS-10406,Starter,29,2024-12-24,2026-08-31,North Macedonia,Organic,Canceled
+CUS-10407,Starter,29,2024-12-10,,Albania,Referral,Active
+CUS-10408,Starter,29,2024-12-21,2026-06-23,Germany,Organic,Canceled
+CUS-10409,Team,99,2024-12-30,2025-03-10,Kosovo,Organic,Canceled
+CUS-10410,Starter,29,2024-12-11,2025-02-22,Kosovo,Paid search,Canceled
+CUS-10411,Team,99,2024-12-30,2026-01-14,North Macedonia,Organic,Canceled
+CUS-10412,Starter,29,2024-12-05,,Albania,Paid search,Active
+CUS-10413,Starter,29,2024-12-19,2025-12-04,North Macedonia,Organic,Canceled
+CUS-10414,Business,299,2024-12-20,,Albania,Organic,Active
+CUS-10415,Team,99,2024-12-19,2025-10-20,North Macedonia,Partners,Canceled
+CUS-10416,Team,99,2024-12-23,,Albania,Partners,Active
+CUS-10417,Team,99,2024-12-25,,Kosovo,Paid search,Active
+CUS-10418,Starter,29,2024-12-18,,Albania,Referral,Active
+CUS-10419,Team,99,2024-12-04,2026-04-13,Albania,Organic,Canceled
+CUS-10420,Starter,29,2024-12-12,,Germany,Organic,Active
+CUS-10421,Starter,29,2024-12-07,2025-06-17,Kosovo,Paid search,Canceled
+CUS-10422,Team,99,2024-12-15,,Germany,Partners,Active
+CUS-10423,Starter,29,2024-12-11,2025-07-13,Switzerland,Paid search,Canceled
+CUS-10424,Starter,29,2024-12-22,,Kosovo,Organic,Active
+CUS-10425,Starter,29,2024-12-24,,North Macedonia,Referral,Active
+CUS-10426,Starter,29,2024-12-31,2025-04-07,Kosovo,Organic,Canceled
+CUS-10427,Starter,29,2024-12-25,,North Macedonia,Organic,Active
+CUS-10428,Team,99,2024-12-20,2025-12-03,North Macedonia,Organic,Canceled
+CUS-10429,Team,99,2024-12-03,2026-08-09,North Macedonia,Referral,Canceled
+CUS-10430,Starter,29,2024-12-15,,Albania,Referral,Active
+CUS-10431,Starter,29,2024-12-27,2026-06-09,Albania,Partners,Canceled
+CUS-10432,Starter,29,2024-12-24,,Kosovo,Organic,Active
+CUS-10433,Team,99,2024-12-02,,North Macedonia,Organic,Active
+CUS-10434,Starter,29,2024-12-07,2025-09-14,Germany,Partners,Canceled
+CUS-10435,Team,99,2024-12-02,2026-05-15,North Macedonia,Partners,Canceled
+CUS-10436,Team,99,2024-12-28,,North Macedonia,Organic,Active
+CUS-10437,Starter,29,2024-12-25,,North Macedonia,Partners,Active
+CUS-10438,Starter,29,2024-12-06,2026-01-10,Germany,Partners,Canceled
+CUS-10439,Team,99,2024-12-17,2025-04-21,Kosovo,Paid search,Canceled
+CUS-10440,Starter,29,2025-01-28,,Germany,Referral,Active
+CUS-10441,Starter,29,2025-01-08,2025-02-20,Germany,Organic,Canceled
+CUS-10442,Team,99,2025-01-15,,Kosovo,Paid search,Active
+CUS-10443,Starter,29,2025-01-11,2025-02-13,Kosovo,Organic,Canceled
+CUS-10444,Starter,29,2025-01-19,2025-06-02,Germany,Organic,Canceled
+CUS-10445,Business,299,2025-01-04,,Kosovo,Referral,Active
+CUS-10446,Starter,29,2025-01-06,,Switzerland,Referral,Active
+CUS-10447,Starter,29,2025-01-24,2025-04-08,Kosovo,Paid search,Canceled
+CUS-10448,Business,299,2025-01-22,2026-08-26,Albania,Organic,Canceled
+CUS-10449,Team,99,2025-01-27,,Kosovo,Paid search,Active
+CUS-10450,Team,99,2025-01-07,,Albania,Organic,Active
+CUS-10451,Starter,29,2025-01-26,2025-03-16,North Macedonia,Referral,Canceled
+CUS-10452,Starter,29,2025-01-29,2025-10-30,Kosovo,Organic,Canceled
+CUS-10453,Business,299,2025-01-15,2025-02-25,Germany,Partners,Canceled
+CUS-10454,Starter,29,2025-01-13,,Kosovo,Organic,Active
+CUS-10455,Starter,29,2025-01-29,,Kosovo,Referral,Active
+CUS-10456,Team,99,2025-01-01,,Germany,Referral,Active
+CUS-10457,Team,99,2025-01-07,2026-01-09,Kosovo,Organic,Canceled
+CUS-10458,Starter,29,2025-01-10,,Kosovo,Organic,Active
+CUS-10459,Starter,29,2025-01-30,2025-03-14,Switzerland,Paid search,Canceled
+CUS-10460,Starter,29,2025-01-27,,Albania,Organic,Active
+CUS-10461,Starter,29,2025-01-09,2025-02-28,Kosovo,Organic,Canceled
+CUS-10462,Starter,29,2025-01-13,,Kosovo,Paid search,Active
+CUS-10463,Starter,29,2025-01-19,,North Macedonia,Partners,Active
+CUS-10464,Business,299,2025-01-11,2025-05-27,Kosovo,Partners,Canceled
+CUS-10465,Starter,29,2025-01-19,,Switzerland,Organic,Active
+CUS-10466,Starter,29,2025-01-14,2026-05-18,Kosovo,Paid search,Canceled
+CUS-10467,Team,99,2025-01-07,,Kosovo,Paid search,Active
+CUS-10468,Business,299,2025-01-25,,Kosovo,Organic,Active
+CUS-10469,Starter,29,2025-01-27,2025-07-12,Albania,Organic,Canceled
+CUS-10470,Starter,29,2025-01-06,,North Macedonia,Organic,Active
+CUS-10471,Starter,29,2025-01-12,,Switzerland,Paid search,Active
+CUS-10472,Starter,29,2025-01-21,,Germany,Partners,Active
+CUS-10473,Starter,29,2025-01-11,,Kosovo,Organic,Active
+CUS-10474,Starter,29,2025-01-14,,Germany,Paid search,Active
+CUS-10475,Starter,29,2025-01-17,2025-07-28,Albania,Organic,Canceled
+CUS-10476,Starter,29,2025-01-30,2026-06-14,Albania,Organic,Canceled
+CUS-10477,Business,299,2025-01-11,,Albania,Partners,Active
+CUS-10478,Starter,29,2025-01-24,2025-07-29,North Macedonia,Organic,Canceled
+CUS-10479,Starter,29,2025-01-26,,Switzerland,Referral,Active
+CUS-10480,Team,99,2025-01-23,2026-05-26,Kosovo,Referral,Canceled
+CUS-10481,Starter,29,2025-01-01,2025-09-03,North Macedonia,Organic,Canceled
+CUS-10482,Team,99,2025-01-31,2025-05-18,Kosovo,Organic,Canceled
+CUS-10483,Business,299,2025-01-30,,Germany,Partners,Active
+CUS-10484,Starter,29,2025-01-01,2025-10-16,Germany,Organic,Canceled
+CUS-10485,Team,99,2025-01-07,2026-08-16,Kosovo,Organic,Canceled
+CUS-10486,Starter,29,2025-01-28,,Kosovo,Paid search,Active
+CUS-10487,Starter,29,2025-01-04,2025-10-14,Albania,Organic,Canceled
+CUS-10488,Starter,29,2025-01-01,,Kosovo,Referral,Active
+CUS-10489,Starter,29,2025-01-21,2025-10-10,Kosovo,Organic,Canceled
+CUS-10490,Starter,29,2025-01-21,,Germany,Partners,Active
+CUS-10491,Business,299,2025-01-30,2025-11-02,Albania,Paid search,Canceled
+CUS-10492,Starter,29,2025-01-26,2025-07-01,Germany,Paid search,Canceled
+CUS-10493,Team,99,2025-01-22,2025-09-01,Kosovo,Organic,Canceled
+CUS-10494,Team,99,2025-01-03,,Kosovo,Paid search,Active
+CUS-10495,Starter,29,2025-01-24,,Albania,Referral,Active
+CUS-10496,Starter,29,2025-01-14,2025-12-14,Albania,Partners,Canceled
+CUS-10497,Starter,29,2025-01-12,,Kosovo,Organic,Active
+CUS-10498,Team,99,2025-01-03,,Kosovo,Organic,Active
+CUS-10499,Team,99,2025-01-12,,Kosovo,Referral,Active
+CUS-10500,Starter,29,2025-01-19,,Germany,Organic,Active
+CUS-10501,Starter,29,2025-01-22,2025-05-09,Kosovo,Paid search,Canceled
+CUS-10502,Starter,29,2025-01-03,2026-07-19,North Macedonia,Paid search,Canceled
+CUS-10503,Business,299,2025-02-16,,Germany,Organic,Active
+CUS-10504,Starter,29,2025-02-23,,Switzerland,Organic,Active
+CUS-10505,Starter,29,2025-02-26,2025-05-11,Kosovo,Paid search,Canceled
+CUS-10506,Starter,29,2025-02-04,2025-09-10,North Macedonia,Organic,Canceled
+CUS-10507,Starter,29,2025-02-10,2025-06-21,Kosovo,Referral,Canceled
+CUS-10508,Team,99,2025-02-12,2026-02-28,Kosovo,Organic,Canceled
+CUS-10509,Team,99,2025-02-13,,North Macedonia,Paid search,Active
+CUS-10510,Business,299,2025-02-17,,Albania,Partners,Active
+CUS-10511,Team,99,2025-02-27,2026-03-01,Kosovo,Organic,Canceled
+CUS-10512,Starter,29,2025-02-10,,Germany,Organic,Active
+CUS-10513,Team,99,2025-02-06,,Switzerland,Referral,Active
+CUS-10514,Starter,29,2025-02-20,,Albania,Referral,Active
+CUS-10515,Team,99,2025-02-23,,Germany,Organic,Active
+CUS-10516,Team,99,2025-02-12,,Germany,Organic,Active
+CUS-10517,Business,299,2025-02-21,,Switzerland,Paid search,Active
+CUS-10518,Team,99,2025-02-21,,Kosovo,Organic,Active
+CUS-10519,Starter,29,2025-02-18,2025-07-18,Albania,Partners,Canceled
+CUS-10520,Starter,29,2025-02-18,2025-03-28,North Macedonia,Organic,Canceled
+CUS-10521,Starter,29,2025-02-07,,Germany,Partners,Active
+CUS-10522,Starter,29,2025-02-15,,Kosovo,Referral,Active
+CUS-10523,Business,299,2025-02-01,,North Macedonia,Paid search,Active
+CUS-10524,Team,99,2025-02-21,,Albania,Partners,Active
+CUS-10525,Team,99,2025-02-17,,Germany,Referral,Active
+CUS-10526,Starter,29,2025-02-17,,Germany,Paid search,Active
+CUS-10527,Team,99,2025-02-05,,Germany,Partners,Active
+CUS-10528,Starter,29,2025-02-07,2026-08-20,Kosovo,Organic,Canceled
+CUS-10529,Team,99,2025-02-24,2026-07-02,Albania,Organic,Canceled
+CUS-10530,Starter,29,2025-02-07,2025-09-14,Switzerland,Organic,Canceled
+CUS-10531,Team,99,2025-02-25,,Switzerland,Referral,Active
+CUS-10532,Starter,29,2025-02-20,2025-10-26,Albania,Organic,Canceled
+CUS-10533,Starter,29,2025-02-18,,Kosovo,Organic,Active
+CUS-10534,Team,99,2025-02-15,,North Macedonia,Partners,Active
+CUS-10535,Team,99,2025-02-11,2025-03-22,Kosovo,Paid search,Canceled
+CUS-10536,Starter,29,2025-02-09,2025-06-22,Germany,Organic,Canceled
+CUS-10537,Team,99,2025-02-26,,Switzerland,Paid search,Active
+CUS-10538,Starter,29,2025-02-10,2026-08-20,Germany,Referral,Canceled
+CUS-10539,Starter,29,2025-02-05,,North Macedonia,Referral,Active
+CUS-10540,Starter,29,2025-02-02,2025-05-08,Germany,Partners,Canceled
+CUS-10541,Starter,29,2025-02-12,2025-04-14,Germany,Paid search,Canceled
+CUS-10542,Team,99,2025-02-22,2025-10-22,Kosovo,Organic,Canceled
+CUS-10543,Starter,29,2025-02-01,2025-10-01,Kosovo,Organic,Canceled
+CUS-10544,Team,99,2025-02-28,2025-10-09,Germany,Organic,Canceled
+CUS-10545,Starter,29,2025-02-09,,Germany,Paid search,Active
+CUS-10546,Team,99,2025-03-27,2026-06-27,North Macedonia,Paid search,Canceled
+CUS-10547,Starter,29,2025-03-05,,Germany,Paid search,Active
+CUS-10548,Team,99,2025-03-05,,Albania,Organic,Active
+CUS-10549,Starter,29,2025-03-25,2026-06-07,Switzerland,Organic,Canceled
+CUS-10550,Business,299,2025-03-17,,Kosovo,Partners,Active
+CUS-10551,Team,99,2025-03-14,,Kosovo,Organic,Active
+CUS-10552,Starter,29,2025-03-23,2025-06-27,Kosovo,Organic,Canceled
+CUS-10553,Team,99,2025-03-11,,Kosovo,Partners,Active
+CUS-10554,Starter,29,2025-03-17,2025-08-30,Albania,Partners,Canceled
+CUS-10555,Starter,29,2025-03-16,2026-02-02,Kosovo,Organic,Canceled
+CUS-10556,Starter,29,2025-03-21,2025-10-26,Albania,Organic,Canceled
+CUS-10557,Starter,29,2025-03-10,,Germany,Paid search,Active
+CUS-10558,Team,99,2025-03-03,2025-05-11,Germany,Organic,Canceled
+CUS-10559,Starter,29,2025-03-16,,North Macedonia,Organic,Active
+CUS-10560,Starter,29,2025-03-11,,Switzerland,Organic,Active
+CUS-10561,Team,99,2025-03-12,,Albania,Organic,Active
+CUS-10562,Starter,29,2025-03-14,,Germany,Paid search,Active
+CUS-10563,Starter,29,2025-03-23,2025-10-09,North Macedonia,Paid search,Canceled
+CUS-10564,Team,99,2025-03-15,2025-04-27,Albania,Paid search,Canceled
+CUS-10565,Team,99,2025-03-04,2026-04-20,North Macedonia,Paid search,Canceled
+CUS-10566,Starter,29,2025-03-24,2025-08-07,Kosovo,Organic,Canceled
+CUS-10567,Starter,29,2025-03-27,2025-12-30,Switzerland,Partners,Canceled
+CUS-10568,Starter,29,2025-03-19,,Kosovo,Referral,Active
+CUS-10569,Team,99,2025-03-10,,Albania,Organic,Active
+CUS-10570,Starter,29,2025-03-30,2026-01-08,Kosovo,Paid search,Canceled
+CUS-10571,Starter,29,2025-03-28,2025-09-03,Germany,Referral,Canceled
+CUS-10572,Starter,29,2025-03-16,2026-01-27,Kosovo,Paid search,Canceled
+CUS-10573,Starter,29,2025-03-06,2026-08-23,Albania,Organic,Canceled
+CUS-10574,Starter,29,2025-03-03,2025-11-18,Germany,Paid search,Canceled
+CUS-10575,Starter,29,2025-03-07,2025-04-14,Albania,Organic,Canceled
+CUS-10576,Starter,29,2025-03-15,2026-04-18,Kosovo,Organic,Canceled
+CUS-10577,Starter,29,2025-03-02,2026-03-10,Albania,Referral,Canceled
+CUS-10578,Starter,29,2025-03-07,,Switzerland,Referral,Active
+CUS-10579,Team,99,2025-03-19,,Albania,Paid search,Active
+CUS-10580,Business,299,2025-03-01,,Kosovo,Referral,Active
+CUS-10581,Starter,29,2025-03-05,2025-09-19,Albania,Paid search,Canceled
+CUS-10582,Starter,29,2025-03-03,,Albania,Organic,Active
+CUS-10583,Business,299,2025-03-07,,North Macedonia,Partners,Active
+CUS-10584,Starter,29,2025-03-20,2025-12-09,Albania,Paid search,Canceled
+CUS-10585,Starter,29,2025-03-21,,North Macedonia,Paid search,Active
+CUS-10586,Team,99,2025-03-22,2025-12-11,Switzerland,Organic,Canceled
+CUS-10587,Starter,29,2025-03-31,,North Macedonia,Paid search,Active
+CUS-10588,Team,99,2025-03-05,2026-01-12,Albania,Paid search,Canceled
+CUS-10589,Team,99,2025-03-04,2026-07-09,Switzerland,Referral,Canceled
+CUS-10590,Team,99,2025-03-05,,Kosovo,Organic,Active
+CUS-10591,Team,99,2025-03-13,,Kosovo,Organic,Active
+CUS-10592,Starter,29,2025-03-01,,Albania,Organic,Active
+CUS-10593,Starter,29,2025-03-06,,Germany,Organic,Active
+CUS-10594,Starter,29,2025-03-13,,Kosovo,Paid search,Active
+CUS-10595,Starter,29,2025-03-24,2026-01-28,Kosovo,Paid search,Canceled
+CUS-10596,Team,99,2025-03-27,,Kosovo,Paid search,Active
+CUS-10597,Starter,29,2025-03-31,2026-06-18,Albania,Organic,Canceled
+CUS-10598,Starter,29,2025-04-15,2025-12-19,Albania,Organic,Canceled
+CUS-10599,Team,99,2025-04-18,,Switzerland,Paid search,Active
+CUS-10600,Team,99,2025-04-28,,Albania,Paid search,Active
+CUS-10601,Starter,29,2025-04-16,,Kosovo,Organic,Active
+CUS-10602,Starter,29,2025-04-10,2026-05-17,Kosovo,Organic,Canceled
+CUS-10603,Starter,29,2025-04-19,,Switzerland,Organic,Active
+CUS-10604,Team,99,2025-04-13,,Albania,Paid search,Active
+CUS-10605,Team,99,2025-04-11,2026-03-16,Kosovo,Referral,Canceled
+CUS-10606,Starter,29,2025-04-04,2025-05-10,Albania,Organic,Canceled
+CUS-10607,Starter,29,2025-04-21,2026-03-01,Germany,Partners,Canceled
+CUS-10608,Starter,29,2025-04-12,2026-05-23,North Macedonia,Paid search,Canceled
+CUS-10609,Business,299,2025-04-20,,Germany,Organic,Active
+CUS-10610,Starter,29,2025-04-28,2025-07-29,North Macedonia,Organic,Canceled
+CUS-10611,Team,99,2025-04-14,,Kosovo,Organic,Active
+CUS-10612,Starter,29,2025-04-11,2025-05-11,Albania,Organic,Canceled
+CUS-10613,Starter,29,2025-04-06,2026-06-13,Kosovo,Referral,Canceled
+CUS-10614,Starter,29,2025-04-19,2025-12-31,Albania,Referral,Canceled
+CUS-10615,Team,99,2025-04-30,,Switzerland,Referral,Active
+CUS-10616,Starter,29,2025-04-13,,Germany,Referral,Active
+CUS-10617,Starter,29,2025-04-18,2025-07-01,Albania,Referral,Canceled
+CUS-10618,Business,299,2025-04-12,,Kosovo,Referral,Active
+CUS-10619,Team,99,2025-04-14,2026-01-29,North Macedonia,Organic,Canceled
+CUS-10620,Starter,29,2025-04-17,2025-07-18,Albania,Organic,Canceled
+CUS-10621,Team,99,2025-04-28,2025-10-11,Albania,Organic,Canceled
+CUS-10622,Team,99,2025-04-09,,Kosovo,Partners,Active
+CUS-10623,Team,99,2025-04-30,,Kosovo,Organic,Active
+CUS-10624,Starter,29,2025-04-06,,Albania,Organic,Active
+CUS-10625,Team,99,2025-04-09,2026-01-15,Kosovo,Organic,Canceled
+CUS-10626,Starter,29,2025-04-20,2025-12-22,North Macedonia,Paid search,Canceled
+CUS-10627,Team,99,2025-04-15,,Switzerland,Organic,Active
+CUS-10628,Starter,29,2025-04-01,,Germany,Paid search,Active
+CUS-10629,Team,99,2025-04-01,,Germany,Organic,Active
+CUS-10630,Team,99,2025-04-03,,North Macedonia,Paid search,Active
+CUS-10631,Team,99,2025-04-05,,Kosovo,Organic,Active
+CUS-10632,Team,99,2025-04-20,2026-08-02,North Macedonia,Paid search,Canceled
+CUS-10633,Team,99,2025-04-05,,Germany,Paid search,Active
+CUS-10634,Starter,29,2025-04-05,,Albania,Organic,Active
+CUS-10635,Starter,29,2025-04-08,2026-02-09,Switzerland,Paid search,Canceled
+CUS-10636,Team,99,2025-04-16,,Kosovo,Referral,Active
+CUS-10637,Starter,29,2025-04-16,,Kosovo,Organic,Active
+CUS-10638,Starter,29,2025-04-06,,Albania,Partners,Active
+CUS-10639,Team,99,2025-04-29,,Germany,Organic,Active
+CUS-10640,Starter,29,2025-04-12,,Germany,Organic,Active
+CUS-10641,Business,299,2025-04-11,2026-08-26,Kosovo,Organic,Canceled
+CUS-10642,Business,299,2025-04-27,,Germany,Organic,Active
+CUS-10643,Starter,29,2025-04-26,,Germany,Organic,Active
+CUS-10644,Team,99,2025-05-31,2025-07-16,Albania,Partners,Canceled
+CUS-10645,Starter,29,2025-05-07,2025-10-21,Albania,Partners,Canceled
+CUS-10646,Starter,29,2025-05-10,,Albania,Organic,Active
+CUS-10647,Starter,29,2025-05-18,,Kosovo,Organic,Active
+CUS-10648,Team,99,2025-05-11,,North Macedonia,Paid search,Active
+CUS-10649,Starter,29,2025-05-05,,Switzerland,Referral,Active
+CUS-10650,Team,99,2025-05-24,2025-07-09,Kosovo,Referral,Canceled
+CUS-10651,Starter,29,2025-05-24,,Germany,Partners,Active
+CUS-10652,Starter,29,2025-05-14,2026-07-15,Albania,Paid search,Canceled
+CUS-10653,Starter,29,2025-05-08,2026-02-14,North Macedonia,Partners,Canceled
+CUS-10654,Starter,29,2025-05-17,2025-07-23,Albania,Paid search,Canceled
+CUS-10655,Business,299,2025-05-19,,Switzerland,Partners,Active
+CUS-10656,Starter,29,2025-05-15,,Albania,Partners,Active
+CUS-10657,Starter,29,2025-05-04,2026-05-07,Germany,Referral,Canceled
+CUS-10658,Starter,29,2025-05-05,2025-06-21,Kosovo,Paid search,Canceled
+CUS-10659,Starter,29,2025-05-16,2025-12-24,Switzerland,Organic,Canceled
+CUS-10660,Starter,29,2025-05-28,2025-09-10,North Macedonia,Referral,Canceled
+CUS-10661,Starter,29,2025-05-22,,Germany,Organic,Active
+CUS-10662,Team,99,2025-05-03,,Germany,Paid search,Active
+CUS-10663,Business,299,2025-05-20,,Kosovo,Partners,Active
+CUS-10664,Starter,29,2025-05-22,2025-12-31,Albania,Partners,Canceled
+CUS-10665,Starter,29,2025-05-18,,Kosovo,Partners,Active
+CUS-10666,Team,99,2025-05-15,,Kosovo,Organic,Active
+CUS-10667,Starter,29,2025-05-26,2026-02-12,Switzerland,Partners,Canceled
+CUS-10668,Starter,29,2025-05-14,,Kosovo,Paid search,Active
+CUS-10669,Team,99,2025-05-19,2025-09-29,Albania,Organic,Canceled
+CUS-10670,Starter,29,2025-05-08,,Germany,Paid search,Active
+CUS-10671,Business,299,2025-05-11,,Kosovo,Organic,Active
+CUS-10672,Team,99,2025-05-22,,Albania,Paid search,Active
+CUS-10673,Starter,29,2025-05-31,,Kosovo,Organic,Active
+CUS-10674,Team,99,2025-05-09,,Albania,Organic,Active
+CUS-10675,Starter,29,2025-05-22,2026-01-24,Kosovo,Referral,Canceled
+CUS-10676,Starter,29,2025-05-18,2025-07-30,North Macedonia,Organic,Canceled
+CUS-10677,Team,99,2025-05-07,,Germany,Organic,Active
+CUS-10678,Business,299,2025-05-18,,Switzerland,Organic,Active
+CUS-10679,Team,99,2025-05-29,2026-04-03,Germany,Partners,Canceled
+CUS-10680,Starter,29,2025-05-10,,Kosovo,Referral,Active
+CUS-10681,Starter,29,2025-05-19,,Germany,Organic,Active
+CUS-10682,Business,299,2025-05-19,,North Macedonia,Referral,Active
+CUS-10683,Team,99,2025-05-21,,Switzerland,Paid search,Active
+CUS-10684,Starter,29,2025-05-17,,Germany,Organic,Active
+CUS-10685,Team,99,2025-05-21,2026-06-26,Kosovo,Referral,Canceled
+CUS-10686,Starter,29,2025-05-14,,Albania,Partners,Active
+CUS-10687,Starter,29,2025-05-20,,Germany,Partners,Active
+CUS-10688,Starter,29,2025-05-01,2026-09-20,Kosovo,Organic,Canceled
+CUS-10689,Team,99,2025-05-30,,North Macedonia,Organic,Active
+CUS-10690,Team,99,2025-05-05,2025-08-24,Switzerland,Referral,Canceled
+CUS-10691,Starter,29,2025-05-10,,Kosovo,Paid search,Active
+CUS-10692,Team,99,2025-05-06,2026-04-15,Kosovo,Paid search,Canceled
+CUS-10693,Team,99,2025-05-27,,Albania,Referral,Active
+CUS-10694,Team,99,2025-05-14,,Kosovo,Referral,Active
+CUS-10695,Starter,29,2025-05-27,2026-07-09,Kosovo,Organic,Canceled
+CUS-10696,Team,99,2025-05-04,,Germany,Partners,Active
+CUS-10697,Starter,29,2025-06-21,2026-03-07,Kosovo,Organic,Canceled
+CUS-10698,Starter,29,2025-06-23,,Albania,Organic,Active
+CUS-10699,Starter,29,2025-06-28,2025-10-17,Albania,Paid search,Canceled
+CUS-10700,Starter,29,2025-06-20,,Albania,Paid search,Active
+CUS-10701,Team,99,2025-06-17,2026-09-23,North Macedonia,Paid search,Canceled
+CUS-10702,Team,99,2025-06-14,,North Macedonia,Partners,Active
+CUS-10703,Starter,29,2025-06-16,,Kosovo,Paid search,Active
+CUS-10704,Starter,29,2025-06-10,2025-12-15,North Macedonia,Referral,Canceled
+CUS-10705,Starter,29,2025-06-03,,Germany,Organic,Active
+CUS-10706,Team,99,2025-06-19,,Albania,Organic,Active
+CUS-10707,Starter,29,2025-06-01,2026-09-15,Albania,Partners,Canceled
+CUS-10708,Starter,29,2025-06-09,2026-08-25,Germany,Referral,Canceled
+CUS-10709,Starter,29,2025-06-06,,Germany,Partners,Active
+CUS-10710,Starter,29,2025-06-30,,Albania,Partners,Active
+CUS-10711,Business,299,2025-06-18,,Switzerland,Paid search,Active
+CUS-10712,Team,99,2025-06-10,,Albania,Paid search,Active
+CUS-10713,Business,299,2025-06-11,,Germany,Organic,Active
+CUS-10714,Starter,29,2025-06-12,,Albania,Organic,Active
+CUS-10715,Team,99,2025-06-15,2026-02-25,Kosovo,Partners,Canceled
+CUS-10716,Business,299,2025-06-19,,Kosovo,Organic,Active
+CUS-10717,Starter,29,2025-06-16,,Albania,Organic,Active
+CUS-10718,Team,99,2025-06-14,2025-11-22,North Macedonia,Referral,Canceled
+CUS-10719,Starter,29,2025-06-06,,Kosovo,Partners,Active
+CUS-10720,Team,99,2025-06-21,2025-10-04,Kosovo,Organic,Canceled
+CUS-10721,Team,99,2025-06-19,2025-11-20,Germany,Paid search,Canceled
+CUS-10722,Starter,29,2025-06-10,,Germany,Organic,Active
+CUS-10723,Starter,29,2025-06-07,,North Macedonia,Paid search,Active
+CUS-10724,Team,99,2025-06-05,2026-07-05,Germany,Paid search,Canceled
+CUS-10725,Team,99,2025-06-12,,Albania,Organic,Active
+CUS-10726,Starter,29,2025-06-04,2025-12-10,Albania,Paid search,Canceled
+CUS-10727,Team,99,2025-06-13,2026-07-14,Albania,Referral,Canceled
+CUS-10728,Starter,29,2025-06-29,2026-05-17,Kosovo,Organic,Canceled
+CUS-10729,Starter,29,2025-06-15,2026-02-01,Germany,Paid search,Canceled
+CUS-10730,Starter,29,2025-06-20,2026-01-25,North Macedonia,Organic,Canceled
+CUS-10731,Team,99,2025-06-23,,Germany,Referral,Active
+CUS-10732,Starter,29,2025-06-26,,Kosovo,Organic,Active
+CUS-10733,Starter,29,2025-06-01,2026-05-09,North Macedonia,Paid search,Canceled
+CUS-10734,Team,99,2025-06-01,,Kosovo,Organic,Active
+CUS-10735,Business,299,2025-06-10,,Switzerland,Organic,Active
+CUS-10736,Starter,29,2025-06-06,,Albania,Paid search,Active
+CUS-10737,Starter,29,2025-06-17,2026-01-24,North Macedonia,Organic,Canceled
+CUS-10738,Starter,29,2025-06-23,,Kosovo,Referral,Active
+CUS-10739,Business,299,2025-06-21,,Kosovo,Paid search,Active
+CUS-10740,Team,99,2025-06-09,,North Macedonia,Organic,Active
+CUS-10741,Starter,29,2025-06-28,2026-05-05,North Macedonia,Partners,Canceled
+CUS-10742,Team,99,2025-06-26,2026-08-28,Germany,Paid search,Canceled
+CUS-10743,Starter,29,2025-06-05,2025-07-07,Switzerland,Organic,Canceled
+CUS-10744,Starter,29,2025-06-09,2025-10-26,Germany,Organic,Canceled
+CUS-10745,Starter,29,2025-06-29,,Germany,Paid search,Active
+CUS-10746,Business,299,2025-06-02,,Kosovo,Paid search,Active
+CUS-10747,Team,99,2025-06-10,,Kosovo,Partners,Active
+CUS-10748,Starter,29,2025-07-14,2026-06-22,Germany,Paid search,Canceled
+CUS-10749,Starter,29,2025-07-17,2025-12-05,Kosovo,Paid search,Canceled
+CUS-10750,Starter,29,2025-07-22,,Switzerland,Organic,Active
+CUS-10751,Starter,29,2025-07-24,2026-01-31,Kosovo,Organic,Canceled
+CUS-10752,Starter,29,2025-07-22,,Switzerland,Organic,Active
+CUS-10753,Business,299,2025-07-22,,North Macedonia,Paid search,Active
+CUS-10754,Starter,29,2025-07-03,,Germany,Organic,Active
+CUS-10755,Team,99,2025-07-16,2026-07-03,Kosovo,Partners,Canceled
+CUS-10756,Starter,29,2025-07-03,,Kosovo,Organic,Active
+CUS-10757,Team,99,2025-07-14,2025-11-19,Germany,Partners,Canceled
+CUS-10758,Starter,29,2025-07-07,,North Macedonia,Paid search,Active
+CUS-10759,Business,299,2025-07-21,,Kosovo,Paid search,Active
+CUS-10760,Starter,29,2025-07-27,2025-12-01,Kosovo,Organic,Canceled
+CUS-10761,Team,99,2025-07-17,2026-01-05,Albania,Partners,Canceled
+CUS-10762,Team,99,2025-07-29,2025-09-30,Kosovo,Partners,Canceled
+CUS-10763,Starter,29,2025-07-21,2025-10-23,Kosovo,Organic,Canceled
+CUS-10764,Starter,29,2025-07-16,2026-01-23,Germany,Organic,Canceled
+CUS-10765,Starter,29,2025-07-18,,Switzerland,Paid search,Active
+CUS-10766,Starter,29,2025-07-10,2025-09-28,Kosovo,Paid search,Canceled
+CUS-10767,Starter,29,2025-07-10,2025-08-22,Albania,Organic,Canceled
+CUS-10768,Starter,29,2025-07-03,,Albania,Paid search,Active
+CUS-10769,Starter,29,2025-07-31,2025-12-18,Kosovo,Paid search,Canceled
+CUS-10770,Starter,29,2025-07-01,,Switzerland,Paid search,Active
+CUS-10771,Business,299,2025-07-16,,North Macedonia,Partners,Active
+CUS-10772,Starter,29,2025-07-28,2026-07-17,Albania,Referral,Canceled
+CUS-10773,Starter,29,2025-07-14,,Germany,Organic,Active
+CUS-10774,Team,99,2025-07-09,2025-10-19,Albania,Organic,Canceled
+CUS-10775,Starter,29,2025-07-01,,North Macedonia,Paid search,Active
+CUS-10776,Team,99,2025-07-13,,Kosovo,Partners,Active
+CUS-10777,Business,299,2025-07-24,,Germany,Organic,Active
+CUS-10778,Starter,29,2025-07-28,2026-09-13,North Macedonia,Paid search,Canceled
+CUS-10779,Starter,29,2025-07-27,,Germany,Referral,Active
+CUS-10780,Starter,29,2025-07-14,2026-05-01,Germany,Organic,Canceled
+CUS-10781,Starter,29,2025-07-24,2026-09-29,Albania,Paid search,Canceled
+CUS-10782,Starter,29,2025-07-07,,Albania,Paid search,Active
+CUS-10783,Starter,29,2025-07-08,,North Macedonia,Partners,Active
+CUS-10784,Starter,29,2025-07-09,,Albania,Partners,Active
+CUS-10785,Team,99,2025-07-07,,Kosovo,Paid search,Active
+CUS-10786,Team,99,2025-07-14,2025-09-18,North Macedonia,Partners,Canceled
+CUS-10787,Starter,29,2025-07-03,,Germany,Organic,Active
+CUS-10788,Starter,29,2025-07-31,,North Macedonia,Referral,Active
+CUS-10789,Starter,29,2025-07-05,2026-05-16,Germany,Paid search,Canceled
+CUS-10790,Starter,29,2025-07-16,,Albania,Referral,Active
+CUS-10791,Team,99,2025-07-10,2026-08-19,Kosovo,Paid search,Canceled
+CUS-10792,Team,99,2025-07-11,,Kosovo,Paid search,Active
+CUS-10793,Business,299,2025-07-11,,Kosovo,Paid search,Active
+CUS-10794,Starter,29,2025-07-29,,Kosovo,Paid search,Active
+CUS-10795,Business,299,2025-07-27,,Germany,Organic,Active
+CUS-10796,Team,99,2025-07-30,,Kosovo,Organic,Active
+CUS-10797,Starter,29,2025-07-25,2026-08-05,Albania,Paid search,Canceled
+CUS-10798,Starter,29,2025-07-12,,Albania,Organic,Active
+CUS-10799,Team,99,2025-07-21,2025-08-22,Kosovo,Paid search,Canceled
+CUS-10800,Starter,29,2025-07-16,,Germany,Referral,Active
+CUS-10801,Starter,29,2025-07-09,2025-08-15,Germany,Paid search,Canceled
+CUS-10802,Business,299,2025-07-07,,Albania,Organic,Active
+CUS-10803,Starter,29,2025-07-04,2025-09-18,Kosovo,Paid search,Canceled
+CUS-10804,Starter,29,2025-08-02,2026-06-16,North Macedonia,Paid search,Canceled
+CUS-10805,Starter,29,2025-08-05,,Germany,Referral,Active
+CUS-10806,Starter,29,2025-08-02,2025-10-13,Kosovo,Paid search,Canceled
+CUS-10807,Team,99,2025-08-06,,North Macedonia,Paid search,Active
+CUS-10808,Team,99,2025-08-08,,Kosovo,Partners,Active
+CUS-10809,Team,99,2025-08-29,2026-07-29,North Macedonia,Organic,Canceled
+CUS-10810,Starter,29,2025-08-28,,Albania,Organic,Active
+CUS-10811,Team,99,2025-08-03,,Albania,Referral,Active
+CUS-10812,Team,99,2025-08-23,,Kosovo,Organic,Active
+CUS-10813,Team,99,2025-08-18,2026-06-03,Germany,Paid search,Canceled
+CUS-10814,Team,99,2025-08-12,,Switzerland,Organic,Active
+CUS-10815,Team,99,2025-08-15,,Albania,Organic,Active
+CUS-10816,Team,99,2025-08-15,,Switzerland,Organic,Active
+CUS-10817,Starter,29,2025-08-01,2025-12-17,Germany,Referral,Canceled
+CUS-10818,Starter,29,2025-08-04,,Albania,Organic,Active
+CUS-10819,Starter,29,2025-08-27,,North Macedonia,Paid search,Active
+CUS-10820,Starter,29,2025-08-23,,Germany,Referral,Active
+CUS-10821,Team,99,2025-08-12,,Switzerland,Partners,Active
+CUS-10822,Starter,29,2025-08-27,,Germany,Partners,Active
+CUS-10823,Team,99,2025-08-23,,Albania,Partners,Active
+CUS-10824,Starter,29,2025-08-31,,Switzerland,Partners,Active
+CUS-10825,Business,299,2025-08-30,,Albania,Referral,Active
+CUS-10826,Team,99,2025-08-16,,North Macedonia,Referral,Active
+CUS-10827,Team,99,2025-08-16,,Kosovo,Paid search,Active
+CUS-10828,Team,99,2025-08-04,,North Macedonia,Organic,Active
+CUS-10829,Team,99,2025-08-19,2026-05-01,Switzerland,Organic,Canceled
+CUS-10830,Starter,29,2025-08-22,,Germany,Referral,Active
+CUS-10831,Starter,29,2025-08-21,,Kosovo,Organic,Active
+CUS-10832,Starter,29,2025-08-24,2026-03-01,North Macedonia,Paid search,Canceled
+CUS-10833,Team,99,2025-08-27,2026-03-08,Germany,Organic,Canceled
+CUS-10834,Team,99,2025-08-19,,Albania,Organic,Active
+CUS-10835,Team,99,2025-08-03,2025-09-05,Germany,Referral,Canceled
+CUS-10836,Team,99,2025-08-09,,Switzerland,Referral,Active
+CUS-10837,Team,99,2025-08-19,,Kosovo,Paid search,Active
+CUS-10838,Team,99,2025-08-05,,North Macedonia,Organic,Active
+CUS-10839,Team,99,2025-08-10,2026-06-26,Switzerland,Paid search,Canceled
+CUS-10840,Starter,29,2025-08-08,2026-03-11,North Macedonia,Referral,Canceled
+CUS-10841,Starter,29,2025-08-20,2026-05-28,Kosovo,Paid search,Canceled
+CUS-10842,Starter,29,2025-08-21,2025-12-06,Albania,Paid search,Canceled
+CUS-10843,Team,99,2025-08-09,2025-12-20,Albania,Organic,Canceled
+CUS-10844,Team,99,2025-08-28,,Kosovo,Partners,Active
+CUS-10845,Team,99,2025-08-11,,Albania,Paid search,Active
+CUS-10846,Starter,29,2025-08-17,2026-06-02,Kosovo,Paid search,Canceled
+CUS-10847,Starter,29,2025-08-06,2026-05-09,Albania,Partners,Canceled
+CUS-10848,Starter,29,2025-08-30,,Switzerland,Organic,Active
+CUS-10849,Starter,29,2025-08-13,,North Macedonia,Organic,Active
+CUS-10850,Team,99,2025-08-18,,Albania,Organic,Active
+CUS-10851,Starter,29,2025-08-04,,Germany,Organic,Active
+CUS-10852,Starter,29,2025-08-31,2026-01-31,Kosovo,Organic,Canceled
+CUS-10853,Team,99,2025-09-29,,North Macedonia,Organic,Active
+CUS-10854,Team,99,2025-09-11,,Albania,Referral,Active
+CUS-10855,Starter,29,2025-09-22,2026-06-28,Kosovo,Referral,Canceled
+CUS-10856,Starter,29,2025-09-05,2025-10-18,North Macedonia,Organic,Canceled
+CUS-10857,Business,299,2025-09-25,,North Macedonia,Paid search,Active
+CUS-10858,Starter,29,2025-09-21,,Switzerland,Organic,Active
+CUS-10859,Starter,29,2025-09-08,,Germany,Organic,Active
+CUS-10860,Starter,29,2025-09-20,,Switzerland,Organic,Active
+CUS-10861,Starter,29,2025-09-20,,Albania,Paid search,Active
+CUS-10862,Business,299,2025-09-19,,Germany,Paid search,Active
+CUS-10863,Starter,29,2025-09-05,2025-12-16,Albania,Referral,Canceled
+CUS-10864,Team,99,2025-09-09,,Kosovo,Paid search,Active
+CUS-10865,Starter,29,2025-09-09,,Albania,Organic,Active
+CUS-10866,Starter,29,2025-09-16,,North Macedonia,Organic,Active
+CUS-10867,Team,99,2025-09-03,2025-12-10,Albania,Partners,Canceled
+CUS-10868,Starter,29,2025-09-07,,Kosovo,Partners,Active
+CUS-10869,Starter,29,2025-09-02,2025-12-06,Switzerland,Paid search,Canceled
+CUS-10870,Starter,29,2025-09-14,2026-04-22,Kosovo,Referral,Canceled
+CUS-10871,Team,99,2025-09-16,,Germany,Paid search,Active
+CUS-10872,Starter,29,2025-09-17,2026-04-18,Switzerland,Organic,Canceled
+CUS-10873,Starter,29,2025-09-10,,North Macedonia,Organic,Active
+CUS-10874,Starter,29,2025-09-29,2026-07-12,Albania,Partners,Canceled
+CUS-10875,Team,99,2025-09-14,2025-12-30,Albania,Paid search,Canceled
+CUS-10876,Starter,29,2025-09-01,,Albania,Referral,Active
+CUS-10877,Starter,29,2025-09-24,2025-11-02,Kosovo,Paid search,Canceled
+CUS-10878,Starter,29,2025-09-06,2026-07-12,Kosovo,Partners,Canceled
+CUS-10879,Starter,29,2025-09-26,,Kosovo,Organic,Active
+CUS-10880,Starter,29,2025-09-22,2026-03-25,Kosovo,Partners,Canceled
+CUS-10881,Team,99,2025-09-07,2026-09-08,Switzerland,Paid search,Canceled
+CUS-10882,Starter,29,2025-09-15,,Albania,Referral,Active
+CUS-10883,Starter,29,2025-09-06,2025-11-16,Albania,Organic,Canceled
+CUS-10884,Team,99,2025-09-01,,Germany,Organic,Active
+CUS-10885,Starter,29,2025-09-28,,Switzerland,Paid search,Active
+CUS-10886,Starter,29,2025-09-21,2026-08-07,Kosovo,Paid search,Canceled
+CUS-10887,Business,299,2025-09-04,,Albania,Partners,Active
+CUS-10888,Team,99,2025-09-16,,Switzerland,Paid search,Active
+CUS-10889,Starter,29,2025-09-19,,Kosovo,Organic,Active
+CUS-10890,Starter,29,2025-09-14,,Kosovo,Organic,Active
+CUS-10891,Starter,29,2025-09-07,,Albania,Paid search,Active
+CUS-10892,Starter,29,2025-09-13,,Kosovo,Partners,Active
+CUS-10893,Starter,29,2025-09-11,,Germany,Paid search,Active
+CUS-10894,Starter,29,2025-09-28,,Albania,Organic,Active
+CUS-10895,Starter,29,2025-09-12,,North Macedonia,Organic,Active
+CUS-10896,Starter,29,2025-09-14,2025-11-14,Germany,Organic,Canceled
+CUS-10897,Starter,29,2025-09-12,,Kosovo,Paid search,Active
+CUS-10898,Starter,29,2025-09-10,2026-02-11,Germany,Organic,Canceled
+CUS-10899,Team,99,2025-09-28,,Kosovo,Paid search,Active
+CUS-10900,Starter,29,2025-09-07,,North Macedonia,Partners,Active
+CUS-10901,Starter,29,2025-09-04,,Albania,Paid search,Active
+CUS-10902,Starter,29,2025-09-01,,Germany,Organic,Active
+CUS-10903,Starter,29,2025-09-06,,Albania,Organic,Active
+CUS-10904,Team,99,2025-09-20,,Germany,Organic,Active
+CUS-10905,Team,99,2025-09-18,,Albania,Paid search,Active
+CUS-10906,Starter,29,2025-09-06,2026-01-10,Switzerland,Organic,Canceled
+CUS-10907,Starter,29,2025-09-29,2025-12-30,Germany,Referral,Canceled
+CUS-10908,Starter,29,2025-09-29,,Kosovo,Paid search,Active
+CUS-10909,Team,99,2025-09-27,2026-09-30,Albania,Organic,Canceled
+CUS-10910,Starter,29,2025-09-16,2026-01-28,Germany,Organic,Canceled
+CUS-10911,Starter,29,2025-09-12,,Kosovo,Paid search,Active
+CUS-10912,Starter,29,2025-09-29,,Albania,Partners,Active
+CUS-10913,Team,99,2025-09-25,,Switzerland,Organic,Active
+CUS-10914,Starter,29,2025-09-25,2026-09-05,Germany,Organic,Canceled
+CUS-10915,Business,299,2025-09-21,,Albania,Paid search,Active
+CUS-10916,Team,99,2025-09-18,,Albania,Paid search,Active
+CUS-10917,Starter,29,2025-09-22,2026-03-05,Switzerland,Organic,Canceled
+CUS-10918,Starter,29,2025-09-23,2026-07-31,Switzerland,Paid search,Canceled
+CUS-10919,Business,299,2025-10-09,,Germany,Referral,Active
+CUS-10920,Starter,29,2025-10-06,,Albania,Referral,Active
+CUS-10921,Business,299,2025-10-13,,Kosovo,Organic,Active
+CUS-10922,Starter,29,2025-10-05,2026-09-23,Kosovo,Partners,Canceled
+CUS-10923,Starter,29,2025-10-19,,Germany,Organic,Active
+CUS-10924,Starter,29,2025-10-19,2026-01-24,Germany,Paid search,Canceled
+CUS-10925,Starter,29,2025-10-18,,Albania,Referral,Active
+CUS-10926,Starter,29,2025-10-02,,Albania,Organic,Active
+CUS-10927,Business,299,2025-10-05,,Germany,Paid search,Active
+CUS-10928,Team,99,2025-10-23,,Albania,Paid search,Active
+CUS-10929,Starter,29,2025-10-23,2026-01-08,Germany,Organic,Canceled
+CUS-10930,Starter,29,2025-10-02,,Germany,Paid search,Active
+CUS-10931,Starter,29,2025-10-01,,North Macedonia,Organic,Active
+CUS-10932,Starter,29,2025-10-09,2025-12-19,Albania,Organic,Canceled
+CUS-10933,Business,299,2025-10-04,,North Macedonia,Paid search,Active
+CUS-10934,Team,99,2025-10-07,,Kosovo,Organic,Active
+CUS-10935,Starter,29,2025-10-16,,Kosovo,Organic,Active
+CUS-10936,Starter,29,2025-10-26,,Germany,Paid search,Active
+CUS-10937,Starter,29,2025-10-15,2026-02-25,Kosovo,Paid search,Canceled
+CUS-10938,Starter,29,2025-10-26,,North Macedonia,Paid search,Active
+CUS-10939,Team,99,2025-10-25,,Kosovo,Referral,Active
+CUS-10940,Starter,29,2025-10-31,2026-03-14,Germany,Organic,Canceled
+CUS-10941,Starter,29,2025-10-30,,North Macedonia,Organic,Active
+CUS-10942,Starter,29,2025-10-15,,Germany,Partners,Active
+CUS-10943,Starter,29,2025-10-17,2026-06-28,Albania,Partners,Canceled
+CUS-10944,Team,99,2025-10-25,,Kosovo,Partners,Active
+CUS-10945,Starter,29,2025-10-10,,Germany,Paid search,Active
+CUS-10946,Business,299,2025-10-12,,Albania,Paid search,Active
+CUS-10947,Starter,29,2025-10-19,2025-12-08,Kosovo,Referral,Canceled
+CUS-10948,Starter,29,2025-10-15,2026-01-27,Germany,Referral,Canceled
+CUS-10949,Starter,29,2025-10-25,,Albania,Organic,Active
+CUS-10950,Team,99,2025-10-15,,Albania,Paid search,Active
+CUS-10951,Starter,29,2025-10-21,,Kosovo,Organic,Active
+CUS-10952,Starter,29,2025-10-01,2026-01-15,North Macedonia,Organic,Canceled
+CUS-10953,Team,99,2025-10-31,,North Macedonia,Referral,Active
+CUS-10954,Business,299,2025-10-14,2026-07-23,Germany,Referral,Canceled
+CUS-10955,Starter,29,2025-10-24,,North Macedonia,Paid search,Active
+CUS-10956,Business,299,2025-10-12,,Germany,Referral,Active
+CUS-10957,Starter,29,2025-10-06,,Albania,Paid search,Active
+CUS-10958,Starter,29,2025-10-10,,Kosovo,Partners,Active
+CUS-10959,Starter,29,2025-10-12,,Albania,Organic,Active
+CUS-10960,Starter,29,2025-10-11,,North Macedonia,Partners,Active
+CUS-10961,Team,99,2025-10-11,,Germany,Partners,Active
+CUS-10962,Starter,29,2025-10-17,,Germany,Paid search,Active
+CUS-10963,Starter,29,2025-10-19,,Kosovo,Organic,Active
+CUS-10964,Team,99,2025-10-30,,Kosovo,Paid search,Active
+CUS-10965,Starter,29,2025-10-26,2026-01-03,North Macedonia,Organic,Canceled
+CUS-10966,Starter,29,2025-10-23,2025-12-30,Kosovo,Paid search,Canceled
+CUS-10967,Team,99,2025-10-27,,Switzerland,Paid search,Active
+CUS-10968,Team,99,2025-10-07,2026-06-24,Kosovo,Paid search,Canceled
+CUS-10969,Starter,29,2025-11-26,2026-07-12,Kosovo,Paid search,Canceled
+CUS-10970,Starter,29,2025-11-15,,Switzerland,Partners,Active
+CUS-10971,Team,99,2025-11-06,,North Macedonia,Paid search,Active
+CUS-10972,Starter,29,2025-11-13,2026-05-31,Germany,Organic,Canceled
+CUS-10973,Starter,29,2025-11-04,,Kosovo,Organic,Active
+CUS-10974,Starter,29,2025-11-26,,Germany,Organic,Active
+CUS-10975,Starter,29,2025-11-29,,North Macedonia,Paid search,Active
+CUS-10976,Starter,29,2025-11-18,2026-04-20,Switzerland,Partners,Canceled
+CUS-10977,Starter,29,2025-11-14,,Albania,Organic,Active
+CUS-10978,Starter,29,2025-11-10,,Germany,Partners,Active
+CUS-10979,Starter,29,2025-11-28,2026-01-01,Switzerland,Partners,Canceled
+CUS-10980,Starter,29,2025-11-02,2026-08-03,Switzerland,Organic,Canceled
+CUS-10981,Starter,29,2025-11-30,,Albania,Partners,Active
+CUS-10982,Business,299,2025-11-10,,Albania,Paid search,Active
+CUS-10983,Starter,29,2025-11-26,,Kosovo,Partners,Active
+CUS-10984,Team,99,2025-11-16,2026-09-27,Germany,Partners,Canceled
+CUS-10985,Starter,29,2025-11-06,,Albania,Paid search,Active
+CUS-10986,Starter,29,2025-11-05,,Germany,Paid search,Active
+CUS-10987,Starter,29,2025-11-15,,Switzerland,Referral,Active
+CUS-10988,Starter,29,2025-11-29,2026-06-12,Germany,Paid search,Canceled
+CUS-10989,Starter,29,2025-11-15,,Kosovo,Paid search,Active
+CUS-10990,Starter,29,2025-11-17,,Germany,Paid search,Active
+CUS-10991,Starter,29,2025-11-20,,Germany,Organic,Active
+CUS-10992,Team,99,2025-11-15,,Germany,Referral,Active
+CUS-10993,Starter,29,2025-11-02,,Albania,Partners,Active
+CUS-10994,Starter,29,2025-11-09,2026-03-16,Kosovo,Paid search,Canceled
+CUS-10995,Starter,29,2025-11-12,,Kosovo,Referral,Active
+CUS-10996,Starter,29,2025-11-20,2026-05-25,North Macedonia,Organic,Canceled
+CUS-10997,Team,99,2025-11-12,,Germany,Organic,Active
+CUS-10998,Business,299,2025-11-23,,Kosovo,Partners,Active
+CUS-10999,Team,99,2025-11-10,,Albania,Paid search,Active
+CUS-11000,Team,99,2025-11-25,,North Macedonia,Partners,Active
+CUS-11001,Starter,29,2025-11-07,,Albania,Partners,Active
+CUS-11002,Team,99,2025-11-28,,Kosovo,Paid search,Active
+CUS-11003,Starter,29,2025-11-20,,Germany,Organic,Active
+CUS-11004,Starter,29,2025-11-29,,Kosovo,Organic,Active
+CUS-11005,Starter,29,2025-11-12,2026-08-29,Germany,Paid search,Canceled
+CUS-11006,Team,99,2025-11-27,2026-08-28,Germany,Organic,Canceled
+CUS-11007,Team,99,2025-11-02,,Germany,Organic,Active
+CUS-11008,Starter,29,2025-11-11,,Switzerland,Partners,Active
+CUS-11009,Starter,29,2025-11-08,,Kosovo,Organic,Active
+CUS-11010,Business,299,2025-11-03,,Germany,Organic,Active
+CUS-11011,Starter,29,2025-11-17,2026-09-30,Albania,Partners,Canceled
+CUS-11012,Starter,29,2025-11-10,2026-05-27,North Macedonia,Organic,Canceled
+CUS-11013,Business,299,2025-11-05,,Albania,Paid search,Active
+CUS-11014,Starter,29,2025-11-13,,Kosovo,Paid search,Active
+CUS-11015,Starter,29,2025-11-23,2026-05-03,North Macedonia,Organic,Canceled
+CUS-11016,Starter,29,2025-11-01,,Kosovo,Organic,Active
+CUS-11017,Starter,29,2025-11-05,2026-01-18,Switzerland,Organic,Canceled
+CUS-11018,Team,99,2025-11-22,,Germany,Organic,Active
+CUS-11019,Business,299,2025-11-26,,Albania,Organic,Active
+CUS-11020,Team,99,2025-12-24,,North Macedonia,Referral,Active
+CUS-11021,Team,99,2025-12-18,,North Macedonia,Organic,Active
+CUS-11022,Starter,29,2025-12-06,,Kosovo,Partners,Active
+CUS-11023,Starter,29,2025-12-16,,Albania,Organic,Active
+CUS-11024,Starter,29,2025-12-09,2026-07-28,Albania,Referral,Canceled
+CUS-11025,Starter,29,2025-12-15,,Albania,Organic,Active
+CUS-11026,Starter,29,2025-12-16,2026-05-03,Germany,Organic,Canceled
+CUS-11027,Team,99,2025-12-23,,Germany,Organic,Active
+CUS-11028,Starter,29,2025-12-23,,Kosovo,Organic,Active
+CUS-11029,Team,99,2025-12-13,,North Macedonia,Paid search,Active
+CUS-11030,Starter,29,2025-12-22,,Kosovo,Referral,Active
+CUS-11031,Starter,29,2025-12-09,,North Macedonia,Referral,Active
+CUS-11032,Starter,29,2025-12-27,,Albania,Partners,Active
+CUS-11033,Starter,29,2025-12-21,2026-06-06,Switzerland,Organic,Canceled
+CUS-11034,Starter,29,2025-12-30,,North Macedonia,Paid search,Active
+CUS-11035,Starter,29,2025-12-15,,North Macedonia,Organic,Active
+CUS-11036,Team,99,2025-12-19,2026-01-31,Switzerland,Organic,Canceled
+CUS-11037,Starter,29,2025-12-14,2026-01-25,Albania,Paid search,Canceled
+CUS-11038,Starter,29,2025-12-28,2026-07-13,Germany,Paid search,Canceled
+CUS-11039,Team,99,2025-12-31,,Germany,Organic,Active
+CUS-11040,Starter,29,2025-12-30,2026-08-12,Kosovo,Organic,Canceled
+CUS-11041,Starter,29,2025-12-11,2026-08-17,Kosovo,Paid search,Canceled
+CUS-11042,Team,99,2025-12-09,,Germany,Partners,Active
+CUS-11043,Team,99,2025-12-24,2026-09-27,Germany,Organic,Canceled
+CUS-11044,Team,99,2025-12-29,,Kosovo,Paid search,Active
+CUS-11045,Team,99,2025-12-18,,Kosovo,Organic,Active
+CUS-11046,Starter,29,2025-12-06,2026-06-17,Switzerland,Paid search,Canceled
+CUS-11047,Team,99,2025-12-05,2026-06-21,Albania,Referral,Canceled
+CUS-11048,Starter,29,2025-12-01,2026-05-09,Switzerland,Partners,Canceled
+CUS-11049,Starter,29,2025-12-01,2026-04-11,Albania,Organic,Canceled
+CUS-11050,Business,299,2025-12-09,,Kosovo,Organic,Active
+CUS-11051,Business,299,2025-12-19,,Kosovo,Organic,Active
+CUS-11052,Starter,29,2025-12-11,,Germany,Referral,Active
+CUS-11053,Starter,29,2025-12-25,2026-09-04,Albania,Paid search,Canceled
+CUS-11054,Starter,29,2025-12-16,2026-07-20,Kosovo,Referral,Canceled
+CUS-11055,Starter,29,2025-12-27,2026-03-31,Germany,Organic,Canceled
+CUS-11056,Starter,29,2025-12-02,2026-02-05,Kosovo,Partners,Canceled
+CUS-11057,Starter,29,2025-12-12,,North Macedonia,Organic,Active
+CUS-11058,Starter,29,2025-12-29,,Albania,Referral,Active
+CUS-11059,Starter,29,2025-12-21,,Albania,Organic,Active
+CUS-11060,Starter,29,2025-12-17,2026-07-28,Switzerland,Organic,Canceled
+CUS-11061,Team,99,2025-12-13,2026-05-15,Albania,Paid search,Canceled
+CUS-11062,Starter,29,2025-12-29,,North Macedonia,Paid search,Active
+CUS-11063,Business,299,2025-12-25,,Germany,Organic,Active
+CUS-11064,Starter,29,2025-12-28,,North Macedonia,Organic,Active
+CUS-11065,Team,99,2025-12-26,,Albania,Paid search,Active
+CUS-11066,Team,99,2025-12-12,,Kosovo,Paid search,Active
+CUS-11067,Business,299,2025-12-10,,Albania,Referral,Active
+CUS-11068,Business,299,2025-12-24,,North Macedonia,Referral,Active
+CUS-11069,Team,99,2025-12-03,,Germany,Referral,Active
+CUS-11070,Team,99,2025-12-17,,Albania,Partners,Active
+CUS-11071,Starter,29,2025-12-08,2026-04-08,Switzerland,Organic,Canceled
+CUS-11072,Team,99,2025-12-23,,Albania,Paid search,Active
+CUS-11073,Team,99,2025-12-01,2026-02-08,Kosovo,Organic,Canceled
+CUS-11074,Team,99,2025-12-10,,Germany,Organic,Active
+CUS-11075,Starter,29,2025-12-03,,Kosovo,Organic,Active
+CUS-11076,Team,99,2026-01-08,,Germany,Paid search,Active
+CUS-11077,Starter,29,2026-01-11,,Germany,Organic,Active
+CUS-11078,Team,99,2026-01-24,,Switzerland,Organic,Active
+CUS-11079,Starter,29,2026-01-26,2026-03-31,Germany,Organic,Canceled
+CUS-11080,Starter,29,2026-01-01,,Switzerland,Organic,Active
+CUS-11081,Starter,29,2026-01-20,,Kosovo,Organic,Active
+CUS-11082,Starter,29,2026-01-24,,North Macedonia,Paid search,Active
+CUS-11083,Team,99,2026-01-20,,Germany,Paid search,Active
+CUS-11084,Starter,29,2026-01-31,2026-06-06,Kosovo,Organic,Canceled
+CUS-11085,Business,299,2026-01-20,,Switzerland,Paid search,Active
+CUS-11086,Team,99,2026-01-24,,Kosovo,Paid search,Active
+CUS-11087,Starter,29,2026-01-28,,Germany,Paid search,Active
+CUS-11088,Starter,29,2026-01-14,,North Macedonia,Paid search,Active
+CUS-11089,Team,99,2026-01-19,,Kosovo,Partners,Active
+CUS-11090,Starter,29,2026-01-22,,North Macedonia,Paid search,Active
+CUS-11091,Team,99,2026-01-07,2026-03-11,Germany,Referral,Canceled
+CUS-11092,Team,99,2026-01-29,,North Macedonia,Organic,Active
+CUS-11093,Starter,29,2026-01-19,,Albania,Partners,Active
+CUS-11094,Team,99,2026-01-31,,Kosovo,Organic,Active
+CUS-11095,Starter,29,2026-01-19,,Switzerland,Paid search,Active
+CUS-11096,Team,99,2026-01-16,,Germany,Referral,Active
+CUS-11097,Starter,29,2026-01-17,,Germany,Paid search,Active
+CUS-11098,Team,99,2026-01-19,,Kosovo,Paid search,Active
+CUS-11099,Starter,29,2026-01-09,,Albania,Partners,Active
+CUS-11100,Starter,29,2026-01-11,,Germany,Organic,Active
+CUS-11101,Starter,29,2026-01-12,,Kosovo,Paid search,Active
+CUS-11102,Starter,29,2026-01-26,,Germany,Organic,Active
+CUS-11103,Starter,29,2026-01-13,,North Macedonia,Paid search,Active
+CUS-11104,Starter,29,2026-01-05,,Germany,Organic,Active
+CUS-11105,Starter,29,2026-01-02,,Albania,Referral,Active
+CUS-11106,Starter,29,2026-01-26,2026-03-03,Germany,Organic,Canceled
+CUS-11107,Starter,29,2026-01-24,,Switzerland,Paid search,Active
+CUS-11108,Starter,29,2026-01-31,,Kosovo,Organic,Active
+CUS-11109,Starter,29,2026-01-13,,Germany,Organic,Active
+CUS-11110,Business,299,2026-01-27,,Switzerland,Organic,Active
+CUS-11111,Team,99,2026-01-06,,Albania,Paid search,Active
+CUS-11112,Starter,29,2026-01-26,,Albania,Referral,Active
+CUS-11113,Starter,29,2026-01-18,2026-03-05,Germany,Referral,Canceled
+CUS-11114,Starter,29,2026-01-17,,Switzerland,Organic,Active
+CUS-11115,Team,99,2026-01-19,,Switzerland,Partners,Active
+CUS-11116,Starter,29,2026-01-28,,Kosovo,Partners,Active
+CUS-11117,Starter,29,2026-01-19,2026-04-26,North Macedonia,Partners,Canceled
+CUS-11118,Team,99,2026-01-13,,Albania,Organic,Active
+CUS-11119,Starter,29,2026-01-24,2026-03-08,Albania,Organic,Canceled
+CUS-11120,Starter,29,2026-01-30,2026-07-06,North Macedonia,Partners,Canceled
+CUS-11121,Team,99,2026-01-06,,Albania,Organic,Active
+CUS-11122,Team,99,2026-01-15,,Kosovo,Paid search,Active
+CUS-11123,Starter,29,2026-01-24,,Switzerland,Referral,Active
+CUS-11124,Starter,29,2026-01-28,2026-04-16,North Macedonia,Paid search,Canceled
+CUS-11125,Team,99,2026-01-23,,Albania,Paid search,Active
+CUS-11126,Starter,29,2026-01-15,2026-07-03,Albania,Referral,Canceled
+CUS-11127,Starter,29,2026-01-04,2026-08-09,North Macedonia,Organic,Canceled
+CUS-11128,Business,299,2026-01-02,,Kosovo,Partners,Active
+CUS-11129,Team,99,2026-01-01,,North Macedonia,Organic,Active
+CUS-11130,Starter,29,2026-01-15,,Albania,Paid search,Active
+CUS-11131,Starter,29,2026-01-15,,Albania,Referral,Active
+CUS-11132,Starter,29,2026-02-26,,Kosovo,Paid search,Active
+CUS-11133,Team,99,2026-02-05,,Kosovo,Paid search,Active
+CUS-11134,Starter,29,2026-02-24,,North Macedonia,Organic,Active
+CUS-11135,Team,99,2026-02-11,,Switzerland,Referral,Active
+CUS-11136,Team,99,2026-02-25,,Albania,Organic,Active
+CUS-11137,Business,299,2026-02-20,,North Macedonia,Referral,Active
+CUS-11138,Team,99,2026-02-06,,Albania,Partners,Active
+CUS-11139,Team,99,2026-02-10,,Kosovo,Paid search,Active
+CUS-11140,Team,99,2026-02-17,,Germany,Organic,Active
+CUS-11141,Team,99,2026-02-19,,Kosovo,Organic,Active
+CUS-11142,Starter,29,2026-02-10,2026-09-14,Germany,Partners,Canceled
+CUS-11143,Starter,29,2026-02-26,,Albania,Paid search,Active
+CUS-11144,Starter,29,2026-02-05,,Germany,Organic,Active
+CUS-11145,Starter,29,2026-02-03,2026-05-15,Kosovo,Paid search,Canceled
+CUS-11146,Starter,29,2026-02-08,,Albania,Partners,Active
+CUS-11147,Team,99,2026-02-12,,North Macedonia,Paid search,Active
+CUS-11148,Starter,29,2026-02-16,,North Macedonia,Paid search,Active
+CUS-11149,Team,99,2026-02-18,,Kosovo,Organic,Active
+CUS-11150,Team,99,2026-02-28,,Kosovo,Paid search,Active
+CUS-11151,Team,99,2026-02-27,2026-09-03,Albania,Organic,Canceled
+CUS-11152,Starter,29,2026-02-09,2026-05-28,Albania,Organic,Canceled
+CUS-11153,Team,99,2026-02-23,,Albania,Paid search,Active
+CUS-11154,Business,299,2026-02-05,,Albania,Organic,Active
+CUS-11155,Business,299,2026-02-22,,Kosovo,Organic,Active
+CUS-11156,Team,99,2026-02-02,,Albania,Partners,Active
+CUS-11157,Team,99,2026-02-26,,Albania,Referral,Active
+CUS-11158,Starter,29,2026-02-03,,Kosovo,Organic,Active
+CUS-11159,Team,99,2026-02-22,,Albania,Paid search,Active
+CUS-11160,Team,99,2026-02-19,,Albania,Paid search,Active
+CUS-11161,Team,99,2026-02-20,,Kosovo,Referral,Active
+CUS-11162,Business,299,2026-02-28,,Albania,Organic,Active
+CUS-11163,Starter,29,2026-02-01,,Albania,Referral,Active
+CUS-11164,Starter,29,2026-02-15,2026-03-18,Albania,Referral,Canceled
+CUS-11165,Team,99,2026-02-25,,Albania,Paid search,Active
+CUS-11166,Starter,29,2026-02-04,,Germany,Paid search,Active
+CUS-11167,Business,299,2026-02-20,,Albania,Paid search,Active
+CUS-11168,Starter,29,2026-02-21,,Albania,Organic,Active
+CUS-11169,Team,99,2026-02-27,,North Macedonia,Paid search,Active
+CUS-11170,Starter,29,2026-02-25,2026-09-13,Germany,Referral,Canceled
+CUS-11171,Team,99,2026-02-05,,North Macedonia,Partners,Active
+CUS-11172,Starter,29,2026-02-15,2026-06-21,Kosovo,Partners,Canceled
+CUS-11173,Starter,29,2026-02-18,2026-05-02,North Macedonia,Paid search,Canceled
+CUS-11174,Starter,29,2026-02-13,,North Macedonia,Paid search,Active
+CUS-11175,Starter,29,2026-02-25,,Kosovo,Organic,Active
+CUS-11176,Team,99,2026-02-07,,Switzerland,Organic,Active
+CUS-11177,Team,99,2026-02-23,2026-07-03,North Macedonia,Partners,Canceled
+CUS-11178,Starter,29,2026-02-08,,Germany,Paid search,Active
+CUS-11179,Team,99,2026-02-21,,Albania,Paid search,Active
+CUS-11180,Starter,29,2026-02-08,,Kosovo,Paid search,Active
+CUS-11181,Starter,29,2026-02-25,,Germany,Organic,Active
+CUS-11182,Team,99,2026-02-08,,North Macedonia,Partners,Active
+CUS-11183,Starter,29,2026-02-04,,Albania,Partners,Active
+CUS-11184,Team,99,2026-02-13,,Kosovo,Referral,Active
+CUS-11185,Team,99,2026-02-22,2026-06-30,Switzerland,Paid search,Canceled
+CUS-11186,Starter,29,2026-02-26,2026-06-10,Albania,Organic,Canceled
+CUS-11187,Starter,29,2026-02-05,,Switzerland,Referral,Active
+CUS-11188,Starter,29,2026-03-04,,Albania,Paid search,Active
+CUS-11189,Starter,29,2026-03-25,,Albania,Paid search,Active
+CUS-11190,Starter,29,2026-03-11,,Switzerland,Paid search,Active
+CUS-11191,Starter,29,2026-03-15,,Switzerland,Paid search,Active
+CUS-11192,Starter,29,2026-03-27,,Albania,Organic,Active
+CUS-11193,Starter,29,2026-03-21,,Germany,Referral,Active
+CUS-11194,Team,99,2026-03-30,,Kosovo,Organic,Active
+CUS-11195,Starter,29,2026-03-16,2026-07-27,Kosovo,Organic,Canceled
+CUS-11196,Starter,29,2026-03-02,,Albania,Paid search,Active
+CUS-11197,Starter,29,2026-03-20,,Albania,Paid search,Active
+CUS-11198,Team,99,2026-03-31,,Kosovo,Organic,Active
+CUS-11199,Starter,29,2026-03-13,2026-06-18,North Macedonia,Organic,Canceled
+CUS-11200,Team,99,2026-03-19,,Germany,Partners,Active
+CUS-11201,Team,99,2026-03-15,2026-08-16,Albania,Paid search,Canceled
+CUS-11202,Team,99,2026-03-18,,North Macedonia,Organic,Active
+CUS-11203,Starter,29,2026-03-28,,North Macedonia,Paid search,Active
+CUS-11204,Team,99,2026-03-02,,Kosovo,Organic,Active
+CUS-11205,Team,99,2026-03-05,,Kosovo,Organic,Active
+CUS-11206,Business,299,2026-03-15,2026-05-20,Kosovo,Organic,Canceled
+CUS-11207,Starter,29,2026-03-08,,Kosovo,Organic,Active
+CUS-11208,Starter,29,2026-03-02,,Kosovo,Organic,Active
+CUS-11209,Team,99,2026-03-06,,Albania,Organic,Active
+CUS-11210,Starter,29,2026-03-08,2026-07-25,North Macedonia,Organic,Canceled
+CUS-11211,Starter,29,2026-03-30,2026-06-06,Albania,Organic,Canceled
+CUS-11212,Team,99,2026-03-17,,North Macedonia,Referral,Active
+CUS-11213,Starter,29,2026-03-14,,Kosovo,Partners,Active
+CUS-11214,Team,99,2026-03-05,,Kosovo,Partners,Active
+CUS-11215,Starter,29,2026-03-08,2026-04-09,Switzerland,Paid search,Canceled
+CUS-11216,Team,99,2026-03-28,,Germany,Referral,Active
+CUS-11217,Team,99,2026-03-15,,Albania,Organic,Active
+CUS-11218,Starter,29,2026-03-25,2026-09-30,Kosovo,Organic,Canceled
+CUS-11219,Starter,29,2026-03-01,,Albania,Paid search,Active
+CUS-11220,Starter,29,2026-03-07,,Kosovo,Organic,Active
+CUS-11221,Business,299,2026-03-02,,Kosovo,Paid search,Active
+CUS-11222,Starter,29,2026-03-21,2026-05-30,Albania,Organic,Canceled
+CUS-11223,Team,99,2026-03-12,,Kosovo,Paid search,Active
+CUS-11224,Starter,29,2026-03-14,,North Macedonia,Organic,Active
+CUS-11225,Starter,29,2026-03-16,,North Macedonia,Organic,Active
+CUS-11226,Team,99,2026-03-08,,Germany,Partners,Active
+CUS-11227,Starter,29,2026-03-18,,Kosovo,Paid search,Active
+CUS-11228,Starter,29,2026-03-19,,Germany,Referral,Active
+CUS-11229,Team,99,2026-03-14,,Kosovo,Paid search,Active
+CUS-11230,Starter,29,2026-03-09,,Germany,Paid search,Active
+CUS-11231,Team,99,2026-03-27,,Germany,Paid search,Active
+CUS-11232,Team,99,2026-03-19,,Switzerland,Referral,Active
+CUS-11233,Starter,29,2026-03-16,,Kosovo,Paid search,Active
+CUS-11234,Team,99,2026-03-14,,Kosovo,Partners,Active
+CUS-11235,Starter,29,2026-03-04,2026-04-14,Albania,Referral,Canceled
+CUS-11236,Starter,29,2026-03-01,2026-07-02,Albania,Organic,Canceled
+CUS-11237,Team,99,2026-03-12,,Switzerland,Partners,Active
+CUS-11238,Team,99,2026-03-18,,Kosovo,Referral,Active
+CUS-11239,Starter,29,2026-03-01,,Albania,Paid search,Active
+CUS-11240,Team,99,2026-03-27,,Kosovo,Organic,Active
+CUS-11241,Starter,29,2026-03-22,2026-05-02,Germany,Organic,Canceled
+CUS-11242,Team,99,2026-03-13,,Albania,Partners,Active
+CUS-11243,Starter,29,2026-03-12,,North Macedonia,Paid search,Active
+CUS-11244,Business,299,2026-03-17,,North Macedonia,Organic,Active
+CUS-11245,Starter,29,2026-03-25,2026-05-02,Kosovo,Organic,Canceled
+CUS-11246,Team,99,2026-03-14,,Kosovo,Referral,Active
+CUS-11247,Team,99,2026-03-16,2026-04-24,Switzerland,Referral,Canceled
+CUS-11248,Starter,29,2026-03-11,,Albania,Referral,Active
+CUS-11249,Starter,29,2026-03-15,,Albania,Partners,Active
+CUS-11250,Starter,29,2026-03-19,,Kosovo,Organic,Active
+CUS-11251,Starter,29,2026-03-29,,Germany,Organic,Active
+CUS-11252,Starter,29,2026-03-22,,North Macedonia,Paid search,Active
+CUS-11253,Starter,29,2026-03-12,,Kosovo,Organic,Active
+CUS-11254,Team,99,2026-03-13,,Kosovo,Organic,Active
+CUS-11255,Starter,29,2026-03-04,2026-07-18,Kosovo,Paid search,Canceled
+CUS-11256,Starter,29,2026-03-19,,Switzerland,Organic,Active
+CUS-11257,Starter,29,2026-03-13,2026-05-23,Albania,Paid search,Canceled
+CUS-11258,Business,299,2026-03-07,,Albania,Organic,Active
+CUS-11259,Team,99,2026-04-27,,North Macedonia,Paid search,Active
+CUS-11260,Starter,29,2026-04-06,,Germany,Paid search,Active
+CUS-11261,Starter,29,2026-04-30,2026-07-18,Albania,Referral,Canceled
+CUS-11262,Team,99,2026-04-13,,Kosovo,Partners,Active
+CUS-11263,Starter,29,2026-04-02,,Albania,Paid search,Active
+CUS-11264,Starter,29,2026-04-03,,Germany,Paid search,Active
+CUS-11265,Team,99,2026-04-13,,Kosovo,Referral,Active
+CUS-11266,Starter,29,2026-04-30,2026-06-15,Kosovo,Organic,Canceled
+CUS-11267,Team,99,2026-04-14,2026-05-21,North Macedonia,Organic,Canceled
+CUS-11268,Team,99,2026-04-25,,Albania,Organic,Active
+CUS-11269,Starter,29,2026-04-04,,Kosovo,Partners,Active
+CUS-11270,Starter,29,2026-04-12,2026-07-20,Albania,Referral,Canceled
+CUS-11271,Team,99,2026-04-27,,North Macedonia,Paid search,Active
+CUS-11272,Starter,29,2026-04-10,2026-06-20,Kosovo,Organic,Canceled
+CUS-11273,Starter,29,2026-04-30,,Kosovo,Organic,Active
+CUS-11274,Starter,29,2026-04-18,,Albania,Paid search,Active
+CUS-11275,Starter,29,2026-04-11,,Albania,Partners,Active
+CUS-11276,Starter,29,2026-04-11,,North Macedonia,Organic,Active
+CUS-11277,Starter,29,2026-04-09,,Albania,Paid search,Active
+CUS-11278,Team,99,2026-04-13,,Albania,Partners,Active
+CUS-11279,Team,99,2026-04-21,2026-07-28,Germany,Partners,Canceled
+CUS-11280,Team,99,2026-04-25,,Albania,Paid search,Active
+CUS-11281,Starter,29,2026-04-16,,North Macedonia,Paid search,Active
+CUS-11282,Team,99,2026-04-24,,Albania,Organic,Active
+CUS-11283,Starter,29,2026-04-02,,Albania,Organic,Active
+CUS-11284,Starter,29,2026-04-27,2026-06-10,Kosovo,Organic,Canceled
+CUS-11285,Business,299,2026-04-01,,Kosovo,Organic,Active
+CUS-11286,Starter,29,2026-04-28,,Germany,Paid search,Active
+CUS-11287,Starter,29,2026-04-04,2026-08-21,North Macedonia,Paid search,Canceled
+CUS-11288,Starter,29,2026-04-21,,Kosovo,Organic,Active
+CUS-11289,Starter,29,2026-04-16,2026-05-16,Switzerland,Paid search,Canceled
+CUS-11290,Starter,29,2026-04-30,2026-06-30,Albania,Organic,Canceled
+CUS-11291,Business,299,2026-04-25,,Albania,Organic,Active
+CUS-11292,Team,99,2026-04-11,,Kosovo,Organic,Active
+CUS-11293,Starter,29,2026-04-02,,Germany,Referral,Active
+CUS-11294,Team,99,2026-04-10,2026-05-23,Kosovo,Organic,Canceled
+CUS-11295,Starter,29,2026-04-22,,Kosovo,Referral,Active
+CUS-11296,Starter,29,2026-04-22,2026-05-23,Germany,Paid search,Canceled
+CUS-11297,Starter,29,2026-04-20,,Albania,Organic,Active
+CUS-11298,Starter,29,2026-04-03,2026-06-11,North Macedonia,Partners,Canceled
+CUS-11299,Starter,29,2026-04-24,,Germany,Paid search,Active
+CUS-11300,Starter,29,2026-04-11,2026-09-25,Switzerland,Paid search,Canceled
+CUS-11301,Team,99,2026-04-15,,Germany,Organic,Active
+CUS-11302,Starter,29,2026-04-17,2026-07-25,Kosovo,Referral,Canceled
+CUS-11303,Business,299,2026-04-01,2026-09-10,Kosovo,Partners,Canceled
+CUS-11304,Business,299,2026-04-30,,Germany,Referral,Active
+CUS-11305,Starter,29,2026-04-09,,Kosovo,Organic,Active
+CUS-11306,Starter,29,2026-04-19,,North Macedonia,Partners,Active
+CUS-11307,Starter,29,2026-04-28,2026-05-30,Kosovo,Paid search,Canceled
+CUS-11308,Starter,29,2026-04-12,,Germany,Paid search,Active
+CUS-11309,Business,299,2026-04-06,,Kosovo,Paid search,Active
+CUS-11310,Starter,29,2026-04-18,,Albania,Organic,Active
+CUS-11311,Team,99,2026-04-18,2026-05-21,Kosovo,Organic,Canceled
+CUS-11312,Business,299,2026-04-19,,Kosovo,Paid search,Active
+CUS-11313,Starter,29,2026-04-30,2026-08-13,Kosovo,Referral,Canceled
+CUS-11314,Starter,29,2026-04-12,,Germany,Organic,Active
+CUS-11315,Starter,29,2026-04-19,,Kosovo,Referral,Active
+CUS-11316,Team,99,2026-04-18,,North Macedonia,Organic,Active
+CUS-11317,Starter,29,2026-04-02,,Albania,Organic,Active
+CUS-11318,Starter,29,2026-04-13,,Kosovo,Organic,Active
+CUS-11319,Business,299,2026-04-16,2026-09-26,Switzerland,Paid search,Canceled
+CUS-11320,Starter,29,2026-04-26,,Kosovo,Paid search,Active
+CUS-11321,Team,99,2026-04-13,,Switzerland,Paid search,Active
+CUS-11322,Business,299,2026-04-12,2026-09-25,Switzerland,Organic,Canceled
+CUS-11323,Starter,29,2026-04-21,2026-06-24,Albania,Referral,Canceled
+CUS-11324,Starter,29,2026-04-06,,Albania,Organic,Active
+CUS-11325,Starter,29,2026-04-20,,North Macedonia,Organic,Active
+CUS-11326,Starter,29,2026-04-26,,North Macedonia,Paid search,Active
+CUS-11327,Team,99,2026-04-15,2026-06-30,Germany,Organic,Canceled
+CUS-11328,Team,99,2026-04-04,,Kosovo,Referral,Active
+CUS-11329,Business,299,2026-04-21,,Albania,Referral,Active
+CUS-11330,Starter,29,2026-04-26,,Germany,Partners,Active
+CUS-11331,Team,99,2026-04-01,,Switzerland,Paid search,Active
+CUS-11332,Starter,29,2026-04-29,2026-07-06,Kosovo,Partners,Canceled
+CUS-11333,Team,99,2026-04-28,,Kosovo,Organic,Active
+CUS-11334,Team,99,2026-04-14,2026-08-22,Albania,Organic,Canceled
+CUS-11335,Team,99,2026-04-09,,Kosovo,Organic,Active
+CUS-11336,Starter,29,2026-05-19,,Kosovo,Organic,Active
+CUS-11337,Starter,29,2026-05-05,,Kosovo,Referral,Active
+CUS-11338,Starter,29,2026-05-06,2026-08-20,North Macedonia,Partners,Canceled
+CUS-11339,Team,99,2026-05-19,,Kosovo,Referral,Active
+CUS-11340,Starter,29,2026-05-17,,North Macedonia,Organic,Active
+CUS-11341,Team,99,2026-05-14,,Germany,Organic,Active
+CUS-11342,Team,99,2026-05-29,,Kosovo,Paid search,Active
+CUS-11343,Starter,29,2026-05-01,,Kosovo,Partners,Active
+CUS-11344,Starter,29,2026-05-17,,Kosovo,Referral,Active
+CUS-11345,Team,99,2026-05-23,,Kosovo,Organic,Active
+CUS-11346,Team,99,2026-05-22,,Kosovo,Organic,Active
+CUS-11347,Starter,29,2026-05-25,,Kosovo,Organic,Active
+CUS-11348,Starter,29,2026-05-21,,North Macedonia,Paid search,Active
+CUS-11349,Business,299,2026-05-26,,Kosovo,Partners,Active
+CUS-11350,Starter,29,2026-05-26,,Switzerland,Paid search,Active
+CUS-11351,Team,99,2026-05-26,,North Macedonia,Organic,Active
+CUS-11352,Business,299,2026-05-14,,Albania,Referral,Active
+CUS-11353,Team,99,2026-05-04,,North Macedonia,Partners,Active
+CUS-11354,Starter,29,2026-05-27,,Germany,Paid search,Active
+CUS-11355,Starter,29,2026-05-17,,Albania,Organic,Active
+CUS-11356,Starter,29,2026-05-22,,Kosovo,Paid search,Active
+CUS-11357,Team,99,2026-05-18,,Kosovo,Organic,Active
+CUS-11358,Team,99,2026-05-02,,Germany,Referral,Active
+CUS-11359,Team,99,2026-05-30,,North Macedonia,Paid search,Active
+CUS-11360,Starter,29,2026-05-19,,Albania,Paid search,Active
+CUS-11361,Team,99,2026-05-07,2026-08-17,Kosovo,Referral,Canceled
+CUS-11362,Business,299,2026-05-13,,Kosovo,Organic,Active
+CUS-11363,Starter,29,2026-05-01,2026-07-06,North Macedonia,Partners,Canceled
+CUS-11364,Starter,29,2026-05-08,,Germany,Organic,Active
+CUS-11365,Starter,29,2026-05-30,,North Macedonia,Paid search,Active
+CUS-11366,Team,99,2026-05-30,,Germany,Paid search,Active
+CUS-11367,Starter,29,2026-05-10,,Germany,Organic,Active
+CUS-11368,Starter,29,2026-05-26,,Albania,Paid search,Active
+CUS-11369,Starter,29,2026-05-14,,Albania,Referral,Active
+CUS-11370,Team,99,2026-05-24,,Kosovo,Referral,Active
+CUS-11371,Starter,29,2026-05-31,,Switzerland,Organic,Active
+CUS-11372,Team,99,2026-05-11,,Albania,Organic,Active
+CUS-11373,Team,99,2026-05-17,,Kosovo,Partners,Active
+CUS-11374,Team,99,2026-05-14,,Germany,Organic,Active
+CUS-11375,Starter,29,2026-05-17,,Germany,Paid search,Active
+CUS-11376,Starter,29,2026-05-22,,North Macedonia,Paid search,Active
+CUS-11377,Team,99,2026-05-02,,Albania,Organic,Active
+CUS-11378,Starter,29,2026-05-03,,North Macedonia,Organic,Active
+CUS-11379,Team,99,2026-05-25,,Albania,Partners,Active
+CUS-11380,Business,299,2026-05-17,,Albania,Organic,Active
+CUS-11381,Starter,29,2026-05-26,2026-07-02,Germany,Organic,Canceled
+CUS-11382,Starter,29,2026-05-26,,Kosovo,Referral,Active
+CUS-11383,Team,99,2026-05-18,,Germany,Organic,Active
+CUS-11384,Starter,29,2026-05-01,2026-06-19,Germany,Organic,Canceled
+CUS-11385,Team,99,2026-05-14,,Albania,Organic,Active
+CUS-11386,Team,99,2026-05-17,,Kosovo,Organic,Active
+CUS-11387,Team,99,2026-05-26,,Albania,Paid search,Active
+CUS-11388,Team,99,2026-05-20,,Albania,Referral,Active
+CUS-11389,Starter,29,2026-05-30,,Kosovo,Organic,Active
+CUS-11390,Team,99,2026-05-22,,North Macedonia,Organic,Active
+CUS-11391,Team,99,2026-05-16,,Kosovo,Organic,Active
+CUS-11392,Business,299,2026-05-31,,North Macedonia,Organic,Active
+CUS-11393,Starter,29,2026-05-22,,North Macedonia,Organic,Active
+CUS-11394,Team,99,2026-05-31,,North Macedonia,Organic,Active
+CUS-11395,Team,99,2026-06-23,,Switzerland,Referral,Active
+CUS-11396,Starter,29,2026-06-06,,North Macedonia,Organic,Active
+CUS-11397,Starter,29,2026-06-02,2026-08-12,Kosovo,Paid search,Canceled
+CUS-11398,Starter,29,2026-06-21,,Kosovo,Referral,Active
+CUS-11399,Starter,29,2026-06-30,,Germany,Organic,Active
+CUS-11400,Starter,29,2026-06-28,2026-08-01,Albania,Organic,Canceled
+CUS-11401,Starter,29,2026-06-04,,Kosovo,Organic,Active
+CUS-11402,Business,299,2026-06-03,,North Macedonia,Organic,Active
+CUS-11403,Team,99,2026-06-26,,Albania,Paid search,Active
+CUS-11404,Starter,29,2026-06-25,2026-08-12,North Macedonia,Paid search,Canceled
+CUS-11405,Starter,29,2026-06-28,2026-09-09,Kosovo,Organic,Canceled
+CUS-11406,Starter,29,2026-06-23,2026-07-30,Germany,Organic,Canceled
+CUS-11407,Business,299,2026-06-08,,Germany,Organic,Active
+CUS-11408,Team,99,2026-06-21,,Albania,Paid search,Active
+CUS-11409,Business,299,2026-06-13,,Albania,Organic,Active
+CUS-11410,Starter,29,2026-06-13,,Kosovo,Organic,Active
+CUS-11411,Starter,29,2026-06-19,,North Macedonia,Organic,Active
+CUS-11412,Team,99,2026-06-28,,Kosovo,Paid search,Active
+CUS-11413,Team,99,2026-06-19,,Kosovo,Paid search,Active
+CUS-11414,Starter,29,2026-06-20,,Kosovo,Partners,Active
+CUS-11415,Starter,29,2026-06-26,,Kosovo,Organic,Active
+CUS-11416,Starter,29,2026-06-21,,Kosovo,Organic,Active
+CUS-11417,Starter,29,2026-06-27,,Albania,Paid search,Active
+CUS-11418,Team,99,2026-06-24,,Germany,Paid search,Active
+CUS-11419,Team,99,2026-06-21,2026-09-23,Switzerland,Organic,Canceled
+CUS-11420,Team,99,2026-06-18,,Kosovo,Organic,Active
+CUS-11421,Starter,29,2026-06-30,,Kosovo,Organic,Active
+CUS-11422,Starter,29,2026-06-18,,North Macedonia,Referral,Active
+CUS-11423,Team,99,2026-06-10,,Switzerland,Partners,Active
+CUS-11424,Starter,29,2026-06-12,,Albania,Referral,Active
+CUS-11425,Team,99,2026-06-24,,Kosovo,Paid search,Active
+CUS-11426,Starter,29,2026-06-18,2026-08-21,Albania,Referral,Canceled
+CUS-11427,Starter,29,2026-06-10,,Kosovo,Paid search,Active
+CUS-11428,Starter,29,2026-06-24,,Albania,Referral,Active
+CUS-11429,Team,99,2026-06-08,,Kosovo,Organic,Active
+CUS-11430,Starter,29,2026-06-17,,Kosovo,Organic,Active
+CUS-11431,Starter,29,2026-06-07,2026-08-07,North Macedonia,Partners,Canceled
+CUS-11432,Starter,29,2026-06-23,,North Macedonia,Paid search,Active
+CUS-11433,Team,99,2026-06-09,,Kosovo,Paid search,Active
+CUS-11434,Starter,29,2026-06-27,,North Macedonia,Referral,Active
+CUS-11435,Starter,29,2026-06-13,,Germany,Paid search,Active
+CUS-11436,Starter,29,2026-06-22,2026-08-30,Switzerland,Organic,Canceled
+CUS-11437,Starter,29,2026-06-22,2026-09-27,Switzerland,Paid search,Canceled
+CUS-11438,Starter,29,2026-06-02,,Switzerland,Paid search,Active
+CUS-11439,Team,99,2026-06-03,,Albania,Referral,Active
+CUS-11440,Starter,29,2026-06-16,,Albania,Paid search,Active
+CUS-11441,Starter,29,2026-06-20,,Germany,Paid search,Active
+CUS-11442,Team,99,2026-06-02,,North Macedonia,Referral,Active
+CUS-11443,Starter,29,2026-06-13,,Kosovo,Paid search,Active
+CUS-11444,Business,299,2026-06-02,,Switzerland,Partners,Active
+CUS-11445,Team,99,2026-06-24,,Kosovo,Organic,Active
+CUS-11446,Team,99,2026-06-09,,Kosovo,Partners,Active
+CUS-11447,Team,99,2026-06-02,,Albania,Partners,Active
+CUS-11448,Business,299,2026-06-20,,Kosovo,Organic,Active
+CUS-11449,Starter,29,2026-06-02,2026-07-05,Albania,Paid search,Canceled
+CUS-11450,Team,99,2026-06-29,,Kosovo,Paid search,Active
+CUS-11451,Team,99,2026-06-01,,Kosovo,Referral,Active
+CUS-11452,Starter,29,2026-06-23,,North Macedonia,Paid search,Active
+CUS-11453,Starter,29,2026-06-14,,Germany,Paid search,Active
+CUS-11454,Starter,29,2026-06-09,,Albania,Partners,Active
+CUS-11455,Starter,29,2026-06-16,,Germany,Partners,Active
+CUS-11456,Starter,29,2026-06-21,,Kosovo,Organic,Active
+CUS-11457,Starter,29,2026-06-29,,Germany,Referral,Active
+CUS-11458,Team,99,2026-07-27,,North Macedonia,Paid search,Active
+CUS-11459,Starter,29,2026-07-05,,Albania,Partners,Active
+CUS-11460,Starter,29,2026-07-05,,Albania,Referral,Active
+CUS-11461,Starter,29,2026-07-11,,North Macedonia,Organic,Active
+CUS-11462,Starter,29,2026-07-15,,Albania,Paid search,Active
+CUS-11463,Starter,29,2026-07-11,,Kosovo,Partners,Active
+CUS-11464,Business,299,2026-07-26,,Switzerland,Paid search,Active
+CUS-11465,Starter,29,2026-07-09,,Germany,Organic,Active
+CUS-11466,Starter,29,2026-07-22,,North Macedonia,Paid search,Active
+CUS-11467,Starter,29,2026-07-19,,Kosovo,Paid search,Active
+CUS-11468,Starter,29,2026-07-11,,Kosovo,Paid search,Active
+CUS-11469,Starter,29,2026-07-21,2026-09-02,Germany,Organic,Canceled
+CUS-11470,Starter,29,2026-07-10,2026-08-29,Kosovo,Referral,Canceled
+CUS-11471,Team,99,2026-07-12,,Kosovo,Organic,Active
+CUS-11472,Starter,29,2026-07-22,,Switzerland,Organic,Active
+CUS-11473,Team,99,2026-07-23,,North Macedonia,Paid search,Active
+CUS-11474,Team,99,2026-07-11,2026-08-17,Switzerland,Organic,Canceled
+CUS-11475,Business,299,2026-07-09,,Kosovo,Referral,Active
+CUS-11476,Starter,29,2026-07-22,,Albania,Partners,Active
+CUS-11477,Starter,29,2026-07-29,,North Macedonia,Organic,Active
+CUS-11478,Team,99,2026-07-19,,Switzerland,Paid search,Active
+CUS-11479,Starter,29,2026-07-30,,Albania,Organic,Active
+CUS-11480,Starter,29,2026-07-23,,Germany,Organic,Active
+CUS-11481,Starter,29,2026-07-04,,Albania,Organic,Active
+CUS-11482,Team,99,2026-07-05,,Albania,Organic,Active
+CUS-11483,Team,99,2026-07-09,,Germany,Organic,Active
+CUS-11484,Team,99,2026-07-11,,Germany,Referral,Active
+CUS-11485,Starter,29,2026-07-04,,North Macedonia,Organic,Active
+CUS-11486,Starter,29,2026-07-31,,Albania,Paid search,Active
+CUS-11487,Starter,29,2026-07-22,,Kosovo,Partners,Active
+CUS-11488,Team,99,2026-07-21,,Kosovo,Organic,Active
+CUS-11489,Starter,29,2026-07-19,,Kosovo,Paid search,Active
+CUS-11490,Starter,29,2026-07-16,2026-08-28,Switzerland,Paid search,Canceled
+CUS-11491,Team,99,2026-07-02,,Albania,Referral,Active
+CUS-11492,Team,99,2026-07-25,,Albania,Organic,Active
+CUS-11493,Starter,29,2026-07-14,,Switzerland,Paid search,Active
+CUS-11494,Starter,29,2026-07-06,,Kosovo,Paid search,Active
+CUS-11495,Team,99,2026-07-23,,Albania,Referral,Active
+CUS-11496,Team,99,2026-07-02,,Albania,Referral,Active
+CUS-11497,Team,99,2026-07-22,,Germany,Paid search,Active
+CUS-11498,Team,99,2026-07-03,,North Macedonia,Referral,Active
+CUS-11499,Starter,29,2026-07-02,,Switzerland,Paid search,Active
+CUS-11500,Starter,29,2026-07-06,,Kosovo,Organic,Active
+CUS-11501,Starter,29,2026-07-16,,Germany,Organic,Active
+CUS-11502,Starter,29,2026-07-26,,Kosovo,Paid search,Active
+CUS-11503,Team,99,2026-07-20,,North Macedonia,Organic,Active
+CUS-11504,Team,99,2026-07-03,,Germany,Referral,Active
+CUS-11505,Starter,29,2026-07-08,,Switzerland,Referral,Active
+CUS-11506,Starter,29,2026-07-28,,Kosovo,Referral,Active
+CUS-11507,Starter,29,2026-07-31,,Kosovo,Paid search,Active
+CUS-11508,Starter,29,2026-07-10,2026-09-26,Germany,Organic,Canceled
+CUS-11509,Business,299,2026-07-27,,Germany,Organic,Active
+CUS-11510,Starter,29,2026-07-01,,Switzerland,Paid search,Active
+CUS-11511,Starter,29,2026-07-30,,Albania,Partners,Active
+CUS-11512,Starter,29,2026-07-23,,North Macedonia,Paid search,Active
+CUS-11513,Starter,29,2026-07-27,2026-08-29,Albania,Paid search,Canceled
+CUS-11514,Team,99,2026-07-30,,Albania,Paid search,Active
+CUS-11515,Team,99,2026-07-30,,Kosovo,Referral,Active
+CUS-11516,Business,299,2026-07-22,2026-09-25,Kosovo,Organic,Canceled
+CUS-11517,Starter,29,2026-07-15,,North Macedonia,Partners,Active
+CUS-11518,Team,99,2026-07-02,,North Macedonia,Partners,Active
+CUS-11519,Starter,29,2026-07-04,,Kosovo,Paid search,Active
+CUS-11520,Starter,29,2026-07-18,,Germany,Organic,Active
+CUS-11521,Starter,29,2026-08-08,,Kosovo,Organic,Active
+CUS-11522,Team,99,2026-08-25,,North Macedonia,Referral,Active
+CUS-11523,Starter,29,2026-08-05,,North Macedonia,Partners,Active
+CUS-11524,Business,299,2026-08-28,,Kosovo,Partners,Active
+CUS-11525,Starter,29,2026-08-04,,Germany,Partners,Active
+CUS-11526,Team,99,2026-08-26,,Switzerland,Referral,Active
+CUS-11527,Team,99,2026-08-08,,Albania,Paid search,Active
+CUS-11528,Starter,29,2026-08-22,,Switzerland,Referral,Active
+CUS-11529,Team,99,2026-08-12,,Switzerland,Paid search,Active
+CUS-11530,Team,99,2026-08-17,,North Macedonia,Paid search,Active
+CUS-11531,Business,299,2026-08-23,,Kosovo,Partners,Active
+CUS-11532,Starter,29,2026-08-27,,Germany,Referral,Active
+CUS-11533,Starter,29,2026-08-14,,Germany,Paid search,Active
+CUS-11534,Starter,29,2026-08-15,,Albania,Partners,Active
+CUS-11535,Starter,29,2026-08-12,,Albania,Paid search,Active
+CUS-11536,Starter,29,2026-08-25,,Germany,Organic,Active
+CUS-11537,Starter,29,2026-08-22,,Albania,Paid search,Active
+CUS-11538,Starter,29,2026-08-03,,Germany,Paid search,Active
+CUS-11539,Team,99,2026-08-14,,Switzerland,Organic,Active
+CUS-11540,Team,99,2026-08-22,,Kosovo,Organic,Active
+CUS-11541,Starter,29,2026-08-15,,Albania,Paid search,Active
+CUS-11542,Starter,29,2026-08-07,,Kosovo,Referral,Active
+CUS-11543,Starter,29,2026-08-23,,Albania,Paid search,Active
+CUS-11544,Starter,29,2026-08-29,,Germany,Partners,Active
+CUS-11545,Starter,29,2026-08-24,,Albania,Organic,Active
+CUS-11546,Team,99,2026-08-08,,Albania,Paid search,Active
+CUS-11547,Starter,29,2026-08-20,,Germany,Partners,Active
+CUS-11548,Starter,29,2026-08-01,,Kosovo,Partners,Active
+CUS-11549,Starter,29,2026-08-05,,Albania,Referral,Active
+CUS-11550,Team,99,2026-08-31,,Kosovo,Paid search,Active
+CUS-11551,Business,299,2026-08-26,,Kosovo,Referral,Active
+CUS-11552,Starter,29,2026-08-31,,North Macedonia,Referral,Active
+CUS-11553,Starter,29,2026-08-10,,North Macedonia,Referral,Active
+CUS-11554,Starter,29,2026-08-25,,Germany,Paid search,Active
+CUS-11555,Starter,29,2026-08-19,,Albania,Organic,Active
+CUS-11556,Starter,29,2026-08-14,,Kosovo,Partners,Active
+CUS-11557,Starter,29,2026-08-24,,Germany,Paid search,Active
+CUS-11558,Team,99,2026-08-09,,Switzerland,Partners,Active
+CUS-11559,Starter,29,2026-08-05,,Albania,Paid search,Active
+CUS-11560,Team,99,2026-08-05,,North Macedonia,Paid search,Active
+CUS-11561,Starter,29,2026-08-10,,Germany,Paid search,Active
+CUS-11562,Starter,29,2026-08-31,,Albania,Organic,Active
+CUS-11563,Team,99,2026-08-16,,Albania,Organic,Active
+CUS-11564,Starter,29,2026-08-22,,Kosovo,Paid search,Active
+CUS-11565,Starter,29,2026-08-31,,Kosovo,Paid search,Active
+CUS-11566,Starter,29,2026-08-11,,Kosovo,Organic,Active
+CUS-11567,Team,99,2026-08-23,,Albania,Referral,Active
+CUS-11568,Team,99,2026-08-08,,Kosovo,Paid search,Active
+CUS-11569,Starter,29,2026-08-19,,North Macedonia,Referral,Active
+CUS-11570,Starter,29,2026-08-02,,Kosovo,Organic,Active
+CUS-11571,Team,99,2026-08-06,,Kosovo,Partners,Active
+CUS-11572,Starter,29,2026-08-30,,Albania,Organic,Active
+CUS-11573,Team,99,2026-08-17,,Switzerland,Organic,Active
+CUS-11574,Starter,29,2026-08-22,,Kosovo,Referral,Active
+CUS-11575,Business,299,2026-08-02,,Kosovo,Organic,Active
+CUS-11576,Team,99,2026-08-10,,Albania,Paid search,Active
+CUS-11577,Starter,29,2026-08-30,,Switzerland,Organic,Active
+CUS-11578,Starter,29,2026-08-30,,Switzerland,Paid search,Active
+CUS-11579,Starter,29,2026-08-15,,Albania,Paid search,Active
+CUS-11580,Starter,29,2026-08-13,,North Macedonia,Referral,Active
+CUS-11581,Starter,29,2026-08-13,,Albania,Organic,Active
+CUS-11582,Team,99,2026-08-09,,Kosovo,Partners,Active
+CUS-11583,Starter,29,2026-08-05,,North Macedonia,Partners,Active
+CUS-11584,Starter,29,2026-08-10,,Switzerland,Organic,Active
+CUS-11585,Team,99,2026-08-05,,North Macedonia,Referral,Active
+CUS-11586,Team,99,2026-08-19,,Germany,Partners,Active
+CUS-11587,Starter,29,2026-08-17,,Switzerland,Paid search,Active
+CUS-11588,Starter,29,2026-08-24,,North Macedonia,Organic,Active
+CUS-11589,Team,99,2026-08-06,,Switzerland,Paid search,Active
+CUS-11590,Team,99,2026-08-10,,Albania,Referral,Active
+CUS-11591,Team,99,2026-08-10,,Kosovo,Partners,Active
+CUS-11592,Starter,29,2026-08-03,,Germany,Paid search,Active
+CUS-11593,Starter,29,2026-08-12,,Germany,Paid search,Active
+CUS-11594,Starter,29,2026-09-28,,Switzerland,Organic,Active
+CUS-11595,Starter,29,2026-09-28,,Switzerland,Paid search,Active
+CUS-11596,Team,99,2026-09-27,,Albania,Referral,Active
+CUS-11597,Starter,29,2026-09-07,,Kosovo,Organic,Active
+CUS-11598,Starter,29,2026-09-22,,North Macedonia,Organic,Active
+CUS-11599,Team,99,2026-09-27,,Kosovo,Organic,Active
+CUS-11600,Starter,29,2026-09-23,,Kosovo,Paid search,Active
+CUS-11601,Team,99,2026-09-12,,Albania,Referral,Active
+CUS-11602,Team,99,2026-09-05,,North Macedonia,Organic,Active
+CUS-11603,Starter,29,2026-09-29,,Albania,Organic,Active
+CUS-11604,Starter,29,2026-09-14,,North Macedonia,Referral,Active
+CUS-11605,Starter,29,2026-09-04,,Kosovo,Organic,Active
+CUS-11606,Starter,29,2026-09-27,,Albania,Organic,Active
+CUS-11607,Team,99,2026-09-10,,Albania,Organic,Active
+CUS-11608,Starter,29,2026-09-09,,Germany,Paid search,Active
+CUS-11609,Starter,29,2026-09-19,,North Macedonia,Organic,Active
+CUS-11610,Starter,29,2026-09-10,,Kosovo,Organic,Active
+CUS-11611,Business,299,2026-09-05,,Kosovo,Organic,Active
+CUS-11612,Starter,29,2026-09-28,,Albania,Referral,Active
+CUS-11613,Starter,29,2026-09-10,,Kosovo,Referral,Active
+CUS-11614,Business,299,2026-09-18,,Germany,Partners,Active
+CUS-11615,Team,99,2026-09-29,,Germany,Paid search,Active
+CUS-11616,Team,99,2026-09-15,,Albania,Paid search,Active
+CUS-11617,Starter,29,2026-09-11,,Germany,Paid search,Active
+CUS-11618,Team,99,2026-09-08,,Albania,Organic,Active
+CUS-11619,Starter,29,2026-09-22,,Kosovo,Organic,Active
+CUS-11620,Starter,29,2026-09-15,,Albania,Paid search,Active
+CUS-11621,Team,99,2026-09-10,,Albania,Partners,Active
+CUS-11622,Starter,29,2026-09-02,,Germany,Referral,Active
+CUS-11623,Team,99,2026-09-22,,Kosovo,Organic,Active
+CUS-11624,Starter,29,2026-09-03,,Germany,Paid search,Active
+CUS-11625,Starter,29,2026-09-30,,Switzerland,Referral,Active
+CUS-11626,Starter,29,2026-09-30,,Germany,Partners,Active
+CUS-11627,Starter,29,2026-09-21,,Albania,Organic,Active
+CUS-11628,Starter,29,2026-09-29,,Switzerland,Organic,Active
+CUS-11629,Starter,29,2026-09-26,,North Macedonia,Paid search,Active
+CUS-11630,Starter,29,2026-09-18,,North Macedonia,Organic,Active
+CUS-11631,Team,99,2026-09-10,,North Macedonia,Referral,Active
+CUS-11632,Starter,29,2026-09-27,,Albania,Referral,Active
+CUS-11633,Business,299,2026-09-22,,North Macedonia,Organic,Active
+CUS-11634,Business,299,2026-09-09,,Switzerland,Partners,Active
+CUS-11635,Starter,29,2026-09-16,,Kosovo,Partners,Active
+CUS-11636,Starter,29,2026-09-18,,Kosovo,Referral,Active
+CUS-11637,Team,99,2026-09-06,,Germany,Paid search,Active
+CUS-11638,Starter,29,2026-09-25,,North Macedonia,Paid search,Active
+CUS-11639,Starter,29,2026-09-30,,Albania,Organic,Active
+CUS-11640,Starter,29,2026-09-05,,Germany,Referral,Active
+CUS-11641,Business,299,2026-09-08,,Switzerland,Paid search,Active
+CUS-11642,Starter,29,2026-09-17,,Albania,Organic,Active
+CUS-11643,Team,99,2026-09-20,,Albania,Paid search,Active
+CUS-11644,Business,299,2026-09-08,,Kosovo,Partners,Active
+CUS-11645,Team,99,2026-09-09,,Albania,Organic,Active
+CUS-11646,Starter,29,2026-09-11,,Albania,Paid search,Active
+CUS-11647,Team,99,2026-09-29,,Kosovo,Organic,Active
+CUS-11648,Starter,29,2026-09-20,,Albania,Organic,Active
+CUS-11649,Team,99,2026-09-12,,North Macedonia,Paid search,Active
+CUS-11650,Team,99,2026-09-18,,Switzerland,Partners,Active
+CUS-11651,Starter,29,2026-09-03,,Albania,Paid search,Active
+CUS-11652,Team,99,2026-09-30,,Germany,Organic,Active
+CUS-11653,Starter,29,2026-09-07,,Albania,Paid search,Active
+CUS-11654,Business,299,2026-09-09,,Kosovo,Referral,Active
+CUS-11655,Team,99,2026-09-15,,Kosovo,Organic,Active
+CUS-11656,Starter,29,2026-09-24,,Germany,Paid search,Active
+CUS-11657,Starter,29,2026-09-27,,Kosovo,Organic,Active
+CUS-11658,Starter,29,2026-09-03,,Germany,Paid search,Active
+CUS-11659,Starter,29,2026-09-14,,Kosovo,Referral,Active
+CUS-11660,Starter,29,2026-09-17,,Kosovo,Partners,Active
+CUS-11661,Team,99,2026-09-26,,Albania,Partners,Active
+CUS-11662,Team,99,2026-09-07,,Albania,Paid search,Active
+CUS-11663,Starter,29,2026-09-04,,Albania,Partners,Active
+CUS-11664,Starter,29,2026-09-07,,Germany,Paid search,Active
+CUS-11665,Starter,29,2026-09-12,,Kosovo,Paid search,Active
+CUS-11666,Team,99,2026-09-21,,Albania,Partners,Active

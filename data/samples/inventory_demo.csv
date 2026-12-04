@@ -1,0 +1,2185 @@
+Week,SKU,Product,Category,Warehouse,Units Sold,Stock On Hand,Unit Cost (€),Reorder Point
+2025-01-06,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,44,184,11.0,76
+2025-01-13,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,28,156,11.0,76
+2025-01-20,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,38,118,11.0,76
+2025-01-27,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,39,79,11.0,76
+2025-02-03,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,33,46,11.0,76
+2025-02-10,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,44,173,11.0,76
+2025-02-17,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,28,145,11.0,76
+2025-02-24,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,30,115,11.0,76
+2025-03-03,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,49,66,11.0,76
+2025-03-10,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,42,208,11.0,76
+2025-03-17,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,33,175,11.0,76
+2025-03-24,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,29,146,11.0,76
+2025-03-31,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,30,116,11.0,76
+2025-04-07,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,40,76,11.0,76
+2025-04-14,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,42,237,11.0,76
+2025-04-21,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,43,194,11.0,76
+2025-04-28,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,51,143,11.0,76
+2025-05-05,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,48,95,11.0,76
+2025-05-12,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,38,57,11.0,76
+2025-05-19,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,45,231,11.0,76
+2025-05-26,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,54,177,11.0,76
+2025-06-02,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,31,146,11.0,76
+2025-06-09,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,34,112,11.0,76
+2025-06-16,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,41,71,11.0,76
+2025-06-23,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,50,248,11.0,76
+2025-06-30,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,44,204,11.0,76
+2025-07-07,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,52,152,11.0,76
+2025-07-14,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,44,108,11.0,76
+2025-07-21,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,48,60,11.0,76
+2025-07-28,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,55,230,11.0,76
+2025-08-04,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,39,191,11.0,76
+2025-08-11,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,43,148,11.0,76
+2025-08-18,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,40,108,11.0,76
+2025-08-25,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,43,65,11.0,76
+2025-09-01,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,40,238,11.0,76
+2025-09-08,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,49,189,11.0,76
+2025-09-15,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,41,148,11.0,76
+2025-09-22,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,41,107,11.0,76
+2025-09-29,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,41,66,11.0,76
+2025-10-06,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,28,235,11.0,76
+2025-10-13,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,45,190,11.0,76
+2025-10-20,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,44,146,11.0,76
+2025-10-27,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,49,97,11.0,76
+2025-11-03,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,34,63,11.0,76
+2025-11-10,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,32,213,11.0,76
+2025-11-17,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,37,176,11.0,76
+2025-11-24,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,33,143,11.0,76
+2025-12-01,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,37,106,11.0,76
+2025-12-08,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,25,81,11.0,76
+2025-12-15,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,41,40,11.0,76
+2025-12-22,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,22,193,11.0,76
+2025-12-29,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,26,167,11.0,76
+2026-01-05,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,31,136,11.0,76
+2026-01-12,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,29,107,11.0,76
+2026-01-19,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,45,62,11.0,76
+2026-01-26,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,45,197,11.0,76
+2026-02-02,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,29,168,11.0,76
+2026-02-09,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,35,133,11.0,76
+2026-02-16,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,36,97,11.0,76
+2026-02-23,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,35,62,11.0,76
+2026-03-02,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,52,205,11.0,76
+2026-03-09,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,42,163,11.0,76
+2026-03-16,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,49,114,11.0,76
+2026-03-23,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,40,74,11.0,76
+2026-03-30,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,51,234,11.0,76
+2026-04-06,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,44,190,11.0,76
+2026-04-13,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,56,134,11.0,76
+2026-04-20,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,53,81,11.0,76
+2026-04-27,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,47,34,11.0,76
+2026-05-04,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,38,226,11.0,76
+2026-05-11,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,47,179,11.0,76
+2026-05-18,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,57,122,11.0,76
+2026-05-25,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,54,68,11.0,76
+2026-06-01,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,67,243,11.0,76
+2026-06-08,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,48,195,11.0,76
+2026-06-15,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,43,152,11.0,76
+2026-06-22,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,62,90,11.0,76
+2026-06-29,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,38,52,11.0,76
+2026-07-06,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,44,254,11.0,76
+2026-07-13,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,51,203,11.0,76
+2026-07-20,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,31,172,11.0,76
+2026-07-27,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,51,121,11.0,76
+2026-08-03,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,51,70,11.0,76
+2026-08-10,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,46,264,11.0,76
+2026-08-17,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,57,207,11.0,76
+2026-08-24,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,44,163,11.0,76
+2026-08-31,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,34,129,11.0,76
+2026-09-07,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,50,79,11.0,76
+2026-09-14,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,44,35,11.0,76
+2026-09-21,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,46,210,11.0,76
+2026-09-28,SKU-101,Espresso Beans 1kg,Coffee,Prishtina DC,44,166,11.0,76
+2025-01-06,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,25,155,6.5,60
+2025-01-13,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,35,120,6.5,60
+2025-01-20,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,18,102,6.5,60
+2025-01-27,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,29,73,6.5,60
+2025-02-03,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,26,47,6.5,60
+2025-02-10,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,35,147,6.5,60
+2025-02-17,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,25,122,6.5,60
+2025-02-24,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,30,92,6.5,60
+2025-03-03,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,33,59,6.5,60
+2025-03-10,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,22,182,6.5,60
+2025-03-17,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,35,147,6.5,60
+2025-03-24,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,28,119,6.5,60
+2025-03-31,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,32,87,6.5,60
+2025-04-07,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,34,53,6.5,60
+2025-04-14,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,28,185,6.5,60
+2025-04-21,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,25,160,6.5,60
+2025-04-28,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,39,121,6.5,60
+2025-05-05,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,35,86,6.5,60
+2025-05-12,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,33,53,6.5,60
+2025-05-19,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,29,197,6.5,60
+2025-05-26,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,37,160,6.5,60
+2025-06-02,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,40,120,6.5,60
+2025-06-09,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,34,86,6.5,60
+2025-06-16,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,38,48,6.5,60
+2025-06-23,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,37,190,6.5,60
+2025-06-30,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,38,152,6.5,60
+2025-07-07,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,40,112,6.5,60
+2025-07-14,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,33,79,6.5,60
+2025-07-21,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,47,32,6.5,60
+2025-07-28,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,29,180,6.5,60
+2025-08-04,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,36,144,6.5,60
+2025-08-11,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,33,111,6.5,60
+2025-08-18,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,30,81,6.5,60
+2025-08-25,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,30,51,6.5,60
+2025-09-01,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,37,182,6.5,60
+2025-09-08,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,36,146,6.5,60
+2025-09-15,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,26,120,6.5,60
+2025-09-22,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,35,85,6.5,60
+2025-09-29,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,30,55,6.5,60
+2025-10-06,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,29,182,6.5,60
+2025-10-13,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,34,148,6.5,60
+2025-10-20,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,36,112,6.5,60
+2025-10-27,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,28,84,6.5,60
+2025-11-03,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,35,49,6.5,60
+2025-11-10,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,29,164,6.5,60
+2025-11-17,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,28,136,6.5,60
+2025-11-24,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,38,98,6.5,60
+2025-12-01,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,34,64,6.5,60
+2025-12-08,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,26,38,6.5,60
+2025-12-15,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,27,149,6.5,60
+2025-12-22,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,35,114,6.5,60
+2025-12-29,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,32,82,6.5,60
+2026-01-05,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,29,53,6.5,60
+2026-01-12,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,34,159,6.5,60
+2026-01-19,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,24,135,6.5,60
+2026-01-26,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,27,108,6.5,60
+2026-02-02,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,19,89,6.5,60
+2026-02-09,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,33,56,6.5,60
+2026-02-16,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,35,170,6.5,60
+2026-02-23,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,36,134,6.5,60
+2026-03-02,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,33,101,6.5,60
+2026-03-09,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,40,61,6.5,60
+2026-03-16,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,28,33,6.5,60
+2026-03-23,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,24,172,6.5,60
+2026-03-30,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,39,133,6.5,60
+2026-04-06,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,39,94,6.5,60
+2026-04-13,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,26,68,6.5,60
+2026-04-20,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,39,29,6.5,60
+2026-04-27,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,26,182,6.5,60
+2026-05-04,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,33,149,6.5,60
+2026-05-11,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,40,109,6.5,60
+2026-05-18,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,37,72,6.5,60
+2026-05-25,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,42,30,6.5,60
+2026-06-01,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,48,173,6.5,60
+2026-06-08,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,44,129,6.5,60
+2026-06-15,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,47,82,6.5,60
+2026-06-22,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,28,54,6.5,60
+2026-06-29,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,42,206,6.5,60
+2026-07-06,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,42,164,6.5,60
+2026-07-13,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,44,120,6.5,60
+2026-07-20,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,31,89,6.5,60
+2026-07-27,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,42,47,6.5,60
+2026-08-03,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,49,189,6.5,60
+2026-08-10,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,36,153,6.5,60
+2026-08-17,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,37,116,6.5,60
+2026-08-24,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,28,88,6.5,60
+2026-08-31,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,31,57,6.5,60
+2026-09-07,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,38,199,6.5,60
+2026-09-14,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,37,162,6.5,60
+2026-09-21,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,41,121,6.5,60
+2026-09-28,SKU-102,Filter Coffee 500g,Coffee,Prishtina DC,36,85,6.5,60
+2025-01-06,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,19,113,3.2,44
+2025-01-13,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,16,97,3.2,44
+2025-01-20,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,12,85,3.2,44
+2025-01-27,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,15,70,3.2,44
+2025-02-03,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,9,61,3.2,44
+2025-02-10,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,22,39,3.2,44
+2025-02-17,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,23,106,3.2,44
+2025-02-24,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,18,88,3.2,44
+2025-03-03,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,18,70,3.2,44
+2025-03-10,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,22,48,3.2,44
+2025-03-17,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,18,30,3.2,44
+2025-03-24,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,24,116,3.2,44
+2025-03-31,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,31,85,3.2,44
+2025-04-07,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,19,66,3.2,44
+2025-04-14,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,31,35,3.2,44
+2025-04-21,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,26,135,3.2,44
+2025-04-28,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,25,110,3.2,44
+2025-05-05,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,28,82,3.2,44
+2025-05-12,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,36,46,3.2,44
+2025-05-19,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,27,19,3.2,44
+2025-05-26,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,36,125,3.2,44
+2025-06-02,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,41,84,3.2,44
+2025-06-09,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,35,49,3.2,44
+2025-06-16,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,36,13,3.2,44
+2025-06-23,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,38,123,3.2,44
+2025-06-30,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,37,86,3.2,44
+2025-07-07,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,32,54,3.2,44
+2025-07-14,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,29,25,3.2,44
+2025-07-21,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,25,147,3.2,44
+2025-07-28,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,37,110,3.2,44
+2025-08-04,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,28,82,3.2,44
+2025-08-11,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,27,55,3.2,44
+2025-08-18,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,22,33,3.2,44
+2025-08-25,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,22,145,3.2,44
+2025-09-01,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,25,120,3.2,44
+2025-09-08,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,21,99,3.2,44
+2025-09-15,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,21,78,3.2,44
+2025-09-22,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,20,58,3.2,44
+2025-09-29,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,22,36,3.2,44
+2025-10-06,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,25,122,3.2,44
+2025-10-13,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,23,99,3.2,44
+2025-10-20,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,22,77,3.2,44
+2025-10-27,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,16,61,3.2,44
+2025-11-03,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,24,37,3.2,44
+2025-11-10,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,27,103,3.2,44
+2025-11-17,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,15,88,3.2,44
+2025-11-24,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,20,68,3.2,44
+2025-12-01,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,15,53,3.2,44
+2025-12-08,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,19,34,3.2,44
+2025-12-15,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,13,105,3.2,44
+2025-12-22,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,18,87,3.2,44
+2025-12-29,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,15,72,3.2,44
+2026-01-05,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,17,55,3.2,44
+2026-01-12,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,27,28,3.2,44
+2026-01-19,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,18,97,3.2,44
+2026-01-26,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,29,68,3.2,44
+2026-02-02,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,11,57,3.2,44
+2026-02-09,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,18,39,3.2,44
+2026-02-16,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,17,119,3.2,44
+2026-02-23,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,23,96,3.2,44
+2026-03-02,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,22,74,3.2,44
+2026-03-09,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,23,51,3.2,44
+2026-03-16,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,30,21,3.2,44
+2026-03-23,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,26,113,3.2,44
+2026-03-30,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,21,92,3.2,44
+2026-04-06,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,33,59,3.2,44
+2026-04-13,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,30,29,3.2,44
+2026-04-20,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,30,135,3.2,44
+2026-04-27,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,41,94,3.2,44
+2026-05-04,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,41,53,3.2,44
+2026-05-11,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,41,12,3.2,44
+2026-05-18,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,32,131,3.2,44
+2026-05-25,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,25,106,3.2,44
+2026-06-01,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,19,87,3.2,44
+2026-06-08,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,34,53,3.2,44
+2026-06-15,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,30,23,3.2,44
+2026-06-22,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,47,137,3.2,44
+2026-06-29,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,34,103,3.2,44
+2026-07-06,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,36,67,3.2,44
+2026-07-13,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,25,42,3.2,44
+2026-07-20,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,26,175,3.2,44
+2026-07-27,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,32,143,3.2,44
+2026-08-03,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,25,118,3.2,44
+2026-08-10,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,33,85,3.2,44
+2026-08-17,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,30,55,3.2,44
+2026-08-24,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,26,29,3.2,44
+2026-08-31,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,25,146,3.2,44
+2026-09-07,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,36,110,3.2,44
+2026-09-14,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,28,82,3.2,44
+2026-09-21,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,22,60,3.2,44
+2026-09-28,SKU-103,Green Tea 100 bags,Tea,Prishtina DC,20,40,3.2,44
+2025-01-06,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,11,97,2.8,36
+2025-01-13,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,8,89,2.8,36
+2025-01-20,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,14,75,2.8,36
+2025-01-27,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,18,57,2.8,36
+2025-02-03,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,8,49,2.8,36
+2025-02-10,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,13,36,2.8,36
+2025-02-17,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,11,96,2.8,36
+2025-02-24,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,15,81,2.8,36
+2025-03-03,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,6,75,2.8,36
+2025-03-10,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,20,55,2.8,36
+2025-03-17,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,16,39,2.8,36
+2025-03-24,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,15,24,2.8,36
+2025-03-31,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,13,104,2.8,36
+2025-04-07,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,23,81,2.8,36
+2025-04-14,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,25,56,2.8,36
+2025-04-21,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,23,33,2.8,36
+2025-04-28,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,29,113,2.8,36
+2025-05-05,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,28,85,2.8,36
+2025-05-12,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,25,60,2.8,36
+2025-05-19,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,19,41,2.8,36
+2025-05-26,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,25,16,2.8,36
+2025-06-02,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,25,114,2.8,36
+2025-06-09,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,21,93,2.8,36
+2025-06-16,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,27,66,2.8,36
+2025-06-23,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,30,36,2.8,36
+2025-06-30,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,25,137,2.8,36
+2025-07-07,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,30,107,2.8,36
+2025-07-14,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,10,97,2.8,36
+2025-07-21,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,21,76,2.8,36
+2025-07-28,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,23,53,2.8,36
+2025-08-04,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,20,33,2.8,36
+2025-08-11,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,17,134,2.8,36
+2025-08-18,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,21,113,2.8,36
+2025-08-25,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,19,94,2.8,36
+2025-09-01,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,15,79,2.8,36
+2025-09-08,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,17,62,2.8,36
+2025-09-15,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,17,45,2.8,36
+2025-09-22,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,14,31,2.8,36
+2025-09-29,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,13,112,2.8,36
+2025-10-06,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,22,90,2.8,36
+2025-10-13,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,16,74,2.8,36
+2025-10-20,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,14,60,2.8,36
+2025-10-27,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,10,50,2.8,36
+2025-11-03,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,14,36,2.8,36
+2025-11-10,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,17,92,2.8,36
+2025-11-17,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,16,76,2.8,36
+2025-11-24,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,12,64,2.8,36
+2025-12-01,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,10,54,2.8,36
+2025-12-08,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,15,39,2.8,36
+2025-12-15,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,11,28,2.8,36
+2025-12-22,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,12,79,2.8,36
+2025-12-29,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,15,64,2.8,36
+2026-01-05,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,11,53,2.8,36
+2026-01-12,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,9,44,2.8,36
+2026-01-19,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,11,33,2.8,36
+2026-01-26,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,13,88,2.8,36
+2026-02-02,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,13,75,2.8,36
+2026-02-09,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,16,59,2.8,36
+2026-02-16,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,24,35,2.8,36
+2026-02-23,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,13,102,2.8,36
+2026-03-02,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,20,82,2.8,36
+2026-03-09,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,26,56,2.8,36
+2026-03-16,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,25,31,2.8,36
+2026-03-23,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,20,107,2.8,36
+2026-03-30,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,18,89,2.8,36
+2026-04-06,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,17,72,2.8,36
+2026-04-13,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,26,46,2.8,36
+2026-04-20,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,18,28,2.8,36
+2026-04-27,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,23,122,2.8,36
+2026-05-04,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,19,103,2.8,36
+2026-05-11,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,20,83,2.8,36
+2026-05-18,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,29,54,2.8,36
+2026-05-25,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,21,33,2.8,36
+2026-06-01,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,29,137,2.8,36
+2026-06-08,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,29,108,2.8,36
+2026-06-15,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,26,82,2.8,36
+2026-06-22,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,35,47,2.8,36
+2026-06-29,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,25,22,2.8,36
+2026-07-06,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,26,133,2.8,36
+2026-07-13,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,38,95,2.8,36
+2026-07-20,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,35,60,2.8,36
+2026-07-27,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,21,39,2.8,36
+2026-08-03,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,37,2,2.8,36
+2026-08-10,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,12,118,2.8,36
+2026-08-17,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,22,96,2.8,36
+2026-08-24,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,25,71,2.8,36
+2026-08-31,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,20,51,2.8,36
+2026-09-07,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,17,34,2.8,36
+2026-09-14,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,22,123,2.8,36
+2026-09-21,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,25,98,2.8,36
+2026-09-28,SKU-104,Herbal Tea 50 bags,Tea,Prishtina DC,18,80,2.8,36
+2025-01-06,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,68,352,1.4,140
+2025-01-13,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,56,296,1.4,140
+2025-01-20,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,74,222,1.4,140
+2025-01-27,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,70,152,1.4,140
+2025-02-03,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,75,77,1.4,140
+2025-02-10,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,63,354,1.4,140
+2025-02-17,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,74,280,1.4,140
+2025-02-24,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,71,209,1.4,140
+2025-03-03,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,75,134,1.4,140
+2025-03-10,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,67,416,1.4,140
+2025-03-17,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,67,349,1.4,140
+2025-03-24,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,65,284,1.4,140
+2025-03-31,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,70,214,1.4,140
+2025-04-07,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,60,154,1.4,140
+2025-04-14,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,72,82,1.4,140
+2025-04-21,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,70,377,1.4,140
+2025-04-28,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,53,324,1.4,140
+2025-05-05,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,60,264,1.4,140
+2025-05-12,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,66,198,1.4,140
+2025-05-19,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,61,137,1.4,140
+2025-05-26,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,66,447,1.4,140
+2025-06-02,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,79,368,1.4,140
+2025-06-09,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,72,296,1.4,140
+2025-06-16,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,71,225,1.4,140
+2025-06-23,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,79,146,1.4,140
+2025-06-30,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,65,81,1.4,140
+2025-07-07,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,99,365,1.4,140
+2025-07-14,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,72,293,1.4,140
+2025-07-21,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,74,219,1.4,140
+2025-07-28,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,76,143,1.4,140
+2025-08-04,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,63,80,1.4,140
+2025-08-11,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,63,398,1.4,140
+2025-08-18,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,65,333,1.4,140
+2025-08-25,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,79,254,1.4,140
+2025-09-01,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,59,195,1.4,140
+2025-09-08,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,65,130,1.4,140
+2025-09-15,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,71,433,1.4,140
+2025-09-22,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,69,364,1.4,140
+2025-09-29,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,57,307,1.4,140
+2025-10-06,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,94,213,1.4,140
+2025-10-13,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,76,137,1.4,140
+2025-10-20,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,77,426,1.4,140
+2025-10-27,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,60,366,1.4,140
+2025-11-03,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,94,272,1.4,140
+2025-11-10,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,83,189,1.4,140
+2025-11-17,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,77,112,1.4,140
+2025-11-24,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,63,409,1.4,140
+2025-12-01,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,58,351,1.4,140
+2025-12-08,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,78,273,1.4,140
+2025-12-15,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,69,204,1.4,140
+2025-12-22,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,63,141,1.4,140
+2025-12-29,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,68,73,1.4,140
+2026-01-05,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,77,357,1.4,140
+2026-01-12,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,69,288,1.4,140
+2026-01-19,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,65,223,1.4,140
+2026-01-26,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,73,150,1.4,140
+2026-02-02,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,66,84,1.4,140
+2026-02-09,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,75,378,1.4,140
+2026-02-16,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,81,297,1.4,140
+2026-02-23,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,68,229,1.4,140
+2026-03-02,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,84,145,1.4,140
+2026-03-09,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,75,70,1.4,140
+2026-03-16,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,60,392,1.4,140
+2026-03-23,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,81,311,1.4,140
+2026-03-30,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,73,238,1.4,140
+2026-04-06,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,75,163,1.4,140
+2026-04-13,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,60,103,1.4,140
+2026-04-20,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,87,412,1.4,140
+2026-04-27,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,84,328,1.4,140
+2026-05-04,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,87,241,1.4,140
+2026-05-11,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,78,163,1.4,140
+2026-05-18,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,67,96,1.4,140
+2026-05-25,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,68,28,1.4,140
+2026-06-01,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,28,0,1.4,140
+2026-06-08,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,74,337,1.4,140
+2026-06-15,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,80,257,1.4,140
+2026-06-22,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,79,178,1.4,140
+2026-06-29,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,88,90,1.4,140
+2026-07-06,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,82,8,1.4,140
+2026-07-13,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,8,0,1.4,140
+2026-07-20,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,0,0,1.4,140
+2026-07-27,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,94,320,1.4,140
+2026-08-03,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,74,246,1.4,140
+2026-08-10,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,66,180,1.4,140
+2026-08-17,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,87,93,1.4,140
+2026-08-24,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,73,20,1.4,140
+2026-08-31,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,80,348,1.4,140
+2026-09-07,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,95,253,1.4,140
+2026-09-14,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,84,169,1.4,140
+2026-09-21,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,84,85,1.4,140
+2026-09-28,SKU-105,Oat Milk 1L,Dairy-free,Prishtina DC,78,408,1.4,140
+2025-01-06,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,46,224,1.6,90
+2025-01-13,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,37,187,1.6,90
+2025-01-20,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,53,134,1.6,90
+2025-01-27,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,46,88,1.6,90
+2025-02-03,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,42,263,1.6,90
+2025-02-10,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,59,204,1.6,90
+2025-02-17,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,47,157,1.6,90
+2025-02-24,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,46,111,1.6,90
+2025-03-03,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,41,70,1.6,90
+2025-03-10,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,28,267,1.6,90
+2025-03-17,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,48,219,1.6,90
+2025-03-24,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,56,163,1.6,90
+2025-03-31,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,38,125,1.6,90
+2025-04-07,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,51,74,1.6,90
+2025-04-14,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,42,265,1.6,90
+2025-04-21,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,54,211,1.6,90
+2025-04-28,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,57,154,1.6,90
+2025-05-05,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,48,106,1.6,90
+2025-05-12,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,50,56,1.6,90
+2025-05-19,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,45,252,1.6,90
+2025-05-26,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,43,209,1.6,90
+2025-06-02,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,51,158,1.6,90
+2025-06-09,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,40,118,1.6,90
+2025-06-16,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,65,53,1.6,90
+2025-06-23,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,43,255,1.6,90
+2025-06-30,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,46,209,1.6,90
+2025-07-07,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,64,145,1.6,90
+2025-07-14,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,42,103,1.6,90
+2025-07-21,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,55,48,1.6,90
+2025-07-28,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,53,241,1.6,90
+2025-08-04,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,44,197,1.6,90
+2025-08-11,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,56,141,1.6,90
+2025-08-18,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,54,87,1.6,90
+2025-08-25,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,60,270,1.6,90
+2025-09-01,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,51,219,1.6,90
+2025-09-08,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,59,160,1.6,90
+2025-09-15,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,48,112,1.6,90
+2025-09-22,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,45,67,1.6,90
+2025-09-29,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,46,259,1.6,90
+2025-10-06,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,43,216,1.6,90
+2025-10-13,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,36,180,1.6,90
+2025-10-20,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,64,116,1.6,90
+2025-10-27,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,44,72,1.6,90
+2025-11-03,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,28,278,1.6,90
+2025-11-10,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,52,226,1.6,90
+2025-11-17,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,47,179,1.6,90
+2025-11-24,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,41,138,1.6,90
+2025-12-01,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,43,95,1.6,90
+2025-12-08,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,52,43,1.6,90
+2025-12-15,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,38,236,1.6,90
+2025-12-22,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,55,181,1.6,90
+2025-12-29,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,48,133,1.6,90
+2026-01-05,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,40,93,1.6,90
+2026-01-12,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,54,39,1.6,90
+2026-01-19,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,53,220,1.6,90
+2026-01-26,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,41,179,1.6,90
+2026-02-02,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,47,132,1.6,90
+2026-02-09,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,48,84,1.6,90
+2026-02-16,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,42,281,1.6,90
+2026-02-23,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,41,240,1.6,90
+2026-03-02,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,48,192,1.6,90
+2026-03-09,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,55,137,1.6,90
+2026-03-16,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,44,93,1.6,90
+2026-03-23,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,67,26,1.6,90
+2026-03-30,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,43,232,1.6,90
+2026-04-06,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,39,193,1.6,90
+2026-04-13,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,51,142,1.6,90
+2026-04-20,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,53,89,1.6,90
+2026-04-27,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,46,299,1.6,90
+2026-05-04,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,53,246,1.6,90
+2026-05-11,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,52,194,1.6,90
+2026-05-18,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,51,143,1.6,90
+2026-05-25,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,56,87,1.6,90
+2026-06-01,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,55,295,1.6,90
+2026-06-08,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,53,242,1.6,90
+2026-06-15,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,51,191,1.6,90
+2026-06-22,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,47,144,1.6,90
+2026-06-29,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,46,98,1.6,90
+2026-07-06,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,48,50,1.6,90
+2026-07-13,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,48,268,1.6,90
+2026-07-20,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,51,217,1.6,90
+2026-07-27,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,59,158,1.6,90
+2026-08-03,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,62,96,1.6,90
+2026-08-10,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,52,44,1.6,90
+2026-08-17,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,42,266,1.6,90
+2026-08-24,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,51,215,1.6,90
+2026-08-31,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,44,171,1.6,90
+2026-09-07,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,55,116,1.6,90
+2026-09-14,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,48,68,1.6,90
+2026-09-21,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,52,275,1.6,90
+2026-09-28,SKU-106,Almond Milk 1L,Dairy-free,Prishtina DC,58,217,1.6,90
+2025-01-06,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,42,318,1.1,120
+2025-01-13,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,44,274,1.1,120
+2025-01-20,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,38,236,1.1,120
+2025-01-27,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,41,195,1.1,120
+2025-02-03,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,39,156,1.1,120
+2025-02-10,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,36,120,1.1,120
+2025-02-17,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,50,297,1.1,120
+2025-02-24,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,44,253,1.1,120
+2025-03-03,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,57,196,1.1,120
+2025-03-10,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,60,136,1.1,120
+2025-03-17,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,63,73,1.1,120
+2025-03-24,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,63,307,1.1,120
+2025-03-31,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,71,236,1.1,120
+2025-04-07,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,62,174,1.1,120
+2025-04-14,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,64,110,1.1,120
+2025-04-21,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,74,392,1.1,120
+2025-04-28,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,73,319,1.1,120
+2025-05-05,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,84,235,1.1,120
+2025-05-12,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,91,144,1.1,120
+2025-05-19,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,90,54,1.1,120
+2025-05-26,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,75,394,1.1,120
+2025-06-02,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,92,302,1.1,120
+2025-06-09,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,96,206,1.1,120
+2025-06-16,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,92,114,1.1,120
+2025-06-23,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,90,460,1.1,120
+2025-06-30,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,94,366,1.1,120
+2025-07-07,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,106,260,1.1,120
+2025-07-14,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,82,178,1.1,120
+2025-07-21,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,86,92,1.1,120
+2025-07-28,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,78,436,1.1,120
+2025-08-04,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,79,357,1.1,120
+2025-08-11,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,84,273,1.1,120
+2025-08-18,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,60,213,1.1,120
+2025-08-25,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,79,134,1.1,120
+2025-09-01,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,63,71,1.1,120
+2025-09-08,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,69,359,1.1,120
+2025-09-15,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,61,298,1.1,120
+2025-09-22,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,63,235,1.1,120
+2025-09-29,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,61,174,1.1,120
+2025-10-06,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,61,113,1.1,120
+2025-10-13,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,48,349,1.1,120
+2025-10-20,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,49,300,1.1,120
+2025-10-27,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,44,256,1.1,120
+2025-11-03,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,43,213,1.1,120
+2025-11-10,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,47,166,1.1,120
+2025-11-17,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,43,123,1.1,120
+2025-11-24,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,41,82,1.1,120
+2025-12-01,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,43,245,1.1,120
+2025-12-08,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,51,194,1.1,120
+2025-12-15,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,31,163,1.1,120
+2025-12-22,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,39,124,1.1,120
+2025-12-29,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,50,74,1.1,120
+2026-01-05,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,60,211,1.1,120
+2026-01-12,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,44,167,1.1,120
+2026-01-19,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,43,124,1.1,120
+2026-01-26,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,42,82,1.1,120
+2026-02-02,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,35,47,1.1,120
+2026-02-09,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,39,8,1.1,120
+2026-02-16,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,8,0,1.1,120
+2026-02-23,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,0,0,1.1,120
+2026-03-02,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,49,223,1.1,120
+2026-03-09,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,59,164,1.1,120
+2026-03-16,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,64,100,1.1,120
+2026-03-23,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,62,38,1.1,120
+2026-03-30,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,67,307,1.1,120
+2026-04-06,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,72,235,1.1,120
+2026-04-13,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,71,164,1.1,120
+2026-04-20,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,69,95,1.1,120
+2026-04-27,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,63,32,1.1,120
+2026-05-04,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,99,346,1.1,120
+2026-05-11,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,88,258,1.1,120
+2026-05-18,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,88,170,1.1,120
+2026-05-25,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,87,83,1.1,120
+2026-06-01,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,83,0,1.1,120
+2026-06-08,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,0,0,1.1,120
+2026-06-15,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,0,0,1.1,120
+2026-06-22,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,89,383,1.1,120
+2026-06-29,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,104,279,1.1,120
+2026-07-06,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,93,186,1.1,120
+2026-07-13,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,82,104,1.1,120
+2026-07-20,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,103,1,1.1,120
+2026-07-27,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,1,0,1.1,120
+2026-08-03,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,0,0,1.1,120
+2026-08-10,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,0,0,1.1,120
+2026-08-17,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,94,335,1.1,120
+2026-08-24,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,100,235,1.1,120
+2026-08-31,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,75,160,1.1,120
+2026-09-07,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,81,79,1.1,120
+2026-09-14,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,78,1,1.1,120
+2026-09-21,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,87,271,1.1,120
+2026-09-28,SKU-107,Dark Chocolate 100g,Snacks,Prishtina DC,62,209,1.1,120
+2025-01-06,SKU-108,Granola 500g,Snacks,Prishtina DC,17,139,2.9,52
+2025-01-13,SKU-108,Granola 500g,Snacks,Prishtina DC,24,115,2.9,52
+2025-01-20,SKU-108,Granola 500g,Snacks,Prishtina DC,23,92,2.9,52
+2025-01-27,SKU-108,Granola 500g,Snacks,Prishtina DC,32,60,2.9,52
+2025-02-03,SKU-108,Granola 500g,Snacks,Prishtina DC,28,32,2.9,52
+2025-02-10,SKU-108,Granola 500g,Snacks,Prishtina DC,20,134,2.9,52
+2025-02-17,SKU-108,Granola 500g,Snacks,Prishtina DC,30,104,2.9,52
+2025-02-24,SKU-108,Granola 500g,Snacks,Prishtina DC,19,85,2.9,52
+2025-03-03,SKU-108,Granola 500g,Snacks,Prishtina DC,22,63,2.9,52
+2025-03-10,SKU-108,Granola 500g,Snacks,Prishtina DC,23,40,2.9,52
+2025-03-17,SKU-108,Granola 500g,Snacks,Prishtina DC,24,145,2.9,52
+2025-03-24,SKU-108,Granola 500g,Snacks,Prishtina DC,36,109,2.9,52
+2025-03-31,SKU-108,Granola 500g,Snacks,Prishtina DC,25,84,2.9,52
+2025-04-07,SKU-108,Granola 500g,Snacks,Prishtina DC,20,64,2.9,52
+2025-04-14,SKU-108,Granola 500g,Snacks,Prishtina DC,30,34,2.9,52
+2025-04-21,SKU-108,Granola 500g,Snacks,Prishtina DC,31,141,2.9,52
+2025-04-28,SKU-108,Granola 500g,Snacks,Prishtina DC,24,117,2.9,52
+2025-05-05,SKU-108,Granola 500g,Snacks,Prishtina DC,24,93,2.9,52
+2025-05-12,SKU-108,Granola 500g,Snacks,Prishtina DC,35,58,2.9,52
+2025-05-19,SKU-108,Granola 500g,Snacks,Prishtina DC,28,30,2.9,52
+2025-05-26,SKU-108,Granola 500g,Snacks,Prishtina DC,25,151,2.9,52
+2025-06-02,SKU-108,Granola 500g,Snacks,Prishtina DC,32,119,2.9,52
+2025-06-09,SKU-108,Granola 500g,Snacks,Prishtina DC,23,96,2.9,52
+2025-06-16,SKU-108,Granola 500g,Snacks,Prishtina DC,23,73,2.9,52
+2025-06-23,SKU-108,Granola 500g,Snacks,Prishtina DC,24,49,2.9,52
+2025-06-30,SKU-108,Granola 500g,Snacks,Prishtina DC,23,175,2.9,52
+2025-07-07,SKU-108,Granola 500g,Snacks,Prishtina DC,36,139,2.9,52
+2025-07-14,SKU-108,Granola 500g,Snacks,Prishtina DC,36,103,2.9,52
+2025-07-21,SKU-108,Granola 500g,Snacks,Prishtina DC,33,70,2.9,52
+2025-07-28,SKU-108,Granola 500g,Snacks,Prishtina DC,30,40,2.9,52
+2025-08-04,SKU-108,Granola 500g,Snacks,Prishtina DC,31,156,2.9,52
+2025-08-11,SKU-108,Granola 500g,Snacks,Prishtina DC,37,119,2.9,52
+2025-08-18,SKU-108,Granola 500g,Snacks,Prishtina DC,27,92,2.9,52
+2025-08-25,SKU-108,Granola 500g,Snacks,Prishtina DC,23,69,2.9,52
+2025-09-01,SKU-108,Granola 500g,Snacks,Prishtina DC,30,39,2.9,52
+2025-09-08,SKU-108,Granola 500g,Snacks,Prishtina DC,21,160,2.9,52
+2025-09-15,SKU-108,Granola 500g,Snacks,Prishtina DC,28,132,2.9,52
+2025-09-22,SKU-108,Granola 500g,Snacks,Prishtina DC,28,104,2.9,52
+2025-09-29,SKU-108,Granola 500g,Snacks,Prishtina DC,24,80,2.9,52
+2025-10-06,SKU-108,Granola 500g,Snacks,Prishtina DC,24,56,2.9,52
+2025-10-13,SKU-108,Granola 500g,Snacks,Prishtina DC,28,28,2.9,52
+2025-10-20,SKU-108,Granola 500g,Snacks,Prishtina DC,21,140,2.9,52
+2025-10-27,SKU-108,Granola 500g,Snacks,Prishtina DC,29,111,2.9,52
+2025-11-03,SKU-108,Granola 500g,Snacks,Prishtina DC,30,81,2.9,52
+2025-11-10,SKU-108,Granola 500g,Snacks,Prishtina DC,18,63,2.9,52
+2025-11-17,SKU-108,Granola 500g,Snacks,Prishtina DC,28,35,2.9,52
+2025-11-24,SKU-108,Granola 500g,Snacks,Prishtina DC,25,138,2.9,52
+2025-12-01,SKU-108,Granola 500g,Snacks,Prishtina DC,29,109,2.9,52
+2025-12-08,SKU-108,Granola 500g,Snacks,Prishtina DC,24,85,2.9,52
+2025-12-15,SKU-108,Granola 500g,Snacks,Prishtina DC,27,58,2.9,52
+2025-12-22,SKU-108,Granola 500g,Snacks,Prishtina DC,16,42,2.9,52
+2025-12-29,SKU-108,Granola 500g,Snacks,Prishtina DC,27,142,2.9,52
+2026-01-05,SKU-108,Granola 500g,Snacks,Prishtina DC,20,122,2.9,52
+2026-01-12,SKU-108,Granola 500g,Snacks,Prishtina DC,24,98,2.9,52
+2026-01-19,SKU-108,Granola 500g,Snacks,Prishtina DC,19,79,2.9,52
+2026-01-26,SKU-108,Granola 500g,Snacks,Prishtina DC,33,46,2.9,52
+2026-02-02,SKU-108,Granola 500g,Snacks,Prishtina DC,31,146,2.9,52
+2026-02-09,SKU-108,Granola 500g,Snacks,Prishtina DC,19,127,2.9,52
+2026-02-16,SKU-108,Granola 500g,Snacks,Prishtina DC,27,100,2.9,52
+2026-02-23,SKU-108,Granola 500g,Snacks,Prishtina DC,22,78,2.9,52
+2026-03-02,SKU-108,Granola 500g,Snacks,Prishtina DC,26,52,2.9,52
+2026-03-09,SKU-108,Granola 500g,Snacks,Prishtina DC,26,164,2.9,52
+2026-03-16,SKU-108,Granola 500g,Snacks,Prishtina DC,23,141,2.9,52
+2026-03-23,SKU-108,Granola 500g,Snacks,Prishtina DC,36,105,2.9,52
+2026-03-30,SKU-108,Granola 500g,Snacks,Prishtina DC,29,76,2.9,52
+2026-04-06,SKU-108,Granola 500g,Snacks,Prishtina DC,31,45,2.9,52
+2026-04-13,SKU-108,Granola 500g,Snacks,Prishtina DC,32,161,2.9,52
+2026-04-20,SKU-108,Granola 500g,Snacks,Prishtina DC,42,119,2.9,52
+2026-04-27,SKU-108,Granola 500g,Snacks,Prishtina DC,33,86,2.9,52
+2026-05-04,SKU-108,Granola 500g,Snacks,Prishtina DC,35,51,2.9,52
+2026-05-11,SKU-108,Granola 500g,Snacks,Prishtina DC,35,171,2.9,52
+2026-05-18,SKU-108,Granola 500g,Snacks,Prishtina DC,26,145,2.9,52
+2026-05-25,SKU-108,Granola 500g,Snacks,Prishtina DC,31,114,2.9,52
+2026-06-01,SKU-108,Granola 500g,Snacks,Prishtina DC,33,81,2.9,52
+2026-06-08,SKU-108,Granola 500g,Snacks,Prishtina DC,40,41,2.9,52
+2026-06-15,SKU-108,Granola 500g,Snacks,Prishtina DC,38,163,2.9,52
+2026-06-22,SKU-108,Granola 500g,Snacks,Prishtina DC,33,130,2.9,52
+2026-06-29,SKU-108,Granola 500g,Snacks,Prishtina DC,35,95,2.9,52
+2026-07-06,SKU-108,Granola 500g,Snacks,Prishtina DC,30,65,2.9,52
+2026-07-13,SKU-108,Granola 500g,Snacks,Prishtina DC,30,35,2.9,52
+2026-07-20,SKU-108,Granola 500g,Snacks,Prishtina DC,32,164,2.9,52
+2026-07-27,SKU-108,Granola 500g,Snacks,Prishtina DC,33,131,2.9,52
+2026-08-03,SKU-108,Granola 500g,Snacks,Prishtina DC,35,96,2.9,52
+2026-08-10,SKU-108,Granola 500g,Snacks,Prishtina DC,29,67,2.9,52
+2026-08-17,SKU-108,Granola 500g,Snacks,Prishtina DC,25,42,2.9,52
+2026-08-24,SKU-108,Granola 500g,Snacks,Prishtina DC,25,173,2.9,52
+2026-08-31,SKU-108,Granola 500g,Snacks,Prishtina DC,30,143,2.9,52
+2026-09-07,SKU-108,Granola 500g,Snacks,Prishtina DC,26,117,2.9,52
+2026-09-14,SKU-108,Granola 500g,Snacks,Prishtina DC,27,90,2.9,52
+2026-09-21,SKU-108,Granola 500g,Snacks,Prishtina DC,28,62,2.9,52
+2026-09-28,SKU-108,Granola 500g,Snacks,Prishtina DC,30,32,2.9,52
+2025-01-06,SKU-109,Honey 450g,Pantry,Prishtina DC,9,75,4.5,28
+2025-01-13,SKU-109,Honey 450g,Pantry,Prishtina DC,8,67,4.5,28
+2025-01-20,SKU-109,Honey 450g,Pantry,Prishtina DC,12,55,4.5,28
+2025-01-27,SKU-109,Honey 450g,Pantry,Prishtina DC,12,43,4.5,28
+2025-02-03,SKU-109,Honey 450g,Pantry,Prishtina DC,12,31,4.5,28
+2025-02-10,SKU-109,Honey 450g,Pantry,Prishtina DC,14,17,4.5,28
+2025-02-17,SKU-109,Honey 450g,Pantry,Prishtina DC,13,64,4.5,28
+2025-02-24,SKU-109,Honey 450g,Pantry,Prishtina DC,14,50,4.5,28
+2025-03-03,SKU-109,Honey 450g,Pantry,Prishtina DC,14,36,4.5,28
+2025-03-10,SKU-109,Honey 450g,Pantry,Prishtina DC,19,17,4.5,28
+2025-03-17,SKU-109,Honey 450g,Pantry,Prishtina DC,20,65,4.5,28
+2025-03-24,SKU-109,Honey 450g,Pantry,Prishtina DC,19,46,4.5,28
+2025-03-31,SKU-109,Honey 450g,Pantry,Prishtina DC,17,29,4.5,28
+2025-04-07,SKU-109,Honey 450g,Pantry,Prishtina DC,24,5,4.5,28
+2025-04-14,SKU-109,Honey 450g,Pantry,Prishtina DC,18,64,4.5,28
+2025-04-21,SKU-109,Honey 450g,Pantry,Prishtina DC,12,52,4.5,28
+2025-04-28,SKU-109,Honey 450g,Pantry,Prishtina DC,10,42,4.5,28
+2025-05-05,SKU-109,Honey 450g,Pantry,Prishtina DC,17,25,4.5,28
+2025-05-12,SKU-109,Honey 450g,Pantry,Prishtina DC,19,91,4.5,28
+2025-05-19,SKU-109,Honey 450g,Pantry,Prishtina DC,25,66,4.5,28
+2025-05-26,SKU-109,Honey 450g,Pantry,Prishtina DC,18,48,4.5,28
+2025-06-02,SKU-109,Honey 450g,Pantry,Prishtina DC,19,29,4.5,28
+2025-06-09,SKU-109,Honey 450g,Pantry,Prishtina DC,19,10,4.5,28
+2025-06-16,SKU-109,Honey 450g,Pantry,Prishtina DC,16,84,4.5,28
+2025-06-23,SKU-109,Honey 450g,Pantry,Prishtina DC,21,63,4.5,28
+2025-06-30,SKU-109,Honey 450g,Pantry,Prishtina DC,21,42,4.5,28
+2025-07-07,SKU-109,Honey 450g,Pantry,Prishtina DC,16,26,4.5,28
+2025-07-14,SKU-109,Honey 450g,Pantry,Prishtina DC,15,102,4.5,28
+2025-07-21,SKU-109,Honey 450g,Pantry,Prishtina DC,12,90,4.5,28
+2025-07-28,SKU-109,Honey 450g,Pantry,Prishtina DC,20,70,4.5,28
+2025-08-04,SKU-109,Honey 450g,Pantry,Prishtina DC,14,56,4.5,28
+2025-08-11,SKU-109,Honey 450g,Pantry,Prishtina DC,12,44,4.5,28
+2025-08-18,SKU-109,Honey 450g,Pantry,Prishtina DC,16,28,4.5,28
+2025-08-25,SKU-109,Honey 450g,Pantry,Prishtina DC,21,91,4.5,28
+2025-09-01,SKU-109,Honey 450g,Pantry,Prishtina DC,13,78,4.5,28
+2025-09-08,SKU-109,Honey 450g,Pantry,Prishtina DC,12,66,4.5,28
+2025-09-15,SKU-109,Honey 450g,Pantry,Prishtina DC,15,51,4.5,28
+2025-09-22,SKU-109,Honey 450g,Pantry,Prishtina DC,15,36,4.5,28
+2025-09-29,SKU-109,Honey 450g,Pantry,Prishtina DC,18,18,4.5,28
+2025-10-06,SKU-109,Honey 450g,Pantry,Prishtina DC,10,79,4.5,28
+2025-10-13,SKU-109,Honey 450g,Pantry,Prishtina DC,8,71,4.5,28
+2025-10-20,SKU-109,Honey 450g,Pantry,Prishtina DC,10,61,4.5,28
+2025-10-27,SKU-109,Honey 450g,Pantry,Prishtina DC,12,49,4.5,28
+2025-11-03,SKU-109,Honey 450g,Pantry,Prishtina DC,9,40,4.5,28
+2025-11-10,SKU-109,Honey 450g,Pantry,Prishtina DC,7,33,4.5,28
+2025-11-17,SKU-109,Honey 450g,Pantry,Prishtina DC,12,21,4.5,28
+2025-11-24,SKU-109,Honey 450g,Pantry,Prishtina DC,13,67,4.5,28
+2025-12-01,SKU-109,Honey 450g,Pantry,Prishtina DC,7,60,4.5,28
+2025-12-08,SKU-109,Honey 450g,Pantry,Prishtina DC,16,44,4.5,28
+2025-12-15,SKU-109,Honey 450g,Pantry,Prishtina DC,12,32,4.5,28
+2025-12-22,SKU-109,Honey 450g,Pantry,Prishtina DC,17,15,4.5,28
+2025-12-29,SKU-109,Honey 450g,Pantry,Prishtina DC,14,58,4.5,28
+2026-01-05,SKU-109,Honey 450g,Pantry,Prishtina DC,10,48,4.5,28
+2026-01-12,SKU-109,Honey 450g,Pantry,Prishtina DC,6,42,4.5,28
+2026-01-19,SKU-109,Honey 450g,Pantry,Prishtina DC,18,24,4.5,28
+2026-01-26,SKU-109,Honey 450g,Pantry,Prishtina DC,8,76,4.5,28
+2026-02-02,SKU-109,Honey 450g,Pantry,Prishtina DC,11,65,4.5,28
+2026-02-09,SKU-109,Honey 450g,Pantry,Prishtina DC,11,54,4.5,28
+2026-02-16,SKU-109,Honey 450g,Pantry,Prishtina DC,13,41,4.5,28
+2026-02-23,SKU-109,Honey 450g,Pantry,Prishtina DC,11,30,4.5,28
+2026-03-02,SKU-109,Honey 450g,Pantry,Prishtina DC,15,15,4.5,28
+2026-03-09,SKU-109,Honey 450g,Pantry,Prishtina DC,14,72,4.5,28
+2026-03-16,SKU-109,Honey 450g,Pantry,Prishtina DC,10,62,4.5,28
+2026-03-23,SKU-109,Honey 450g,Pantry,Prishtina DC,13,49,4.5,28
+2026-03-30,SKU-109,Honey 450g,Pantry,Prishtina DC,12,37,4.5,28
+2026-04-06,SKU-109,Honey 450g,Pantry,Prishtina DC,19,18,4.5,28
+2026-04-13,SKU-109,Honey 450g,Pantry,Prishtina DC,13,88,4.5,28
+2026-04-20,SKU-109,Honey 450g,Pantry,Prishtina DC,15,73,4.5,28
+2026-04-27,SKU-109,Honey 450g,Pantry,Prishtina DC,18,55,4.5,28
+2026-05-04,SKU-109,Honey 450g,Pantry,Prishtina DC,21,34,4.5,28
+2026-05-11,SKU-109,Honey 450g,Pantry,Prishtina DC,17,17,4.5,28
+2026-05-18,SKU-109,Honey 450g,Pantry,Prishtina DC,22,88,4.5,28
+2026-05-25,SKU-109,Honey 450g,Pantry,Prishtina DC,26,62,4.5,28
+2026-06-01,SKU-109,Honey 450g,Pantry,Prishtina DC,24,38,4.5,28
+2026-06-08,SKU-109,Honey 450g,Pantry,Prishtina DC,16,22,4.5,28
+2026-06-15,SKU-109,Honey 450g,Pantry,Prishtina DC,15,105,4.5,28
+2026-06-22,SKU-109,Honey 450g,Pantry,Prishtina DC,21,84,4.5,28
+2026-06-29,SKU-109,Honey 450g,Pantry,Prishtina DC,26,58,4.5,28
+2026-07-06,SKU-109,Honey 450g,Pantry,Prishtina DC,16,42,4.5,28
+2026-07-13,SKU-109,Honey 450g,Pantry,Prishtina DC,20,22,4.5,28
+2026-07-20,SKU-109,Honey 450g,Pantry,Prishtina DC,14,106,4.5,28
+2026-07-27,SKU-109,Honey 450g,Pantry,Prishtina DC,10,96,4.5,28
+2026-08-03,SKU-109,Honey 450g,Pantry,Prishtina DC,30,66,4.5,28
+2026-08-10,SKU-109,Honey 450g,Pantry,Prishtina DC,22,44,4.5,28
+2026-08-17,SKU-109,Honey 450g,Pantry,Prishtina DC,23,21,4.5,28
+2026-08-24,SKU-109,Honey 450g,Pantry,Prishtina DC,15,97,4.5,28
+2026-08-31,SKU-109,Honey 450g,Pantry,Prishtina DC,12,85,4.5,28
+2026-09-07,SKU-109,Honey 450g,Pantry,Prishtina DC,12,73,4.5,28
+2026-09-14,SKU-109,Honey 450g,Pantry,Prishtina DC,13,60,4.5,28
+2026-09-21,SKU-109,Honey 450g,Pantry,Prishtina DC,13,47,4.5,28
+2026-09-28,SKU-109,Honey 450g,Pantry,Prishtina DC,18,29,4.5,28
+2025-01-06,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,24,96,6.8,40
+2025-01-13,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,15,81,6.8,40
+2025-01-20,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,12,69,6.8,40
+2025-01-27,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,19,50,6.8,40
+2025-02-03,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,17,33,6.8,40
+2025-02-10,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,12,118,6.8,40
+2025-02-17,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,12,106,6.8,40
+2025-02-24,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,23,83,6.8,40
+2025-03-03,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,16,67,6.8,40
+2025-03-10,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,23,44,6.8,40
+2025-03-17,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,26,18,6.8,40
+2025-03-24,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,19,100,6.8,40
+2025-03-31,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,23,77,6.8,40
+2025-04-07,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,19,58,6.8,40
+2025-04-14,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,15,43,6.8,40
+2025-04-21,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,22,21,6.8,40
+2025-04-28,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,22,104,6.8,40
+2025-05-05,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,29,75,6.8,40
+2025-05-12,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,19,56,6.8,40
+2025-05-19,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,25,31,6.8,40
+2025-05-26,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,17,122,6.8,40
+2025-06-02,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,21,101,6.8,40
+2025-06-09,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,21,80,6.8,40
+2025-06-16,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,19,61,6.8,40
+2025-06-23,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,21,40,6.8,40
+2025-06-30,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,25,124,6.8,40
+2025-07-07,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,17,107,6.8,40
+2025-07-14,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,32,75,6.8,40
+2025-07-21,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,22,53,6.8,40
+2025-07-28,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,22,31,6.8,40
+2025-08-04,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,20,120,6.8,40
+2025-08-11,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,20,100,6.8,40
+2025-08-18,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,17,83,6.8,40
+2025-08-25,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,14,69,6.8,40
+2025-09-01,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,14,55,6.8,40
+2025-09-08,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,25,30,6.8,40
+2025-09-15,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,24,113,6.8,40
+2025-09-22,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,29,84,6.8,40
+2025-09-29,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,11,73,6.8,40
+2025-10-06,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,21,52,6.8,40
+2025-10-13,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,22,30,6.8,40
+2025-10-20,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,20,115,6.8,40
+2025-10-27,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,19,96,6.8,40
+2025-11-03,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,22,74,6.8,40
+2025-11-10,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,15,59,6.8,40
+2025-11-17,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,25,34,6.8,40
+2025-11-24,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,26,111,6.8,40
+2025-12-01,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,16,95,6.8,40
+2025-12-08,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,22,73,6.8,40
+2025-12-15,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,22,51,6.8,40
+2025-12-22,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,24,27,6.8,40
+2025-12-29,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,12,118,6.8,40
+2026-01-05,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,18,100,6.8,40
+2026-01-12,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,18,82,6.8,40
+2026-01-19,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,35,47,6.8,40
+2026-01-26,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,14,33,6.8,40
+2026-02-02,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,21,117,6.8,40
+2026-02-09,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,26,91,6.8,40
+2026-02-16,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,14,77,6.8,40
+2026-02-23,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,29,48,6.8,40
+2026-03-02,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,19,29,6.8,40
+2026-03-09,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,19,118,6.8,40
+2026-03-16,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,14,104,6.8,40
+2026-03-23,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,23,81,6.8,40
+2026-03-30,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,16,65,6.8,40
+2026-04-06,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,27,38,6.8,40
+2026-04-13,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,28,122,6.8,40
+2026-04-20,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,25,97,6.8,40
+2026-04-27,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,23,74,6.8,40
+2026-05-04,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,28,46,6.8,40
+2026-05-11,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,30,16,6.8,40
+2026-05-18,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,20,112,6.8,40
+2026-05-25,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,21,91,6.8,40
+2026-06-01,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,16,75,6.8,40
+2026-06-08,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,36,39,6.8,40
+2026-06-15,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,21,136,6.8,40
+2026-06-22,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,25,111,6.8,40
+2026-06-29,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,28,83,6.8,40
+2026-07-06,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,32,51,6.8,40
+2026-07-13,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,23,28,6.8,40
+2026-07-20,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,28,118,6.8,40
+2026-07-27,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,20,98,6.8,40
+2026-08-03,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,24,74,6.8,40
+2026-08-10,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,20,54,6.8,40
+2026-08-17,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,21,33,6.8,40
+2026-08-24,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,19,131,6.8,40
+2026-08-31,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,25,106,6.8,40
+2026-09-07,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,21,85,6.8,40
+2026-09-14,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,22,63,6.8,40
+2026-09-21,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,18,45,6.8,40
+2026-09-28,SKU-110,Olive Oil 750ml,Pantry,Prishtina DC,24,21,6.8,40
+2025-01-06,SKU-111,Paper Cups 50,Supplies,Prishtina DC,30,174,2.2,68
+2025-01-13,SKU-111,Paper Cups 50,Supplies,Prishtina DC,25,149,2.2,68
+2025-01-20,SKU-111,Paper Cups 50,Supplies,Prishtina DC,29,120,2.2,68
+2025-01-27,SKU-111,Paper Cups 50,Supplies,Prishtina DC,32,88,2.2,68
+2025-02-03,SKU-111,Paper Cups 50,Supplies,Prishtina DC,29,59,2.2,68
+2025-02-10,SKU-111,Paper Cups 50,Supplies,Prishtina DC,34,172,2.2,68
+2025-02-17,SKU-111,Paper Cups 50,Supplies,Prishtina DC,39,133,2.2,68
+2025-02-24,SKU-111,Paper Cups 50,Supplies,Prishtina DC,36,97,2.2,68
+2025-03-03,SKU-111,Paper Cups 50,Supplies,Prishtina DC,34,63,2.2,68
+2025-03-10,SKU-111,Paper Cups 50,Supplies,Prishtina DC,38,187,2.2,68
+2025-03-17,SKU-111,Paper Cups 50,Supplies,Prishtina DC,37,150,2.2,68
+2025-03-24,SKU-111,Paper Cups 50,Supplies,Prishtina DC,40,110,2.2,68
+2025-03-31,SKU-111,Paper Cups 50,Supplies,Prishtina DC,33,77,2.2,68
+2025-04-07,SKU-111,Paper Cups 50,Supplies,Prishtina DC,40,37,2.2,68
+2025-04-14,SKU-111,Paper Cups 50,Supplies,Prishtina DC,42,179,2.2,68
+2025-04-21,SKU-111,Paper Cups 50,Supplies,Prishtina DC,50,129,2.2,68
+2025-04-28,SKU-111,Paper Cups 50,Supplies,Prishtina DC,43,86,2.2,68
+2025-05-05,SKU-111,Paper Cups 50,Supplies,Prishtina DC,29,57,2.2,68
+2025-05-12,SKU-111,Paper Cups 50,Supplies,Prishtina DC,44,212,2.2,68
+2025-05-19,SKU-111,Paper Cups 50,Supplies,Prishtina DC,31,181,2.2,68
+2025-05-26,SKU-111,Paper Cups 50,Supplies,Prishtina DC,42,139,2.2,68
+2025-06-02,SKU-111,Paper Cups 50,Supplies,Prishtina DC,41,98,2.2,68
+2025-06-09,SKU-111,Paper Cups 50,Supplies,Prishtina DC,45,53,2.2,68
+2025-06-16,SKU-111,Paper Cups 50,Supplies,Prishtina DC,52,212,2.2,68
+2025-06-23,SKU-111,Paper Cups 50,Supplies,Prishtina DC,47,165,2.2,68
+2025-06-30,SKU-111,Paper Cups 50,Supplies,Prishtina DC,43,122,2.2,68
+2025-07-07,SKU-111,Paper Cups 50,Supplies,Prishtina DC,41,81,2.2,68
+2025-07-14,SKU-111,Paper Cups 50,Supplies,Prishtina DC,47,34,2.2,68
+2025-07-21,SKU-111,Paper Cups 50,Supplies,Prishtina DC,46,198,2.2,68
+2025-07-28,SKU-111,Paper Cups 50,Supplies,Prishtina DC,53,145,2.2,68
+2025-08-04,SKU-111,Paper Cups 50,Supplies,Prishtina DC,36,109,2.2,68
+2025-08-11,SKU-111,Paper Cups 50,Supplies,Prishtina DC,26,83,2.2,68
+2025-08-18,SKU-111,Paper Cups 50,Supplies,Prishtina DC,38,45,2.2,68
+2025-08-25,SKU-111,Paper Cups 50,Supplies,Prishtina DC,57,186,2.2,68
+2025-09-01,SKU-111,Paper Cups 50,Supplies,Prishtina DC,38,148,2.2,68
+2025-09-08,SKU-111,Paper Cups 50,Supplies,Prishtina DC,43,105,2.2,68
+2025-09-15,SKU-111,Paper Cups 50,Supplies,Prishtina DC,38,67,2.2,68
+2025-09-22,SKU-111,Paper Cups 50,Supplies,Prishtina DC,39,211,2.2,68
+2025-09-29,SKU-111,Paper Cups 50,Supplies,Prishtina DC,33,178,2.2,68
+2025-10-06,SKU-111,Paper Cups 50,Supplies,Prishtina DC,25,153,2.2,68
+2025-10-13,SKU-111,Paper Cups 50,Supplies,Prishtina DC,37,116,2.2,68
+2025-10-20,SKU-111,Paper Cups 50,Supplies,Prishtina DC,35,81,2.2,68
+2025-10-27,SKU-111,Paper Cups 50,Supplies,Prishtina DC,29,52,2.2,68
+2025-11-03,SKU-111,Paper Cups 50,Supplies,Prishtina DC,32,180,2.2,68
+2025-11-10,SKU-111,Paper Cups 50,Supplies,Prishtina DC,29,151,2.2,68
+2025-11-17,SKU-111,Paper Cups 50,Supplies,Prishtina DC,27,124,2.2,68
+2025-11-24,SKU-111,Paper Cups 50,Supplies,Prishtina DC,21,103,2.2,68
+2025-12-01,SKU-111,Paper Cups 50,Supplies,Prishtina DC,19,84,2.2,68
+2025-12-08,SKU-111,Paper Cups 50,Supplies,Prishtina DC,26,58,2.2,68
+2025-12-15,SKU-111,Paper Cups 50,Supplies,Prishtina DC,28,178,2.2,68
+2025-12-22,SKU-111,Paper Cups 50,Supplies,Prishtina DC,25,153,2.2,68
+2025-12-29,SKU-111,Paper Cups 50,Supplies,Prishtina DC,29,124,2.2,68
+2026-01-05,SKU-111,Paper Cups 50,Supplies,Prishtina DC,31,93,2.2,68
+2026-01-12,SKU-111,Paper Cups 50,Supplies,Prishtina DC,29,64,2.2,68
+2026-01-19,SKU-111,Paper Cups 50,Supplies,Prishtina DC,31,184,2.2,68
+2026-01-26,SKU-111,Paper Cups 50,Supplies,Prishtina DC,40,144,2.2,68
+2026-02-02,SKU-111,Paper Cups 50,Supplies,Prishtina DC,21,123,2.2,68
+2026-02-09,SKU-111,Paper Cups 50,Supplies,Prishtina DC,31,92,2.2,68
+2026-02-16,SKU-111,Paper Cups 50,Supplies,Prishtina DC,26,66,2.2,68
+2026-02-23,SKU-111,Paper Cups 50,Supplies,Prishtina DC,26,206,2.2,68
+2026-03-02,SKU-111,Paper Cups 50,Supplies,Prishtina DC,31,175,2.2,68
+2026-03-09,SKU-111,Paper Cups 50,Supplies,Prishtina DC,33,142,2.2,68
+2026-03-16,SKU-111,Paper Cups 50,Supplies,Prishtina DC,28,114,2.2,68
+2026-03-23,SKU-111,Paper Cups 50,Supplies,Prishtina DC,40,74,2.2,68
+2026-03-30,SKU-111,Paper Cups 50,Supplies,Prishtina DC,31,43,2.2,68
+2026-04-06,SKU-111,Paper Cups 50,Supplies,Prishtina DC,40,197,2.2,68
+2026-04-13,SKU-111,Paper Cups 50,Supplies,Prishtina DC,45,152,2.2,68
+2026-04-20,SKU-111,Paper Cups 50,Supplies,Prishtina DC,39,113,2.2,68
+2026-04-27,SKU-111,Paper Cups 50,Supplies,Prishtina DC,45,68,2.2,68
+2026-05-04,SKU-111,Paper Cups 50,Supplies,Prishtina DC,38,242,2.2,68
+2026-05-11,SKU-111,Paper Cups 50,Supplies,Prishtina DC,32,210,2.2,68
+2026-05-18,SKU-111,Paper Cups 50,Supplies,Prishtina DC,51,159,2.2,68
+2026-05-25,SKU-111,Paper Cups 50,Supplies,Prishtina DC,40,119,2.2,68
+2026-06-01,SKU-111,Paper Cups 50,Supplies,Prishtina DC,37,82,2.2,68
+2026-06-08,SKU-111,Paper Cups 50,Supplies,Prishtina DC,39,43,2.2,68
+2026-06-15,SKU-111,Paper Cups 50,Supplies,Prishtina DC,49,222,2.2,68
+2026-06-22,SKU-111,Paper Cups 50,Supplies,Prishtina DC,50,172,2.2,68
+2026-06-29,SKU-111,Paper Cups 50,Supplies,Prishtina DC,45,127,2.2,68
+2026-07-06,SKU-111,Paper Cups 50,Supplies,Prishtina DC,46,81,2.2,68
+2026-07-13,SKU-111,Paper Cups 50,Supplies,Prishtina DC,40,41,2.2,68
+2026-07-20,SKU-111,Paper Cups 50,Supplies,Prishtina DC,36,233,2.2,68
+2026-07-27,SKU-111,Paper Cups 50,Supplies,Prishtina DC,36,197,2.2,68
+2026-08-03,SKU-111,Paper Cups 50,Supplies,Prishtina DC,46,151,2.2,68
+2026-08-10,SKU-111,Paper Cups 50,Supplies,Prishtina DC,53,98,2.2,68
+2026-08-17,SKU-111,Paper Cups 50,Supplies,Prishtina DC,45,53,2.2,68
+2026-08-24,SKU-111,Paper Cups 50,Supplies,Prishtina DC,35,233,2.2,68
+2026-08-31,SKU-111,Paper Cups 50,Supplies,Prishtina DC,53,180,2.2,68
+2026-09-07,SKU-111,Paper Cups 50,Supplies,Prishtina DC,31,149,2.2,68
+2026-09-14,SKU-111,Paper Cups 50,Supplies,Prishtina DC,33,116,2.2,68
+2026-09-21,SKU-111,Paper Cups 50,Supplies,Prishtina DC,34,82,2.2,68
+2026-09-28,SKU-111,Paper Cups 50,Supplies,Prishtina DC,36,46,2.2,68
+2025-01-06,SKU-112,Reusable Bottle,Supplies,Prishtina DC,5,49,5.5,18
+2025-01-13,SKU-112,Reusable Bottle,Supplies,Prishtina DC,6,43,5.5,18
+2025-01-20,SKU-112,Reusable Bottle,Supplies,Prishtina DC,8,35,5.5,18
+2025-01-27,SKU-112,Reusable Bottle,Supplies,Prishtina DC,9,26,5.5,18
+2025-02-03,SKU-112,Reusable Bottle,Supplies,Prishtina DC,3,23,5.5,18
+2025-02-10,SKU-112,Reusable Bottle,Supplies,Prishtina DC,6,17,5.5,18
+2025-02-17,SKU-112,Reusable Bottle,Supplies,Prishtina DC,12,38,5.5,18
+2025-02-24,SKU-112,Reusable Bottle,Supplies,Prishtina DC,3,35,5.5,18
+2025-03-03,SKU-112,Reusable Bottle,Supplies,Prishtina DC,2,33,5.5,18
+2025-03-10,SKU-112,Reusable Bottle,Supplies,Prishtina DC,10,23,5.5,18
+2025-03-17,SKU-112,Reusable Bottle,Supplies,Prishtina DC,8,15,5.5,18
+2025-03-24,SKU-112,Reusable Bottle,Supplies,Prishtina DC,8,51,5.5,18
+2025-03-31,SKU-112,Reusable Bottle,Supplies,Prishtina DC,9,42,5.5,18
+2025-04-07,SKU-112,Reusable Bottle,Supplies,Prishtina DC,6,36,5.5,18
+2025-04-14,SKU-112,Reusable Bottle,Supplies,Prishtina DC,10,26,5.5,18
+2025-04-21,SKU-112,Reusable Bottle,Supplies,Prishtina DC,8,18,5.5,18
+2025-04-28,SKU-112,Reusable Bottle,Supplies,Prishtina DC,10,65,5.5,18
+2025-05-05,SKU-112,Reusable Bottle,Supplies,Prishtina DC,12,53,5.5,18
+2025-05-12,SKU-112,Reusable Bottle,Supplies,Prishtina DC,13,40,5.5,18
+2025-05-19,SKU-112,Reusable Bottle,Supplies,Prishtina DC,6,34,5.5,18
+2025-05-26,SKU-112,Reusable Bottle,Supplies,Prishtina DC,16,18,5.5,18
+2025-06-02,SKU-112,Reusable Bottle,Supplies,Prishtina DC,12,71,5.5,18
+2025-06-09,SKU-112,Reusable Bottle,Supplies,Prishtina DC,13,58,5.5,18
+2025-06-16,SKU-112,Reusable Bottle,Supplies,Prishtina DC,15,43,5.5,18
+2025-06-23,SKU-112,Reusable Bottle,Supplies,Prishtina DC,16,27,5.5,18
+2025-06-30,SKU-112,Reusable Bottle,Supplies,Prishtina DC,14,13,5.5,18
+2025-07-07,SKU-112,Reusable Bottle,Supplies,Prishtina DC,12,69,5.5,18
+2025-07-14,SKU-112,Reusable Bottle,Supplies,Prishtina DC,8,61,5.5,18
+2025-07-21,SKU-112,Reusable Bottle,Supplies,Prishtina DC,12,49,5.5,18
+2025-07-28,SKU-112,Reusable Bottle,Supplies,Prishtina DC,8,41,5.5,18
+2025-08-04,SKU-112,Reusable Bottle,Supplies,Prishtina DC,14,27,5.5,18
+2025-08-11,SKU-112,Reusable Bottle,Supplies,Prishtina DC,16,11,5.5,18
+2025-08-18,SKU-112,Reusable Bottle,Supplies,Prishtina DC,11,61,5.5,18
+2025-08-25,SKU-112,Reusable Bottle,Supplies,Prishtina DC,4,57,5.5,18
+2025-09-01,SKU-112,Reusable Bottle,Supplies,Prishtina DC,13,44,5.5,18
+2025-09-08,SKU-112,Reusable Bottle,Supplies,Prishtina DC,11,33,5.5,18
+2025-09-15,SKU-112,Reusable Bottle,Supplies,Prishtina DC,8,25,5.5,18
+2025-09-22,SKU-112,Reusable Bottle,Supplies,Prishtina DC,7,18,5.5,18
+2025-09-29,SKU-112,Reusable Bottle,Supplies,Prishtina DC,9,56,5.5,18
+2025-10-06,SKU-112,Reusable Bottle,Supplies,Prishtina DC,11,45,5.5,18
+2025-10-13,SKU-112,Reusable Bottle,Supplies,Prishtina DC,7,38,5.5,18
+2025-10-20,SKU-112,Reusable Bottle,Supplies,Prishtina DC,9,29,5.5,18
+2025-10-27,SKU-112,Reusable Bottle,Supplies,Prishtina DC,8,21,5.5,18
+2025-11-03,SKU-112,Reusable Bottle,Supplies,Prishtina DC,6,15,5.5,18
+2025-11-10,SKU-112,Reusable Bottle,Supplies,Prishtina DC,6,42,5.5,18
+2025-11-17,SKU-112,Reusable Bottle,Supplies,Prishtina DC,4,38,5.5,18
+2025-11-24,SKU-112,Reusable Bottle,Supplies,Prishtina DC,2,36,5.5,18
+2025-12-01,SKU-112,Reusable Bottle,Supplies,Prishtina DC,6,30,5.5,18
+2025-12-08,SKU-112,Reusable Bottle,Supplies,Prishtina DC,4,26,5.5,18
+2025-12-15,SKU-112,Reusable Bottle,Supplies,Prishtina DC,8,18,5.5,18
+2025-12-22,SKU-112,Reusable Bottle,Supplies,Prishtina DC,3,42,5.5,18
+2025-12-29,SKU-112,Reusable Bottle,Supplies,Prishtina DC,2,40,5.5,18
+2026-01-05,SKU-112,Reusable Bottle,Supplies,Prishtina DC,6,34,5.5,18
+2026-01-12,SKU-112,Reusable Bottle,Supplies,Prishtina DC,3,31,5.5,18
+2026-01-19,SKU-112,Reusable Bottle,Supplies,Prishtina DC,5,26,5.5,18
+2026-01-26,SKU-112,Reusable Bottle,Supplies,Prishtina DC,5,21,5.5,18
+2026-02-02,SKU-112,Reusable Bottle,Supplies,Prishtina DC,8,13,5.5,18
+2026-02-09,SKU-112,Reusable Bottle,Supplies,Prishtina DC,4,42,5.5,18
+2026-02-16,SKU-112,Reusable Bottle,Supplies,Prishtina DC,9,33,5.5,18
+2026-02-23,SKU-112,Reusable Bottle,Supplies,Prishtina DC,10,23,5.5,18
+2026-03-02,SKU-112,Reusable Bottle,Supplies,Prishtina DC,8,15,5.5,18
+2026-03-09,SKU-112,Reusable Bottle,Supplies,Prishtina DC,10,47,5.5,18
+2026-03-16,SKU-112,Reusable Bottle,Supplies,Prishtina DC,12,35,5.5,18
+2026-03-23,SKU-112,Reusable Bottle,Supplies,Prishtina DC,7,28,5.5,18
+2026-03-30,SKU-112,Reusable Bottle,Supplies,Prishtina DC,8,20,5.5,18
+2026-04-06,SKU-112,Reusable Bottle,Supplies,Prishtina DC,20,0,5.5,18
+2026-04-13,SKU-112,Reusable Bottle,Supplies,Prishtina DC,8,48,5.5,18
+2026-04-20,SKU-112,Reusable Bottle,Supplies,Prishtina DC,17,31,5.5,18
+2026-04-27,SKU-112,Reusable Bottle,Supplies,Prishtina DC,16,15,5.5,18
+2026-05-04,SKU-112,Reusable Bottle,Supplies,Prishtina DC,18,61,5.5,18
+2026-05-11,SKU-112,Reusable Bottle,Supplies,Prishtina DC,13,48,5.5,18
+2026-05-18,SKU-112,Reusable Bottle,Supplies,Prishtina DC,9,39,5.5,18
+2026-05-25,SKU-112,Reusable Bottle,Supplies,Prishtina DC,10,29,5.5,18
+2026-06-01,SKU-112,Reusable Bottle,Supplies,Prishtina DC,18,11,5.5,18
+2026-06-08,SKU-112,Reusable Bottle,Supplies,Prishtina DC,14,69,5.5,18
+2026-06-15,SKU-112,Reusable Bottle,Supplies,Prishtina DC,15,54,5.5,18
+2026-06-22,SKU-112,Reusable Bottle,Supplies,Prishtina DC,16,38,5.5,18
+2026-06-29,SKU-112,Reusable Bottle,Supplies,Prishtina DC,10,28,5.5,18
+2026-07-06,SKU-112,Reusable Bottle,Supplies,Prishtina DC,9,19,5.5,18
+2026-07-13,SKU-112,Reusable Bottle,Supplies,Prishtina DC,13,6,5.5,18
+2026-07-20,SKU-112,Reusable Bottle,Supplies,Prishtina DC,20,58,5.5,18
+2026-07-27,SKU-112,Reusable Bottle,Supplies,Prishtina DC,15,43,5.5,18
+2026-08-03,SKU-112,Reusable Bottle,Supplies,Prishtina DC,12,31,5.5,18
+2026-08-10,SKU-112,Reusable Bottle,Supplies,Prishtina DC,12,19,5.5,18
+2026-08-17,SKU-112,Reusable Bottle,Supplies,Prishtina DC,12,7,5.5,18
+2026-08-24,SKU-112,Reusable Bottle,Supplies,Prishtina DC,12,59,5.5,18
+2026-08-31,SKU-112,Reusable Bottle,Supplies,Prishtina DC,15,44,5.5,18
+2026-09-07,SKU-112,Reusable Bottle,Supplies,Prishtina DC,10,34,5.5,18
+2026-09-14,SKU-112,Reusable Bottle,Supplies,Prishtina DC,9,25,5.5,18
+2026-09-21,SKU-112,Reusable Bottle,Supplies,Prishtina DC,9,16,5.5,18
+2026-09-28,SKU-112,Reusable Bottle,Supplies,Prishtina DC,13,54,5.5,18
+2025-01-06,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,26,99,11.0,42
+2025-01-13,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,18,81,11.0,42
+2025-01-20,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,18,63,11.0,42
+2025-01-27,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,23,40,11.0,42
+2025-02-03,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,21,112,11.0,42
+2025-02-10,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,18,94,11.0,42
+2025-02-17,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,27,67,11.0,42
+2025-02-24,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,28,39,11.0,42
+2025-03-03,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,22,116,11.0,42
+2025-03-10,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,13,103,11.0,42
+2025-03-17,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,19,84,11.0,42
+2025-03-24,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,14,70,11.0,42
+2025-03-31,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,18,52,11.0,42
+2025-04-07,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,31,21,11.0,42
+2025-04-14,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,23,109,11.0,42
+2025-04-21,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,24,85,11.0,42
+2025-04-28,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,16,69,11.0,42
+2025-05-05,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,26,43,11.0,42
+2025-05-12,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,15,28,11.0,42
+2025-05-19,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,25,123,11.0,42
+2025-05-26,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,23,100,11.0,42
+2025-06-02,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,29,71,11.0,42
+2025-06-09,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,33,38,11.0,42
+2025-06-16,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,16,146,11.0,42
+2025-06-23,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,24,122,11.0,42
+2025-06-30,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,32,90,11.0,42
+2025-07-07,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,28,62,11.0,42
+2025-07-14,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,28,34,11.0,42
+2025-07-21,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,24,134,11.0,42
+2025-07-28,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,25,109,11.0,42
+2025-08-04,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,34,75,11.0,42
+2025-08-11,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,20,55,11.0,42
+2025-08-18,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,28,27,11.0,42
+2025-08-25,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,23,123,11.0,42
+2025-09-01,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,16,107,11.0,42
+2025-09-08,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,25,82,11.0,42
+2025-09-15,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,32,50,11.0,42
+2025-09-22,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,26,24,11.0,42
+2025-09-29,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,28,106,11.0,42
+2025-10-06,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,25,81,11.0,42
+2025-10-13,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,28,53,11.0,42
+2025-10-20,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,17,36,11.0,42
+2025-10-27,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,27,112,11.0,42
+2025-11-03,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,12,100,11.0,42
+2025-11-10,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,19,81,11.0,42
+2025-11-17,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,21,60,11.0,42
+2025-11-24,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,26,34,11.0,42
+2025-12-01,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,14,117,11.0,42
+2025-12-08,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,14,103,11.0,42
+2025-12-15,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,22,81,11.0,42
+2025-12-22,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,19,62,11.0,42
+2025-12-29,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,15,47,11.0,42
+2026-01-05,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,31,16,11.0,42
+2026-01-12,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,18,95,11.0,42
+2026-01-19,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,24,71,11.0,42
+2026-01-26,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,22,49,11.0,42
+2026-02-02,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,21,28,11.0,42
+2026-02-09,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,25,105,11.0,42
+2026-02-16,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,27,78,11.0,42
+2026-02-23,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,21,57,11.0,42
+2026-03-02,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,16,41,11.0,42
+2026-03-09,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,25,125,11.0,42
+2026-03-16,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,26,99,11.0,42
+2026-03-23,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,28,71,11.0,42
+2026-03-30,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,25,46,11.0,42
+2026-04-06,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,25,21,11.0,42
+2026-04-13,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,20,122,11.0,42
+2026-04-20,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,20,102,11.0,42
+2026-04-27,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,25,77,11.0,42
+2026-05-04,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,22,55,11.0,42
+2026-05-11,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,32,23,11.0,42
+2026-05-18,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,28,125,11.0,42
+2026-05-25,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,23,102,11.0,42
+2026-06-01,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,29,73,11.0,42
+2026-06-08,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,22,51,11.0,42
+2026-06-15,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,27,24,11.0,42
+2026-06-22,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,30,129,11.0,42
+2026-06-29,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,33,96,11.0,42
+2026-07-06,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,24,72,11.0,42
+2026-07-13,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,33,39,11.0,42
+2026-07-20,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,23,151,11.0,42
+2026-07-27,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,26,125,11.0,42
+2026-08-03,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,22,103,11.0,42
+2026-08-10,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,26,77,11.0,42
+2026-08-17,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,34,43,11.0,42
+2026-08-24,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,18,25,11.0,42
+2026-08-31,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,14,138,11.0,42
+2026-09-07,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,18,120,11.0,42
+2026-09-14,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,31,89,11.0,42
+2026-09-21,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,29,60,11.0,42
+2026-09-28,SKU-101,Espresso Beans 1kg,Coffee,Prizren DC,19,41,11.0,42
+2025-01-06,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,11,88,6.5,33
+2025-01-13,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,18,70,6.5,33
+2025-01-20,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,19,51,6.5,33
+2025-01-27,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,16,35,6.5,33
+2025-02-03,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,8,27,6.5,33
+2025-02-10,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,22,79,6.5,33
+2025-02-17,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,16,63,6.5,33
+2025-02-24,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,16,47,6.5,33
+2025-03-03,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,20,27,6.5,33
+2025-03-10,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,20,87,6.5,33
+2025-03-17,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,16,71,6.5,33
+2025-03-24,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,20,51,6.5,33
+2025-03-31,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,17,34,6.5,33
+2025-04-07,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,17,17,6.5,33
+2025-04-14,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,11,94,6.5,33
+2025-04-21,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,16,78,6.5,33
+2025-04-28,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,15,63,6.5,33
+2025-05-05,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,22,41,6.5,33
+2025-05-12,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,18,23,6.5,33
+2025-05-19,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,21,97,6.5,33
+2025-05-26,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,12,85,6.5,33
+2025-06-02,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,17,68,6.5,33
+2025-06-09,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,13,55,6.5,33
+2025-06-16,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,16,39,6.5,33
+2025-06-23,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,21,18,6.5,33
+2025-06-30,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,17,100,6.5,33
+2025-07-07,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,19,81,6.5,33
+2025-07-14,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,20,61,6.5,33
+2025-07-21,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,27,34,6.5,33
+2025-07-28,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,22,12,6.5,33
+2025-08-04,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,14,95,6.5,33
+2025-08-11,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,25,70,6.5,33
+2025-08-18,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,22,48,6.5,33
+2025-08-25,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,16,32,6.5,33
+2025-09-01,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,18,107,6.5,33
+2025-09-08,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,16,91,6.5,33
+2025-09-15,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,11,80,6.5,33
+2025-09-22,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,18,62,6.5,33
+2025-09-29,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,15,47,6.5,33
+2025-10-06,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,22,25,6.5,33
+2025-10-13,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,12,97,6.5,33
+2025-10-20,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,21,76,6.5,33
+2025-10-27,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,13,63,6.5,33
+2025-11-03,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,17,46,6.5,33
+2025-11-10,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,17,29,6.5,33
+2025-11-17,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,15,92,6.5,33
+2025-11-24,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,14,78,6.5,33
+2025-12-01,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,6,72,6.5,33
+2025-12-08,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,17,55,6.5,33
+2025-12-15,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,17,38,6.5,33
+2025-12-22,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,17,21,6.5,33
+2025-12-29,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,17,80,6.5,33
+2026-01-05,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,18,62,6.5,33
+2026-01-12,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,24,38,6.5,33
+2026-01-19,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,16,22,6.5,33
+2026-01-26,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,12,88,6.5,33
+2026-02-02,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,9,79,6.5,33
+2026-02-09,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,16,63,6.5,33
+2026-02-16,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,13,50,6.5,33
+2026-02-23,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,20,30,6.5,33
+2026-03-02,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,14,101,6.5,33
+2026-03-09,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,18,83,6.5,33
+2026-03-16,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,10,73,6.5,33
+2026-03-23,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,10,63,6.5,33
+2026-03-30,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,21,42,6.5,33
+2026-04-06,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,21,21,6.5,33
+2026-04-13,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,26,90,6.5,33
+2026-04-20,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,30,60,6.5,33
+2026-04-27,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,14,46,6.5,33
+2026-05-04,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,23,23,6.5,33
+2026-05-11,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,23,101,6.5,33
+2026-05-18,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,23,78,6.5,33
+2026-05-25,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,22,56,6.5,33
+2026-06-01,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,23,33,6.5,33
+2026-06-08,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,22,117,6.5,33
+2026-06-15,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,28,89,6.5,33
+2026-06-22,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,20,69,6.5,33
+2026-06-29,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,23,46,6.5,33
+2026-07-06,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,15,31,6.5,33
+2026-07-13,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,24,114,6.5,33
+2026-07-20,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,15,99,6.5,33
+2026-07-27,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,18,81,6.5,33
+2026-08-03,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,29,52,6.5,33
+2026-08-10,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,27,25,6.5,33
+2026-08-17,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,19,109,6.5,33
+2026-08-24,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,28,81,6.5,33
+2026-08-31,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,16,65,6.5,33
+2026-09-07,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,22,43,6.5,33
+2026-09-14,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,22,21,6.5,33
+2026-09-21,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,22,95,6.5,33
+2026-09-28,SKU-102,Filter Coffee 500g,Coffee,Prizren DC,13,82,6.5,33
+2025-01-06,SKU-103,Green Tea 100 bags,Tea,Prizren DC,14,59,3.2,24
+2025-01-13,SKU-103,Green Tea 100 bags,Tea,Prizren DC,7,52,3.2,24
+2025-01-20,SKU-103,Green Tea 100 bags,Tea,Prizren DC,7,45,3.2,24
+2025-01-27,SKU-103,Green Tea 100 bags,Tea,Prizren DC,7,38,3.2,24
+2025-02-03,SKU-103,Green Tea 100 bags,Tea,Prizren DC,6,32,3.2,24
+2025-02-10,SKU-103,Green Tea 100 bags,Tea,Prizren DC,6,26,3.2,24
+2025-02-17,SKU-103,Green Tea 100 bags,Tea,Prizren DC,13,13,3.2,24
+2025-02-24,SKU-103,Green Tea 100 bags,Tea,Prizren DC,11,54,3.2,24
+2025-03-03,SKU-103,Green Tea 100 bags,Tea,Prizren DC,11,43,3.2,24
+2025-03-10,SKU-103,Green Tea 100 bags,Tea,Prizren DC,15,28,3.2,24
+2025-03-17,SKU-103,Green Tea 100 bags,Tea,Prizren DC,14,14,3.2,24
+2025-03-24,SKU-103,Green Tea 100 bags,Tea,Prizren DC,11,63,3.2,24
+2025-03-31,SKU-103,Green Tea 100 bags,Tea,Prizren DC,14,49,3.2,24
+2025-04-07,SKU-103,Green Tea 100 bags,Tea,Prizren DC,17,32,3.2,24
+2025-04-14,SKU-103,Green Tea 100 bags,Tea,Prizren DC,11,21,3.2,24
+2025-04-21,SKU-103,Green Tea 100 bags,Tea,Prizren DC,12,78,3.2,24
+2025-04-28,SKU-103,Green Tea 100 bags,Tea,Prizren DC,15,63,3.2,24
+2025-05-05,SKU-103,Green Tea 100 bags,Tea,Prizren DC,23,40,3.2,24
+2025-05-12,SKU-103,Green Tea 100 bags,Tea,Prizren DC,18,22,3.2,24
+2025-05-19,SKU-103,Green Tea 100 bags,Tea,Prizren DC,11,88,3.2,24
+2025-05-26,SKU-103,Green Tea 100 bags,Tea,Prizren DC,16,72,3.2,24
+2025-06-02,SKU-103,Green Tea 100 bags,Tea,Prizren DC,10,62,3.2,24
+2025-06-09,SKU-103,Green Tea 100 bags,Tea,Prizren DC,15,47,3.2,24
+2025-06-16,SKU-103,Green Tea 100 bags,Tea,Prizren DC,13,34,3.2,24
+2025-06-23,SKU-103,Green Tea 100 bags,Tea,Prizren DC,14,20,3.2,24
+2025-06-30,SKU-103,Green Tea 100 bags,Tea,Prizren DC,13,89,3.2,24
+2025-07-07,SKU-103,Green Tea 100 bags,Tea,Prizren DC,18,71,3.2,24
+2025-07-14,SKU-103,Green Tea 100 bags,Tea,Prizren DC,15,56,3.2,24
+2025-07-21,SKU-103,Green Tea 100 bags,Tea,Prizren DC,14,42,3.2,24
+2025-07-28,SKU-103,Green Tea 100 bags,Tea,Prizren DC,18,24,3.2,24
+2025-08-04,SKU-103,Green Tea 100 bags,Tea,Prizren DC,12,91,3.2,24
+2025-08-11,SKU-103,Green Tea 100 bags,Tea,Prizren DC,18,73,3.2,24
+2025-08-18,SKU-103,Green Tea 100 bags,Tea,Prizren DC,15,58,3.2,24
+2025-08-25,SKU-103,Green Tea 100 bags,Tea,Prizren DC,12,46,3.2,24
+2025-09-01,SKU-103,Green Tea 100 bags,Tea,Prizren DC,13,33,3.2,24
+2025-09-08,SKU-103,Green Tea 100 bags,Tea,Prizren DC,15,18,3.2,24
+2025-09-15,SKU-103,Green Tea 100 bags,Tea,Prizren DC,11,75,3.2,24
+2025-09-22,SKU-103,Green Tea 100 bags,Tea,Prizren DC,10,65,3.2,24
+2025-09-29,SKU-103,Green Tea 100 bags,Tea,Prizren DC,12,53,3.2,24
+2025-10-06,SKU-103,Green Tea 100 bags,Tea,Prizren DC,13,40,3.2,24
+2025-10-13,SKU-103,Green Tea 100 bags,Tea,Prizren DC,8,32,3.2,24
+2025-10-20,SKU-103,Green Tea 100 bags,Tea,Prizren DC,14,18,3.2,24
+2025-10-27,SKU-103,Green Tea 100 bags,Tea,Prizren DC,8,65,3.2,24
+2025-11-03,SKU-103,Green Tea 100 bags,Tea,Prizren DC,14,51,3.2,24
+2025-11-10,SKU-103,Green Tea 100 bags,Tea,Prizren DC,8,43,3.2,24
+2025-11-17,SKU-103,Green Tea 100 bags,Tea,Prizren DC,11,32,3.2,24
+2025-11-24,SKU-103,Green Tea 100 bags,Tea,Prizren DC,10,22,3.2,24
+2025-12-01,SKU-103,Green Tea 100 bags,Tea,Prizren DC,12,57,3.2,24
+2025-12-08,SKU-103,Green Tea 100 bags,Tea,Prizren DC,10,47,3.2,24
+2025-12-15,SKU-103,Green Tea 100 bags,Tea,Prizren DC,9,38,3.2,24
+2025-12-22,SKU-103,Green Tea 100 bags,Tea,Prizren DC,7,31,3.2,24
+2025-12-29,SKU-103,Green Tea 100 bags,Tea,Prizren DC,9,22,3.2,24
+2026-01-05,SKU-103,Green Tea 100 bags,Tea,Prizren DC,15,53,3.2,24
+2026-01-12,SKU-103,Green Tea 100 bags,Tea,Prizren DC,13,40,3.2,24
+2026-01-19,SKU-103,Green Tea 100 bags,Tea,Prizren DC,6,34,3.2,24
+2026-01-26,SKU-103,Green Tea 100 bags,Tea,Prizren DC,11,23,3.2,24
+2026-02-02,SKU-103,Green Tea 100 bags,Tea,Prizren DC,10,63,3.2,24
+2026-02-09,SKU-103,Green Tea 100 bags,Tea,Prizren DC,8,55,3.2,24
+2026-02-16,SKU-103,Green Tea 100 bags,Tea,Prizren DC,7,48,3.2,24
+2026-02-23,SKU-103,Green Tea 100 bags,Tea,Prizren DC,13,35,3.2,24
+2026-03-02,SKU-103,Green Tea 100 bags,Tea,Prizren DC,9,26,3.2,24
+2026-03-09,SKU-103,Green Tea 100 bags,Tea,Prizren DC,12,14,3.2,24
+2026-03-16,SKU-103,Green Tea 100 bags,Tea,Prizren DC,16,61,3.2,24
+2026-03-23,SKU-103,Green Tea 100 bags,Tea,Prizren DC,10,51,3.2,24
+2026-03-30,SKU-103,Green Tea 100 bags,Tea,Prizren DC,11,40,3.2,24
+2026-04-06,SKU-103,Green Tea 100 bags,Tea,Prizren DC,15,25,3.2,24
+2026-04-13,SKU-103,Green Tea 100 bags,Tea,Prizren DC,16,9,3.2,24
+2026-04-20,SKU-103,Green Tea 100 bags,Tea,Prizren DC,25,59,3.2,24
+2026-04-27,SKU-103,Green Tea 100 bags,Tea,Prizren DC,4,55,3.2,24
+2026-05-04,SKU-103,Green Tea 100 bags,Tea,Prizren DC,16,39,3.2,24
+2026-05-11,SKU-103,Green Tea 100 bags,Tea,Prizren DC,10,29,3.2,24
+2026-05-18,SKU-103,Green Tea 100 bags,Tea,Prizren DC,15,14,3.2,24
+2026-05-25,SKU-103,Green Tea 100 bags,Tea,Prizren DC,13,86,3.2,24
+2026-06-01,SKU-103,Green Tea 100 bags,Tea,Prizren DC,19,67,3.2,24
+2026-06-08,SKU-103,Green Tea 100 bags,Tea,Prizren DC,18,49,3.2,24
+2026-06-15,SKU-103,Green Tea 100 bags,Tea,Prizren DC,19,30,3.2,24
+2026-06-22,SKU-103,Green Tea 100 bags,Tea,Prizren DC,21,9,3.2,24
+2026-06-29,SKU-103,Green Tea 100 bags,Tea,Prizren DC,21,77,3.2,24
+2026-07-06,SKU-103,Green Tea 100 bags,Tea,Prizren DC,14,63,3.2,24
+2026-07-13,SKU-103,Green Tea 100 bags,Tea,Prizren DC,18,45,3.2,24
+2026-07-20,SKU-103,Green Tea 100 bags,Tea,Prizren DC,23,22,3.2,24
+2026-07-27,SKU-103,Green Tea 100 bags,Tea,Prizren DC,25,83,3.2,24
+2026-08-03,SKU-103,Green Tea 100 bags,Tea,Prizren DC,16,67,3.2,24
+2026-08-10,SKU-103,Green Tea 100 bags,Tea,Prizren DC,19,48,3.2,24
+2026-08-17,SKU-103,Green Tea 100 bags,Tea,Prizren DC,20,28,3.2,24
+2026-08-24,SKU-103,Green Tea 100 bags,Tea,Prizren DC,16,12,3.2,24
+2026-08-31,SKU-103,Green Tea 100 bags,Tea,Prizren DC,22,68,3.2,24
+2026-09-07,SKU-103,Green Tea 100 bags,Tea,Prizren DC,19,49,3.2,24
+2026-09-14,SKU-103,Green Tea 100 bags,Tea,Prizren DC,26,23,3.2,24
+2026-09-21,SKU-103,Green Tea 100 bags,Tea,Prizren DC,12,82,3.2,24
+2026-09-28,SKU-103,Green Tea 100 bags,Tea,Prizren DC,14,68,3.2,24
+2025-01-06,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,5,54,2.8,20
+2025-01-13,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,4,50,2.8,20
+2025-01-20,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,4,46,2.8,20
+2025-01-27,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,5,41,2.8,20
+2025-02-03,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,5,36,2.8,20
+2025-02-10,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,7,29,2.8,20
+2025-02-17,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,14,15,2.8,20
+2025-02-24,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,14,42,2.8,20
+2025-03-03,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,11,31,2.8,20
+2025-03-10,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,16,15,2.8,20
+2025-03-17,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,10,52,2.8,20
+2025-03-24,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,8,44,2.8,20
+2025-03-31,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,14,30,2.8,20
+2025-04-07,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,15,15,2.8,20
+2025-04-14,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,10,61,2.8,20
+2025-04-21,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,8,53,2.8,20
+2025-04-28,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,12,41,2.8,20
+2025-05-05,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,11,30,2.8,20
+2025-05-12,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,10,20,2.8,20
+2025-05-19,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,15,70,2.8,20
+2025-05-26,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,11,59,2.8,20
+2025-06-02,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,17,42,2.8,20
+2025-06-09,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,14,28,2.8,20
+2025-06-16,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,14,14,2.8,20
+2025-06-23,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,17,66,2.8,20
+2025-06-30,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,15,51,2.8,20
+2025-07-07,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,14,37,2.8,20
+2025-07-14,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,9,28,2.8,20
+2025-07-21,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,17,11,2.8,20
+2025-07-28,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,20,58,2.8,20
+2025-08-04,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,20,38,2.8,20
+2025-08-11,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,11,27,2.8,20
+2025-08-18,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,14,13,2.8,20
+2025-08-25,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,11,64,2.8,20
+2025-09-01,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,12,52,2.8,20
+2025-09-08,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,7,45,2.8,20
+2025-09-15,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,11,34,2.8,20
+2025-09-22,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,10,24,2.8,20
+2025-09-29,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,14,10,2.8,20
+2025-10-06,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,9,51,2.8,20
+2025-10-13,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,12,39,2.8,20
+2025-10-20,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,8,31,2.8,20
+2025-10-27,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,8,23,2.8,20
+2025-11-03,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,11,12,2.8,20
+2025-11-10,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,12,40,2.8,20
+2025-11-17,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,7,33,2.8,20
+2025-11-24,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,8,25,2.8,20
+2025-12-01,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,9,16,2.8,20
+2025-12-08,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,13,39,2.8,20
+2025-12-15,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,6,33,2.8,20
+2025-12-22,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,13,20,2.8,20
+2025-12-29,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,4,51,2.8,20
+2026-01-05,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,7,44,2.8,20
+2026-01-12,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,6,38,2.8,20
+2026-01-19,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,3,35,2.8,20
+2026-01-26,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,9,26,2.8,20
+2026-02-02,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,7,19,2.8,20
+2026-02-09,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,9,50,2.8,20
+2026-02-16,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,9,41,2.8,20
+2026-02-23,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,19,22,2.8,20
+2026-03-02,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,4,18,2.8,20
+2026-03-09,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,6,60,2.8,20
+2026-03-16,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,12,48,2.8,20
+2026-03-23,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,10,38,2.8,20
+2026-03-30,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,18,20,2.8,20
+2026-04-06,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,8,70,2.8,20
+2026-04-13,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,15,55,2.8,20
+2026-04-20,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,15,40,2.8,20
+2026-04-27,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,8,32,2.8,20
+2026-05-04,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,11,21,2.8,20
+2026-05-11,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,15,6,2.8,20
+2026-05-18,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,14,62,2.8,20
+2026-05-25,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,13,49,2.8,20
+2026-06-01,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,23,26,2.8,20
+2026-06-08,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,11,15,2.8,20
+2026-06-15,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,11,79,2.8,20
+2026-06-22,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,16,63,2.8,20
+2026-06-29,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,14,49,2.8,20
+2026-07-06,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,9,40,2.8,20
+2026-07-13,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,13,27,2.8,20
+2026-07-20,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,9,18,2.8,20
+2026-07-27,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,12,79,2.8,20
+2026-08-03,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,9,70,2.8,20
+2026-08-10,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,14,56,2.8,20
+2026-08-17,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,10,46,2.8,20
+2026-08-24,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,9,37,2.8,20
+2026-08-31,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,11,26,2.8,20
+2026-09-07,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,7,19,2.8,20
+2026-09-14,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,12,68,2.8,20
+2026-09-21,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,14,54,2.8,20
+2026-09-28,SKU-104,Herbal Tea 50 bags,Tea,Prizren DC,10,44,2.8,20
+2025-01-06,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,35,196,1.4,77
+2025-01-13,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,44,152,1.4,77
+2025-01-20,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,40,112,1.4,77
+2025-01-27,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,41,71,1.4,77
+2025-02-03,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,36,221,1.4,77
+2025-02-10,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,39,182,1.4,77
+2025-02-17,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,44,138,1.4,77
+2025-02-24,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,26,112,1.4,77
+2025-03-03,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,40,72,1.4,77
+2025-03-10,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,37,227,1.4,77
+2025-03-17,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,45,182,1.4,77
+2025-03-24,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,41,141,1.4,77
+2025-03-31,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,48,93,1.4,77
+2025-04-07,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,39,54,1.4,77
+2025-04-14,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,44,210,1.4,77
+2025-04-21,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,46,164,1.4,77
+2025-04-28,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,40,124,1.4,77
+2025-05-05,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,40,84,1.4,77
+2025-05-12,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,47,37,1.4,77
+2025-05-19,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,47,196,1.4,77
+2025-05-26,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,44,152,1.4,77
+2025-06-02,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,34,118,1.4,77
+2025-06-09,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,46,72,1.4,77
+2025-06-16,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,42,239,1.4,77
+2025-06-23,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,46,193,1.4,77
+2025-06-30,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,36,157,1.4,77
+2025-07-07,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,46,111,1.4,77
+2025-07-14,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,37,74,1.4,77
+2025-07-21,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,47,237,1.4,77
+2025-07-28,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,40,197,1.4,77
+2025-08-04,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,32,165,1.4,77
+2025-08-11,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,46,119,1.4,77
+2025-08-18,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,49,70,1.4,77
+2025-08-25,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,43,235,1.4,77
+2025-09-01,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,48,187,1.4,77
+2025-09-08,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,57,130,1.4,77
+2025-09-15,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,38,92,1.4,77
+2025-09-22,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,41,51,1.4,77
+2025-09-29,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,43,212,1.4,77
+2025-10-06,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,35,177,1.4,77
+2025-10-13,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,46,131,1.4,77
+2025-10-20,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,44,87,1.4,77
+2025-10-27,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,41,46,1.4,77
+2025-11-03,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,31,215,1.4,77
+2025-11-10,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,31,184,1.4,77
+2025-11-17,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,44,140,1.4,77
+2025-11-24,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,48,92,1.4,77
+2025-12-01,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,45,47,1.4,77
+2025-12-08,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,38,207,1.4,77
+2025-12-15,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,39,168,1.4,77
+2025-12-22,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,43,125,1.4,77
+2025-12-29,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,32,93,1.4,77
+2026-01-05,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,47,46,1.4,77
+2026-01-12,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,46,199,1.4,77
+2026-01-19,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,42,157,1.4,77
+2026-01-26,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,36,121,1.4,77
+2026-02-02,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,38,83,1.4,77
+2026-02-09,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,37,46,1.4,77
+2026-02-16,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,38,212,1.4,77
+2026-02-23,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,36,176,1.4,77
+2026-03-02,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,47,129,1.4,77
+2026-03-09,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,33,96,1.4,77
+2026-03-16,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,47,49,1.4,77
+2026-03-23,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,57,203,1.4,77
+2026-03-30,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,37,166,1.4,77
+2026-04-06,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,36,130,1.4,77
+2026-04-13,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,45,85,1.4,77
+2026-04-20,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,41,44,1.4,77
+2026-04-27,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,31,232,1.4,77
+2026-05-04,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,39,193,1.4,77
+2026-05-11,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,53,140,1.4,77
+2026-05-18,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,52,88,1.4,77
+2026-05-25,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,41,47,1.4,77
+2026-06-01,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,51,221,1.4,77
+2026-06-08,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,49,172,1.4,77
+2026-06-15,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,53,119,1.4,77
+2026-06-22,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,40,79,1.4,77
+2026-06-29,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,51,28,1.4,77
+2026-07-06,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,35,221,1.4,77
+2026-07-13,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,46,175,1.4,77
+2026-07-20,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,61,114,1.4,77
+2026-07-27,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,52,62,1.4,77
+2026-08-03,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,48,241,1.4,77
+2026-08-10,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,51,190,1.4,77
+2026-08-17,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,47,143,1.4,77
+2026-08-24,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,41,102,1.4,77
+2026-08-31,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,40,62,1.4,77
+2026-09-07,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,42,244,1.4,77
+2026-09-14,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,38,206,1.4,77
+2026-09-21,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,55,151,1.4,77
+2026-09-28,SKU-105,Oat Milk 1L,Dairy-free,Prizren DC,38,113,1.4,77
+2025-01-06,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,28,121,1.6,50
+2025-01-13,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,29,92,1.6,50
+2025-01-20,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,26,66,1.6,50
+2025-01-27,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,19,47,1.6,50
+2025-02-03,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,25,141,1.6,50
+2025-02-10,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,21,120,1.6,50
+2025-02-17,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,18,102,1.6,50
+2025-02-24,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,14,88,1.6,50
+2025-03-03,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,31,57,1.6,50
+2025-03-10,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,27,30,1.6,50
+2025-03-17,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,27,127,1.6,50
+2025-03-24,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,26,101,1.6,50
+2025-03-31,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,30,71,1.6,50
+2025-04-07,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,18,53,1.6,50
+2025-04-14,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,25,28,1.6,50
+2025-04-21,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,30,127,1.6,50
+2025-04-28,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,28,99,1.6,50
+2025-05-05,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,34,65,1.6,50
+2025-05-12,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,43,22,1.6,50
+2025-05-19,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,26,128,1.6,50
+2025-05-26,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,27,101,1.6,50
+2025-06-02,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,35,66,1.6,50
+2025-06-09,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,30,36,1.6,50
+2025-06-16,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,24,147,1.6,50
+2025-06-23,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,30,117,1.6,50
+2025-06-30,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,27,90,1.6,50
+2025-07-07,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,28,62,1.6,50
+2025-07-14,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,27,35,1.6,50
+2025-07-21,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,32,138,1.6,50
+2025-07-28,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,26,112,1.6,50
+2025-08-04,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,34,78,1.6,50
+2025-08-11,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,17,61,1.6,50
+2025-08-18,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,23,38,1.6,50
+2025-08-25,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,24,148,1.6,50
+2025-09-01,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,25,123,1.6,50
+2025-09-08,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,23,100,1.6,50
+2025-09-15,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,31,69,1.6,50
+2025-09-22,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,25,44,1.6,50
+2025-09-29,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,20,155,1.6,50
+2025-10-06,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,25,130,1.6,50
+2025-10-13,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,17,113,1.6,50
+2025-10-20,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,20,93,1.6,50
+2025-10-27,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,22,71,1.6,50
+2025-11-03,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,33,38,1.6,50
+2025-11-10,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,35,131,1.6,50
+2025-11-17,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,20,111,1.6,50
+2025-11-24,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,34,77,1.6,50
+2025-12-01,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,23,54,1.6,50
+2025-12-08,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,25,29,1.6,50
+2025-12-15,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,30,126,1.6,50
+2025-12-22,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,32,94,1.6,50
+2025-12-29,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,26,68,1.6,50
+2026-01-05,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,26,42,1.6,50
+2026-01-12,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,23,147,1.6,50
+2026-01-19,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,27,120,1.6,50
+2026-01-26,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,20,100,1.6,50
+2026-02-02,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,32,68,1.6,50
+2026-02-09,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,33,35,1.6,50
+2026-02-16,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,28,138,1.6,50
+2026-02-23,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,27,111,1.6,50
+2026-03-02,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,27,84,1.6,50
+2026-03-09,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,20,64,1.6,50
+2026-03-16,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,24,40,1.6,50
+2026-03-23,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,26,150,1.6,50
+2026-03-30,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,37,113,1.6,50
+2026-04-06,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,27,86,1.6,50
+2026-04-13,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,37,49,1.6,50
+2026-04-20,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,30,159,1.6,50
+2026-04-27,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,34,125,1.6,50
+2026-05-04,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,37,88,1.6,50
+2026-05-11,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,28,60,1.6,50
+2026-05-18,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,29,31,1.6,50
+2026-05-25,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,28,147,1.6,50
+2026-06-01,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,26,121,1.6,50
+2026-06-08,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,29,92,1.6,50
+2026-06-15,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,33,59,1.6,50
+2026-06-22,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,31,28,1.6,50
+2026-06-29,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,32,142,1.6,50
+2026-07-06,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,37,105,1.6,50
+2026-07-13,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,36,69,1.6,50
+2026-07-20,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,21,48,1.6,50
+2026-07-27,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,29,165,1.6,50
+2026-08-03,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,27,138,1.6,50
+2026-08-10,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,28,110,1.6,50
+2026-08-17,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,40,70,1.6,50
+2026-08-24,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,16,54,1.6,50
+2026-08-31,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,33,21,1.6,50
+2026-09-07,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,29,136,1.6,50
+2026-09-14,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,25,111,1.6,50
+2026-09-21,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,29,82,1.6,50
+2026-09-28,SKU-106,Almond Milk 1L,Dairy-free,Prizren DC,28,54,1.6,50
+2025-01-06,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,22,176,1.1,66
+2025-01-13,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,20,156,1.1,66
+2025-01-20,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,21,135,1.1,66
+2025-01-27,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,27,108,1.1,66
+2025-02-03,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,17,91,1.1,66
+2025-02-10,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,24,67,1.1,66
+2025-02-17,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,23,44,1.1,66
+2025-02-24,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,26,150,1.1,66
+2025-03-03,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,27,123,1.1,66
+2025-03-10,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,38,85,1.1,66
+2025-03-17,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,35,50,1.1,66
+2025-03-24,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,47,166,1.1,66
+2025-03-31,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,42,124,1.1,66
+2025-04-07,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,49,75,1.1,66
+2025-04-14,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,50,25,1.1,66
+2025-04-21,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,45,176,1.1,66
+2025-04-28,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,45,131,1.1,66
+2025-05-05,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,53,78,1.1,66
+2025-05-12,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,44,34,1.1,66
+2025-05-19,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,43,214,1.1,66
+2025-05-26,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,52,162,1.1,66
+2025-06-02,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,46,116,1.1,66
+2025-06-09,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,64,52,1.1,66
+2025-06-16,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,57,233,1.1,66
+2025-06-23,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,45,188,1.1,66
+2025-06-30,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,45,143,1.1,66
+2025-07-07,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,55,88,1.1,66
+2025-07-14,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,48,40,1.1,66
+2025-07-21,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,59,217,1.1,66
+2025-07-28,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,52,165,1.1,66
+2025-08-04,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,44,121,1.1,66
+2025-08-11,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,45,76,1.1,66
+2025-08-18,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,39,37,1.1,66
+2025-08-25,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,35,213,1.1,66
+2025-09-01,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,46,167,1.1,66
+2025-09-08,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,32,135,1.1,66
+2025-09-15,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,45,90,1.1,66
+2025-09-22,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,33,57,1.1,66
+2025-09-29,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,26,203,1.1,66
+2025-10-06,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,29,174,1.1,66
+2025-10-13,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,29,145,1.1,66
+2025-10-20,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,27,118,1.1,66
+2025-10-27,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,28,90,1.1,66
+2025-11-03,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,22,68,1.1,66
+2025-11-10,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,21,47,1.1,66
+2025-11-17,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,17,152,1.1,66
+2025-11-24,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,23,129,1.1,66
+2025-12-01,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,21,108,1.1,66
+2025-12-08,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,27,81,1.1,66
+2025-12-15,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,19,62,1.1,66
+2025-12-22,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,19,150,1.1,66
+2025-12-29,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,26,124,1.1,66
+2026-01-05,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,23,101,1.1,66
+2026-01-12,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,31,70,1.1,66
+2026-01-19,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,20,50,1.1,66
+2026-01-26,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,32,135,1.1,66
+2026-02-02,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,25,110,1.1,66
+2026-02-09,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,34,76,1.1,66
+2026-02-16,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,30,46,1.1,66
+2026-02-23,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,27,161,1.1,66
+2026-03-02,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,41,120,1.1,66
+2026-03-09,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,32,88,1.1,66
+2026-03-16,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,30,58,1.1,66
+2026-03-23,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,30,204,1.1,66
+2026-03-30,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,44,160,1.1,66
+2026-04-06,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,35,125,1.1,66
+2026-04-13,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,35,90,1.1,66
+2026-04-20,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,37,53,1.1,66
+2026-04-27,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,40,233,1.1,66
+2026-05-04,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,48,185,1.1,66
+2026-05-11,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,51,134,1.1,66
+2026-05-18,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,53,81,1.1,66
+2026-05-25,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,51,30,1.1,66
+2026-06-01,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,57,224,1.1,66
+2026-06-08,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,48,176,1.1,66
+2026-06-15,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,45,131,1.1,66
+2026-06-22,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,58,73,1.1,66
+2026-06-29,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,47,26,1.1,66
+2026-07-06,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,55,231,1.1,66
+2026-07-13,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,70,161,1.1,66
+2026-07-20,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,59,102,1.1,66
+2026-07-27,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,51,51,1.1,66
+2026-08-03,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,46,253,1.1,66
+2026-08-10,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,39,214,1.1,66
+2026-08-17,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,44,170,1.1,66
+2026-08-24,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,48,122,1.1,66
+2026-08-31,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,46,76,1.1,66
+2026-09-07,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,38,38,1.1,66
+2026-09-14,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,42,201,1.1,66
+2026-09-21,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,46,155,1.1,66
+2026-09-28,SKU-107,Dark Chocolate 100g,Snacks,Prizren DC,38,117,1.1,66
+2025-01-06,SKU-108,Granola 500g,Snacks,Prizren DC,14,72,2.9,29
+2025-01-13,SKU-108,Granola 500g,Snacks,Prizren DC,15,57,2.9,29
+2025-01-20,SKU-108,Granola 500g,Snacks,Prizren DC,15,42,2.9,29
+2025-01-27,SKU-108,Granola 500g,Snacks,Prizren DC,12,30,2.9,29
+2025-02-03,SKU-108,Granola 500g,Snacks,Prizren DC,15,15,2.9,29
+2025-02-10,SKU-108,Granola 500g,Snacks,Prizren DC,19,63,2.9,29
+2025-02-17,SKU-108,Granola 500g,Snacks,Prizren DC,6,57,2.9,29
+2025-02-24,SKU-108,Granola 500g,Snacks,Prizren DC,11,46,2.9,29
+2025-03-03,SKU-108,Granola 500g,Snacks,Prizren DC,21,25,2.9,29
+2025-03-10,SKU-108,Granola 500g,Snacks,Prizren DC,10,85,2.9,29
+2025-03-17,SKU-108,Granola 500g,Snacks,Prizren DC,12,73,2.9,29
+2025-03-24,SKU-108,Granola 500g,Snacks,Prizren DC,6,67,2.9,29
+2025-03-31,SKU-108,Granola 500g,Snacks,Prizren DC,14,53,2.9,29
+2025-04-07,SKU-108,Granola 500g,Snacks,Prizren DC,14,39,2.9,29
+2025-04-14,SKU-108,Granola 500g,Snacks,Prizren DC,11,28,2.9,29
+2025-04-21,SKU-108,Granola 500g,Snacks,Prizren DC,10,94,2.9,29
+2025-04-28,SKU-108,Granola 500g,Snacks,Prizren DC,16,78,2.9,29
+2025-05-05,SKU-108,Granola 500g,Snacks,Prizren DC,14,64,2.9,29
+2025-05-12,SKU-108,Granola 500g,Snacks,Prizren DC,16,48,2.9,29
+2025-05-19,SKU-108,Granola 500g,Snacks,Prizren DC,22,26,2.9,29
+2025-05-26,SKU-108,Granola 500g,Snacks,Prizren DC,14,92,2.9,29
+2025-06-02,SKU-108,Granola 500g,Snacks,Prizren DC,14,78,2.9,29
+2025-06-09,SKU-108,Granola 500g,Snacks,Prizren DC,14,64,2.9,29
+2025-06-16,SKU-108,Granola 500g,Snacks,Prizren DC,13,51,2.9,29
+2025-06-23,SKU-108,Granola 500g,Snacks,Prizren DC,19,32,2.9,29
+2025-06-30,SKU-108,Granola 500g,Snacks,Prizren DC,16,16,2.9,29
+2025-07-07,SKU-108,Granola 500g,Snacks,Prizren DC,15,83,2.9,29
+2025-07-14,SKU-108,Granola 500g,Snacks,Prizren DC,18,65,2.9,29
+2025-07-21,SKU-108,Granola 500g,Snacks,Prizren DC,18,47,2.9,29
+2025-07-28,SKU-108,Granola 500g,Snacks,Prizren DC,18,29,2.9,29
+2025-08-04,SKU-108,Granola 500g,Snacks,Prizren DC,18,92,2.9,29
+2025-08-11,SKU-108,Granola 500g,Snacks,Prizren DC,22,70,2.9,29
+2025-08-18,SKU-108,Granola 500g,Snacks,Prizren DC,17,53,2.9,29
+2025-08-25,SKU-108,Granola 500g,Snacks,Prizren DC,12,41,2.9,29
+2025-09-01,SKU-108,Granola 500g,Snacks,Prizren DC,9,32,2.9,29
+2025-09-08,SKU-108,Granola 500g,Snacks,Prizren DC,18,14,2.9,29
+2025-09-15,SKU-108,Granola 500g,Snacks,Prizren DC,11,80,2.9,29
+2025-09-22,SKU-108,Granola 500g,Snacks,Prizren DC,12,68,2.9,29
+2025-09-29,SKU-108,Granola 500g,Snacks,Prizren DC,24,44,2.9,29
+2025-10-06,SKU-108,Granola 500g,Snacks,Prizren DC,20,24,2.9,29
+2025-10-13,SKU-108,Granola 500g,Snacks,Prizren DC,7,91,2.9,29
+2025-10-20,SKU-108,Granola 500g,Snacks,Prizren DC,13,78,2.9,29
+2025-10-27,SKU-108,Granola 500g,Snacks,Prizren DC,11,67,2.9,29
+2025-11-03,SKU-108,Granola 500g,Snacks,Prizren DC,15,52,2.9,29
+2025-11-10,SKU-108,Granola 500g,Snacks,Prizren DC,13,39,2.9,29
+2025-11-17,SKU-108,Granola 500g,Snacks,Prizren DC,13,26,2.9,29
+2025-11-24,SKU-108,Granola 500g,Snacks,Prizren DC,19,77,2.9,29
+2025-12-01,SKU-108,Granola 500g,Snacks,Prizren DC,23,54,2.9,29
+2025-12-08,SKU-108,Granola 500g,Snacks,Prizren DC,15,39,2.9,29
+2025-12-15,SKU-108,Granola 500g,Snacks,Prizren DC,20,19,2.9,29
+2025-12-22,SKU-108,Granola 500g,Snacks,Prizren DC,11,78,2.9,29
+2025-12-29,SKU-108,Granola 500g,Snacks,Prizren DC,7,71,2.9,29
+2026-01-05,SKU-108,Granola 500g,Snacks,Prizren DC,12,59,2.9,29
+2026-01-12,SKU-108,Granola 500g,Snacks,Prizren DC,12,47,2.9,29
+2026-01-19,SKU-108,Granola 500g,Snacks,Prizren DC,14,33,2.9,29
+2026-01-26,SKU-108,Granola 500g,Snacks,Prizren DC,14,19,2.9,29
+2026-02-02,SKU-108,Granola 500g,Snacks,Prizren DC,11,80,2.9,29
+2026-02-09,SKU-108,Granola 500g,Snacks,Prizren DC,14,66,2.9,29
+2026-02-16,SKU-108,Granola 500g,Snacks,Prizren DC,17,49,2.9,29
+2026-02-23,SKU-108,Granola 500g,Snacks,Prizren DC,14,35,2.9,29
+2026-03-02,SKU-108,Granola 500g,Snacks,Prizren DC,27,8,2.9,29
+2026-03-09,SKU-108,Granola 500g,Snacks,Prizren DC,19,65,2.9,29
+2026-03-16,SKU-108,Granola 500g,Snacks,Prizren DC,11,54,2.9,29
+2026-03-23,SKU-108,Granola 500g,Snacks,Prizren DC,17,37,2.9,29
+2026-03-30,SKU-108,Granola 500g,Snacks,Prizren DC,26,11,2.9,29
+2026-04-06,SKU-108,Granola 500g,Snacks,Prizren DC,20,71,2.9,29
+2026-04-13,SKU-108,Granola 500g,Snacks,Prizren DC,27,44,2.9,29
+2026-04-20,SKU-108,Granola 500g,Snacks,Prizren DC,13,31,2.9,29
+2026-04-27,SKU-108,Granola 500g,Snacks,Prizren DC,19,12,2.9,29
+2026-05-04,SKU-108,Granola 500g,Snacks,Prizren DC,14,82,2.9,29
+2026-05-11,SKU-108,Granola 500g,Snacks,Prizren DC,9,73,2.9,29
+2026-05-18,SKU-108,Granola 500g,Snacks,Prizren DC,12,61,2.9,29
+2026-05-25,SKU-108,Granola 500g,Snacks,Prizren DC,16,45,2.9,29
+2026-06-01,SKU-108,Granola 500g,Snacks,Prizren DC,17,28,2.9,29
+2026-06-08,SKU-108,Granola 500g,Snacks,Prizren DC,16,100,2.9,29
+2026-06-15,SKU-108,Granola 500g,Snacks,Prizren DC,21,79,2.9,29
+2026-06-22,SKU-108,Granola 500g,Snacks,Prizren DC,17,62,2.9,29
+2026-06-29,SKU-108,Granola 500g,Snacks,Prizren DC,17,45,2.9,29
+2026-07-06,SKU-108,Granola 500g,Snacks,Prizren DC,23,22,2.9,29
+2026-07-13,SKU-108,Granola 500g,Snacks,Prizren DC,18,93,2.9,29
+2026-07-20,SKU-108,Granola 500g,Snacks,Prizren DC,11,82,2.9,29
+2026-07-27,SKU-108,Granola 500g,Snacks,Prizren DC,20,62,2.9,29
+2026-08-03,SKU-108,Granola 500g,Snacks,Prizren DC,13,49,2.9,29
+2026-08-10,SKU-108,Granola 500g,Snacks,Prizren DC,20,29,2.9,29
+2026-08-17,SKU-108,Granola 500g,Snacks,Prizren DC,22,94,2.9,29
+2026-08-24,SKU-108,Granola 500g,Snacks,Prizren DC,14,80,2.9,29
+2026-08-31,SKU-108,Granola 500g,Snacks,Prizren DC,22,58,2.9,29
+2026-09-07,SKU-108,Granola 500g,Snacks,Prizren DC,23,35,2.9,29
+2026-09-14,SKU-108,Granola 500g,Snacks,Prizren DC,12,23,2.9,29
+2026-09-21,SKU-108,Granola 500g,Snacks,Prizren DC,16,90,2.9,29
+2026-09-28,SKU-108,Granola 500g,Snacks,Prizren DC,15,75,2.9,29
+2025-01-06,SKU-109,Honey 450g,Pantry,Prizren DC,6,40,4.5,15
+2025-01-13,SKU-109,Honey 450g,Pantry,Prizren DC,4,36,4.5,15
+2025-01-20,SKU-109,Honey 450g,Pantry,Prizren DC,5,31,4.5,15
+2025-01-27,SKU-109,Honey 450g,Pantry,Prizren DC,10,21,4.5,15
+2025-02-03,SKU-109,Honey 450g,Pantry,Prizren DC,9,12,4.5,15
+2025-02-10,SKU-109,Honey 450g,Pantry,Prizren DC,5,39,4.5,15
+2025-02-17,SKU-109,Honey 450g,Pantry,Prizren DC,6,33,4.5,15
+2025-02-24,SKU-109,Honey 450g,Pantry,Prizren DC,13,20,4.5,15
+2025-03-03,SKU-109,Honey 450g,Pantry,Prizren DC,4,16,4.5,15
+2025-03-10,SKU-109,Honey 450g,Pantry,Prizren DC,9,7,4.5,15
+2025-03-17,SKU-109,Honey 450g,Pantry,Prizren DC,9,35,4.5,15
+2025-03-24,SKU-109,Honey 450g,Pantry,Prizren DC,4,31,4.5,15
+2025-03-31,SKU-109,Honey 450g,Pantry,Prizren DC,5,26,4.5,15
+2025-04-07,SKU-109,Honey 450g,Pantry,Prizren DC,10,16,4.5,15
+2025-04-14,SKU-109,Honey 450g,Pantry,Prizren DC,8,8,4.5,15
+2025-04-21,SKU-109,Honey 450g,Pantry,Prizren DC,10,41,4.5,15
+2025-04-28,SKU-109,Honey 450g,Pantry,Prizren DC,10,31,4.5,15
+2025-05-05,SKU-109,Honey 450g,Pantry,Prizren DC,12,19,4.5,15
+2025-05-12,SKU-109,Honey 450g,Pantry,Prizren DC,10,9,4.5,15
+2025-05-19,SKU-109,Honey 450g,Pantry,Prizren DC,13,43,4.5,15
+2025-05-26,SKU-109,Honey 450g,Pantry,Prizren DC,10,33,4.5,15
+2025-06-02,SKU-109,Honey 450g,Pantry,Prizren DC,9,24,4.5,15
+2025-06-09,SKU-109,Honey 450g,Pantry,Prizren DC,3,21,4.5,15
+2025-06-16,SKU-109,Honey 450g,Pantry,Prizren DC,8,13,4.5,15
+2025-06-23,SKU-109,Honey 450g,Pantry,Prizren DC,7,56,4.5,15
+2025-06-30,SKU-109,Honey 450g,Pantry,Prizren DC,9,47,4.5,15
+2025-07-07,SKU-109,Honey 450g,Pantry,Prizren DC,5,42,4.5,15
+2025-07-14,SKU-109,Honey 450g,Pantry,Prizren DC,7,35,4.5,15
+2025-07-21,SKU-109,Honey 450g,Pantry,Prizren DC,11,24,4.5,15
+2025-07-28,SKU-109,Honey 450g,Pantry,Prizren DC,8,16,4.5,15
+2025-08-04,SKU-109,Honey 450g,Pantry,Prizren DC,16,0,4.5,15
+2025-08-11,SKU-109,Honey 450g,Pantry,Prizren DC,6,42,4.5,15
+2025-08-18,SKU-109,Honey 450g,Pantry,Prizren DC,7,35,4.5,15
+2025-08-25,SKU-109,Honey 450g,Pantry,Prizren DC,7,28,4.5,15
+2025-09-01,SKU-109,Honey 450g,Pantry,Prizren DC,10,18,4.5,15
+2025-09-08,SKU-109,Honey 450g,Pantry,Prizren DC,4,14,4.5,15
+2025-09-15,SKU-109,Honey 450g,Pantry,Prizren DC,10,47,4.5,15
+2025-09-22,SKU-109,Honey 450g,Pantry,Prizren DC,12,35,4.5,15
+2025-09-29,SKU-109,Honey 450g,Pantry,Prizren DC,10,25,4.5,15
+2025-10-06,SKU-109,Honey 450g,Pantry,Prizren DC,5,20,4.5,15
+2025-10-13,SKU-109,Honey 450g,Pantry,Prizren DC,7,13,4.5,15
+2025-10-20,SKU-109,Honey 450g,Pantry,Prizren DC,5,45,4.5,15
+2025-10-27,SKU-109,Honey 450g,Pantry,Prizren DC,9,36,4.5,15
+2025-11-03,SKU-109,Honey 450g,Pantry,Prizren DC,4,32,4.5,15
+2025-11-10,SKU-109,Honey 450g,Pantry,Prizren DC,4,28,4.5,15
+2025-11-17,SKU-109,Honey 450g,Pantry,Prizren DC,4,24,4.5,15
+2025-11-24,SKU-109,Honey 450g,Pantry,Prizren DC,6,18,4.5,15
+2025-12-01,SKU-109,Honey 450g,Pantry,Prizren DC,7,11,4.5,15
+2025-12-08,SKU-109,Honey 450g,Pantry,Prizren DC,7,36,4.5,15
+2025-12-15,SKU-109,Honey 450g,Pantry,Prizren DC,5,31,4.5,15
+2025-12-22,SKU-109,Honey 450g,Pantry,Prizren DC,4,27,4.5,15
+2025-12-29,SKU-109,Honey 450g,Pantry,Prizren DC,5,22,4.5,15
+2026-01-05,SKU-109,Honey 450g,Pantry,Prizren DC,5,17,4.5,15
+2026-01-12,SKU-109,Honey 450g,Pantry,Prizren DC,5,12,4.5,15
+2026-01-19,SKU-109,Honey 450g,Pantry,Prizren DC,3,41,4.5,15
+2026-01-26,SKU-109,Honey 450g,Pantry,Prizren DC,4,37,4.5,15
+2026-02-02,SKU-109,Honey 450g,Pantry,Prizren DC,8,29,4.5,15
+2026-02-09,SKU-109,Honey 450g,Pantry,Prizren DC,14,15,4.5,15
+2026-02-16,SKU-109,Honey 450g,Pantry,Prizren DC,12,38,4.5,15
+2026-02-23,SKU-109,Honey 450g,Pantry,Prizren DC,10,28,4.5,15
+2026-03-02,SKU-109,Honey 450g,Pantry,Prizren DC,8,20,4.5,15
+2026-03-09,SKU-109,Honey 450g,Pantry,Prizren DC,9,11,4.5,15
+2026-03-16,SKU-109,Honey 450g,Pantry,Prizren DC,8,43,4.5,15
+2026-03-23,SKU-109,Honey 450g,Pantry,Prizren DC,8,35,4.5,15
+2026-03-30,SKU-109,Honey 450g,Pantry,Prizren DC,5,30,4.5,15
+2026-04-06,SKU-109,Honey 450g,Pantry,Prizren DC,12,18,4.5,15
+2026-04-13,SKU-109,Honey 450g,Pantry,Prizren DC,7,11,4.5,15
+2026-04-20,SKU-109,Honey 450g,Pantry,Prizren DC,2,56,4.5,15
+2026-04-27,SKU-109,Honey 450g,Pantry,Prizren DC,14,42,4.5,15
+2026-05-04,SKU-109,Honey 450g,Pantry,Prizren DC,15,27,4.5,15
+2026-05-11,SKU-109,Honey 450g,Pantry,Prizren DC,9,18,4.5,15
+2026-05-18,SKU-109,Honey 450g,Pantry,Prizren DC,12,6,4.5,15
+2026-05-25,SKU-109,Honey 450g,Pantry,Prizren DC,9,49,4.5,15
+2026-06-01,SKU-109,Honey 450g,Pantry,Prizren DC,13,36,4.5,15
+2026-06-08,SKU-109,Honey 450g,Pantry,Prizren DC,15,21,4.5,15
+2026-06-15,SKU-109,Honey 450g,Pantry,Prizren DC,14,7,4.5,15
+2026-06-22,SKU-109,Honey 450g,Pantry,Prizren DC,14,47,4.5,15
+2026-06-29,SKU-109,Honey 450g,Pantry,Prizren DC,8,39,4.5,15
+2026-07-06,SKU-109,Honey 450g,Pantry,Prizren DC,6,33,4.5,15
+2026-07-13,SKU-109,Honey 450g,Pantry,Prizren DC,13,20,4.5,15
+2026-07-20,SKU-109,Honey 450g,Pantry,Prizren DC,11,9,4.5,15
+2026-07-27,SKU-109,Honey 450g,Pantry,Prizren DC,12,50,4.5,15
+2026-08-03,SKU-109,Honey 450g,Pantry,Prizren DC,7,43,4.5,15
+2026-08-10,SKU-109,Honey 450g,Pantry,Prizren DC,7,36,4.5,15
+2026-08-17,SKU-109,Honey 450g,Pantry,Prizren DC,12,24,4.5,15
+2026-08-24,SKU-109,Honey 450g,Pantry,Prizren DC,8,16,4.5,15
+2026-08-31,SKU-109,Honey 450g,Pantry,Prizren DC,9,7,4.5,15
+2026-09-07,SKU-109,Honey 450g,Pantry,Prizren DC,15,40,4.5,15
+2026-09-14,SKU-109,Honey 450g,Pantry,Prizren DC,5,35,4.5,15
+2026-09-21,SKU-109,Honey 450g,Pantry,Prizren DC,11,24,4.5,15
+2026-09-28,SKU-109,Honey 450g,Pantry,Prizren DC,11,13,4.5,15
+2025-01-06,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,12,54,6.8,22
+2025-01-13,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,8,46,6.8,22
+2025-01-20,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,9,37,6.8,22
+2025-01-27,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,9,28,6.8,22
+2025-02-03,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,9,19,6.8,22
+2025-02-10,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,14,58,6.8,22
+2025-02-17,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,9,49,6.8,22
+2025-02-24,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,14,35,6.8,22
+2025-03-03,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,8,27,6.8,22
+2025-03-10,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,9,18,6.8,22
+2025-03-17,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,5,68,6.8,22
+2025-03-24,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,12,56,6.8,22
+2025-03-31,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,15,41,6.8,22
+2025-04-07,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,2,39,6.8,22
+2025-04-14,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,16,23,6.8,22
+2025-04-21,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,7,16,6.8,22
+2025-04-28,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,14,60,6.8,22
+2025-05-05,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,12,48,6.8,22
+2025-05-12,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,16,32,6.8,22
+2025-05-19,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,9,23,6.8,22
+2025-05-26,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,10,13,6.8,22
+2025-06-02,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,18,54,6.8,22
+2025-06-09,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,10,44,6.8,22
+2025-06-16,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,14,30,6.8,22
+2025-06-23,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,9,21,6.8,22
+2025-06-30,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,10,71,6.8,22
+2025-07-07,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,7,64,6.8,22
+2025-07-14,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,6,58,6.8,22
+2025-07-21,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,10,48,6.8,22
+2025-07-28,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,14,34,6.8,22
+2025-08-04,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,8,26,6.8,22
+2025-08-11,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,19,7,6.8,22
+2025-08-18,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,18,49,6.8,22
+2025-08-25,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,11,38,6.8,22
+2025-09-01,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,17,21,6.8,22
+2025-09-08,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,11,69,6.8,22
+2025-09-15,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,6,63,6.8,22
+2025-09-22,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,15,48,6.8,22
+2025-09-29,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,12,36,6.8,22
+2025-10-06,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,5,31,6.8,22
+2025-10-13,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,7,24,6.8,22
+2025-10-20,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,13,11,6.8,22
+2025-10-27,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,15,53,6.8,22
+2025-11-03,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,15,38,6.8,22
+2025-11-10,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,14,24,6.8,22
+2025-11-17,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,13,11,6.8,22
+2025-11-24,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,11,57,6.8,22
+2025-12-01,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,8,49,6.8,22
+2025-12-08,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,12,37,6.8,22
+2025-12-15,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,6,31,6.8,22
+2025-12-22,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,12,19,6.8,22
+2025-12-29,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,14,62,6.8,22
+2026-01-05,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,12,50,6.8,22
+2026-01-12,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,13,37,6.8,22
+2026-01-19,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,18,19,6.8,22
+2026-01-26,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,15,61,6.8,22
+2026-02-02,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,8,53,6.8,22
+2026-02-09,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,9,44,6.8,22
+2026-02-16,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,11,33,6.8,22
+2026-02-23,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,13,20,6.8,22
+2026-03-02,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,23,56,6.8,22
+2026-03-09,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,6,50,6.8,22
+2026-03-16,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,9,41,6.8,22
+2026-03-23,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,15,26,6.8,22
+2026-03-30,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,9,17,6.8,22
+2026-04-06,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,13,65,6.8,22
+2026-04-13,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,9,56,6.8,22
+2026-04-20,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,6,50,6.8,22
+2026-04-27,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,15,35,6.8,22
+2026-05-04,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,8,27,6.8,22
+2026-05-11,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,11,16,6.8,22
+2026-05-18,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,10,70,6.8,22
+2026-05-25,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,13,57,6.8,22
+2026-06-01,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,13,44,6.8,22
+2026-06-08,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,12,32,6.8,22
+2026-06-15,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,11,21,6.8,22
+2026-06-22,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,11,75,6.8,22
+2026-06-29,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,8,67,6.8,22
+2026-07-06,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,17,50,6.8,22
+2026-07-13,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,13,37,6.8,22
+2026-07-20,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,10,27,6.8,22
+2026-07-27,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,16,11,6.8,22
+2026-08-03,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,10,66,6.8,22
+2026-08-10,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,11,55,6.8,22
+2026-08-17,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,16,39,6.8,22
+2026-08-24,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,10,29,6.8,22
+2026-08-31,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,11,18,6.8,22
+2026-09-07,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,8,74,6.8,22
+2026-09-14,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,13,61,6.8,22
+2026-09-21,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,7,54,6.8,22
+2026-09-28,SKU-110,Olive Oil 750ml,Pantry,Prizren DC,15,39,6.8,22
+2025-01-06,SKU-111,Paper Cups 50,Supplies,Prizren DC,15,97,2.2,37
+2025-01-13,SKU-111,Paper Cups 50,Supplies,Prizren DC,14,83,2.2,37
+2025-01-20,SKU-111,Paper Cups 50,Supplies,Prizren DC,14,69,2.2,37
+2025-01-27,SKU-111,Paper Cups 50,Supplies,Prizren DC,20,49,2.2,37
+2025-02-03,SKU-111,Paper Cups 50,Supplies,Prizren DC,14,35,2.2,37
+2025-02-10,SKU-111,Paper Cups 50,Supplies,Prizren DC,13,103,2.2,37
+2025-02-17,SKU-111,Paper Cups 50,Supplies,Prizren DC,19,84,2.2,37
+2025-02-24,SKU-111,Paper Cups 50,Supplies,Prizren DC,29,55,2.2,37
+2025-03-03,SKU-111,Paper Cups 50,Supplies,Prizren DC,23,32,2.2,37
+2025-03-10,SKU-111,Paper Cups 50,Supplies,Prizren DC,24,97,2.2,37
+2025-03-17,SKU-111,Paper Cups 50,Supplies,Prizren DC,25,72,2.2,37
+2025-03-24,SKU-111,Paper Cups 50,Supplies,Prizren DC,18,54,2.2,37
+2025-03-31,SKU-111,Paper Cups 50,Supplies,Prizren DC,28,26,2.2,37
+2025-04-07,SKU-111,Paper Cups 50,Supplies,Prizren DC,23,102,2.2,37
+2025-04-14,SKU-111,Paper Cups 50,Supplies,Prizren DC,26,76,2.2,37
+2025-04-21,SKU-111,Paper Cups 50,Supplies,Prizren DC,10,66,2.2,37
+2025-04-28,SKU-111,Paper Cups 50,Supplies,Prizren DC,18,48,2.2,37
+2025-05-05,SKU-111,Paper Cups 50,Supplies,Prizren DC,31,17,2.2,37
+2025-05-12,SKU-111,Paper Cups 50,Supplies,Prizren DC,31,96,2.2,37
+2025-05-19,SKU-111,Paper Cups 50,Supplies,Prizren DC,16,80,2.2,37
+2025-05-26,SKU-111,Paper Cups 50,Supplies,Prizren DC,22,58,2.2,37
+2025-06-02,SKU-111,Paper Cups 50,Supplies,Prizren DC,17,41,2.2,37
+2025-06-09,SKU-111,Paper Cups 50,Supplies,Prizren DC,22,19,2.2,37
+2025-06-16,SKU-111,Paper Cups 50,Supplies,Prizren DC,21,114,2.2,37
+2025-06-23,SKU-111,Paper Cups 50,Supplies,Prizren DC,26,88,2.2,37
+2025-06-30,SKU-111,Paper Cups 50,Supplies,Prizren DC,31,57,2.2,37
+2025-07-07,SKU-111,Paper Cups 50,Supplies,Prizren DC,31,26,2.2,37
+2025-07-14,SKU-111,Paper Cups 50,Supplies,Prizren DC,23,119,2.2,37
+2025-07-21,SKU-111,Paper Cups 50,Supplies,Prizren DC,23,96,2.2,37
+2025-07-28,SKU-111,Paper Cups 50,Supplies,Prizren DC,28,68,2.2,37
+2025-08-04,SKU-111,Paper Cups 50,Supplies,Prizren DC,17,51,2.2,37
+2025-08-11,SKU-111,Paper Cups 50,Supplies,Prizren DC,22,29,2.2,37
+2025-08-18,SKU-111,Paper Cups 50,Supplies,Prizren DC,29,111,2.2,37
+2025-08-25,SKU-111,Paper Cups 50,Supplies,Prizren DC,15,96,2.2,37
+2025-09-01,SKU-111,Paper Cups 50,Supplies,Prizren DC,23,73,2.2,37
+2025-09-08,SKU-111,Paper Cups 50,Supplies,Prizren DC,26,47,2.2,37
+2025-09-15,SKU-111,Paper Cups 50,Supplies,Prizren DC,18,29,2.2,37
+2025-09-22,SKU-111,Paper Cups 50,Supplies,Prizren DC,23,107,2.2,37
+2025-09-29,SKU-111,Paper Cups 50,Supplies,Prizren DC,23,84,2.2,37
+2025-10-06,SKU-111,Paper Cups 50,Supplies,Prizren DC,19,65,2.2,37
+2025-10-13,SKU-111,Paper Cups 50,Supplies,Prizren DC,25,40,2.2,37
+2025-10-20,SKU-111,Paper Cups 50,Supplies,Prizren DC,11,29,2.2,37
+2025-10-27,SKU-111,Paper Cups 50,Supplies,Prizren DC,10,109,2.2,37
+2025-11-03,SKU-111,Paper Cups 50,Supplies,Prizren DC,15,94,2.2,37
+2025-11-10,SKU-111,Paper Cups 50,Supplies,Prizren DC,19,75,2.2,37
+2025-11-17,SKU-111,Paper Cups 50,Supplies,Prizren DC,29,46,2.2,37
+2025-11-24,SKU-111,Paper Cups 50,Supplies,Prizren DC,21,25,2.2,37
+2025-12-01,SKU-111,Paper Cups 50,Supplies,Prizren DC,22,85,2.2,37
+2025-12-08,SKU-111,Paper Cups 50,Supplies,Prizren DC,18,67,2.2,37
+2025-12-15,SKU-111,Paper Cups 50,Supplies,Prizren DC,13,54,2.2,37
+2025-12-22,SKU-111,Paper Cups 50,Supplies,Prizren DC,20,34,2.2,37
+2025-12-29,SKU-111,Paper Cups 50,Supplies,Prizren DC,19,96,2.2,37
+2026-01-05,SKU-111,Paper Cups 50,Supplies,Prizren DC,17,79,2.2,37
+2026-01-12,SKU-111,Paper Cups 50,Supplies,Prizren DC,22,57,2.2,37
+2026-01-19,SKU-111,Paper Cups 50,Supplies,Prizren DC,16,41,2.2,37
+2026-01-26,SKU-111,Paper Cups 50,Supplies,Prizren DC,24,17,2.2,37
+2026-02-02,SKU-111,Paper Cups 50,Supplies,Prizren DC,19,84,2.2,37
+2026-02-09,SKU-111,Paper Cups 50,Supplies,Prizren DC,15,69,2.2,37
+2026-02-16,SKU-111,Paper Cups 50,Supplies,Prizren DC,25,44,2.2,37
+2026-02-23,SKU-111,Paper Cups 50,Supplies,Prizren DC,12,32,2.2,37
+2026-03-02,SKU-111,Paper Cups 50,Supplies,Prizren DC,11,115,2.2,37
+2026-03-09,SKU-111,Paper Cups 50,Supplies,Prizren DC,15,100,2.2,37
+2026-03-16,SKU-111,Paper Cups 50,Supplies,Prizren DC,21,79,2.2,37
+2026-03-23,SKU-111,Paper Cups 50,Supplies,Prizren DC,26,53,2.2,37
+2026-03-30,SKU-111,Paper Cups 50,Supplies,Prizren DC,24,29,2.2,37
+2026-04-06,SKU-111,Paper Cups 50,Supplies,Prizren DC,14,122,2.2,37
+2026-04-13,SKU-111,Paper Cups 50,Supplies,Prizren DC,16,106,2.2,37
+2026-04-20,SKU-111,Paper Cups 50,Supplies,Prizren DC,22,84,2.2,37
+2026-04-27,SKU-111,Paper Cups 50,Supplies,Prizren DC,21,63,2.2,37
+2026-05-04,SKU-111,Paper Cups 50,Supplies,Prizren DC,14,49,2.2,37
+2026-05-11,SKU-111,Paper Cups 50,Supplies,Prizren DC,17,32,2.2,37
+2026-05-18,SKU-111,Paper Cups 50,Supplies,Prizren DC,27,125,2.2,37
+2026-05-25,SKU-111,Paper Cups 50,Supplies,Prizren DC,19,106,2.2,37
+2026-06-01,SKU-111,Paper Cups 50,Supplies,Prizren DC,31,75,2.2,37
+2026-06-08,SKU-111,Paper Cups 50,Supplies,Prizren DC,30,45,2.2,37
+2026-06-15,SKU-111,Paper Cups 50,Supplies,Prizren DC,29,16,2.2,37
+2026-06-22,SKU-111,Paper Cups 50,Supplies,Prizren DC,20,122,2.2,37
+2026-06-29,SKU-111,Paper Cups 50,Supplies,Prizren DC,28,94,2.2,37
+2026-07-06,SKU-111,Paper Cups 50,Supplies,Prizren DC,21,73,2.2,37
+2026-07-13,SKU-111,Paper Cups 50,Supplies,Prizren DC,26,47,2.2,37
+2026-07-20,SKU-111,Paper Cups 50,Supplies,Prizren DC,22,25,2.2,37
+2026-07-27,SKU-111,Paper Cups 50,Supplies,Prizren DC,18,131,2.2,37
+2026-08-03,SKU-111,Paper Cups 50,Supplies,Prizren DC,17,114,2.2,37
+2026-08-10,SKU-111,Paper Cups 50,Supplies,Prizren DC,23,91,2.2,37
+2026-08-17,SKU-111,Paper Cups 50,Supplies,Prizren DC,18,73,2.2,37
+2026-08-24,SKU-111,Paper Cups 50,Supplies,Prizren DC,29,44,2.2,37
+2026-08-31,SKU-111,Paper Cups 50,Supplies,Prizren DC,24,20,2.2,37
+2026-09-07,SKU-111,Paper Cups 50,Supplies,Prizren DC,19,115,2.2,37
+2026-09-14,SKU-111,Paper Cups 50,Supplies,Prizren DC,22,93,2.2,37
+2026-09-21,SKU-111,Paper Cups 50,Supplies,Prizren DC,26,67,2.2,37
+2026-09-28,SKU-111,Paper Cups 50,Supplies,Prizren DC,23,44,2.2,37
+2025-01-06,SKU-112,Reusable Bottle,Supplies,Prizren DC,3,27,5.5,10
+2025-01-13,SKU-112,Reusable Bottle,Supplies,Prizren DC,2,25,5.5,10
+2025-01-20,SKU-112,Reusable Bottle,Supplies,Prizren DC,4,21,5.5,10
+2025-01-27,SKU-112,Reusable Bottle,Supplies,Prizren DC,9,12,5.5,10
+2025-02-03,SKU-112,Reusable Bottle,Supplies,Prizren DC,1,11,5.5,10
+2025-02-10,SKU-112,Reusable Bottle,Supplies,Prizren DC,3,8,5.5,10
+2025-02-17,SKU-112,Reusable Bottle,Supplies,Prizren DC,3,23,5.5,10
+2025-02-24,SKU-112,Reusable Bottle,Supplies,Prizren DC,3,20,5.5,10
+2025-03-03,SKU-112,Reusable Bottle,Supplies,Prizren DC,5,15,5.5,10
+2025-03-10,SKU-112,Reusable Bottle,Supplies,Prizren DC,7,8,5.5,10
+2025-03-17,SKU-112,Reusable Bottle,Supplies,Prizren DC,2,29,5.5,10
+2025-03-24,SKU-112,Reusable Bottle,Supplies,Prizren DC,6,23,5.5,10
+2025-03-31,SKU-112,Reusable Bottle,Supplies,Prizren DC,6,17,5.5,10
+2025-04-07,SKU-112,Reusable Bottle,Supplies,Prizren DC,6,11,5.5,10
+2025-04-14,SKU-112,Reusable Bottle,Supplies,Prizren DC,8,3,5.5,10
+2025-04-21,SKU-112,Reusable Bottle,Supplies,Prizren DC,9,24,5.5,10
+2025-04-28,SKU-112,Reusable Bottle,Supplies,Prizren DC,4,20,5.5,10
+2025-05-05,SKU-112,Reusable Bottle,Supplies,Prizren DC,6,14,5.5,10
+2025-05-12,SKU-112,Reusable Bottle,Supplies,Prizren DC,9,5,5.5,10
+2025-05-19,SKU-112,Reusable Bottle,Supplies,Prizren DC,10,29,5.5,10
+2025-05-26,SKU-112,Reusable Bottle,Supplies,Prizren DC,9,20,5.5,10
+2025-06-02,SKU-112,Reusable Bottle,Supplies,Prizren DC,5,15,5.5,10
+2025-06-09,SKU-112,Reusable Bottle,Supplies,Prizren DC,6,9,5.5,10
+2025-06-16,SKU-112,Reusable Bottle,Supplies,Prizren DC,9,37,5.5,10
+2025-06-23,SKU-112,Reusable Bottle,Supplies,Prizren DC,10,27,5.5,10
+2025-06-30,SKU-112,Reusable Bottle,Supplies,Prizren DC,6,21,5.5,10
+2025-07-07,SKU-112,Reusable Bottle,Supplies,Prizren DC,7,14,5.5,10
+2025-07-14,SKU-112,Reusable Bottle,Supplies,Prizren DC,3,11,5.5,10
+2025-07-21,SKU-112,Reusable Bottle,Supplies,Prizren DC,6,5,5.5,10
+2025-07-28,SKU-112,Reusable Bottle,Supplies,Prizren DC,9,32,5.5,10
+2025-08-04,SKU-112,Reusable Bottle,Supplies,Prizren DC,9,23,5.5,10
+2025-08-11,SKU-112,Reusable Bottle,Supplies,Prizren DC,7,16,5.5,10
+2025-08-18,SKU-112,Reusable Bottle,Supplies,Prizren DC,8,8,5.5,10
+2025-08-25,SKU-112,Reusable Bottle,Supplies,Prizren DC,3,37,5.5,10
+2025-09-01,SKU-112,Reusable Bottle,Supplies,Prizren DC,3,34,5.5,10
+2025-09-08,SKU-112,Reusable Bottle,Supplies,Prizren DC,12,22,5.5,10
+2025-09-15,SKU-112,Reusable Bottle,Supplies,Prizren DC,2,20,5.5,10
+2025-09-22,SKU-112,Reusable Bottle,Supplies,Prizren DC,4,16,5.5,10
+2025-09-29,SKU-112,Reusable Bottle,Supplies,Prizren DC,5,11,5.5,10
+2025-10-06,SKU-112,Reusable Bottle,Supplies,Prizren DC,4,7,5.5,10
+2025-10-13,SKU-112,Reusable Bottle,Supplies,Prizren DC,2,28,5.5,10
+2025-10-20,SKU-112,Reusable Bottle,Supplies,Prizren DC,4,24,5.5,10
+2025-10-27,SKU-112,Reusable Bottle,Supplies,Prizren DC,8,16,5.5,10
+2025-11-03,SKU-112,Reusable Bottle,Supplies,Prizren DC,3,13,5.5,10
+2025-11-10,SKU-112,Reusable Bottle,Supplies,Prizren DC,3,10,5.5,10
+2025-11-17,SKU-112,Reusable Bottle,Supplies,Prizren DC,2,25,5.5,10
+2025-11-24,SKU-112,Reusable Bottle,Supplies,Prizren DC,4,21,5.5,10
+2025-12-01,SKU-112,Reusable Bottle,Supplies,Prizren DC,3,18,5.5,10
+2025-12-08,SKU-112,Reusable Bottle,Supplies,Prizren DC,2,16,5.5,10
+2025-12-15,SKU-112,Reusable Bottle,Supplies,Prizren DC,2,14,5.5,10
+2025-12-22,SKU-112,Reusable Bottle,Supplies,Prizren DC,2,12,5.5,10
+2025-12-29,SKU-112,Reusable Bottle,Supplies,Prizren DC,2,10,5.5,10
+2026-01-05,SKU-112,Reusable Bottle,Supplies,Prizren DC,5,20,5.5,10
+2026-01-12,SKU-112,Reusable Bottle,Supplies,Prizren DC,2,18,5.5,10
+2026-01-19,SKU-112,Reusable Bottle,Supplies,Prizren DC,5,13,5.5,10
+2026-01-26,SKU-112,Reusable Bottle,Supplies,Prizren DC,3,10,5.5,10
+2026-02-02,SKU-112,Reusable Bottle,Supplies,Prizren DC,5,22,5.5,10
+2026-02-09,SKU-112,Reusable Bottle,Supplies,Prizren DC,4,18,5.5,10
+2026-02-16,SKU-112,Reusable Bottle,Supplies,Prizren DC,3,15,5.5,10
+2026-02-23,SKU-112,Reusable Bottle,Supplies,Prizren DC,10,5,5.5,10
+2026-03-02,SKU-112,Reusable Bottle,Supplies,Prizren DC,2,25,5.5,10
+2026-03-09,SKU-112,Reusable Bottle,Supplies,Prizren DC,4,21,5.5,10
+2026-03-16,SKU-112,Reusable Bottle,Supplies,Prizren DC,5,16,5.5,10
+2026-03-23,SKU-112,Reusable Bottle,Supplies,Prizren DC,4,12,5.5,10
+2026-03-30,SKU-112,Reusable Bottle,Supplies,Prizren DC,5,7,5.5,10
+2026-04-06,SKU-112,Reusable Bottle,Supplies,Prizren DC,6,30,5.5,10
+2026-04-13,SKU-112,Reusable Bottle,Supplies,Prizren DC,2,28,5.5,10
+2026-04-20,SKU-112,Reusable Bottle,Supplies,Prizren DC,9,19,5.5,10
+2026-04-27,SKU-112,Reusable Bottle,Supplies,Prizren DC,4,15,5.5,10
+2026-05-04,SKU-112,Reusable Bottle,Supplies,Prizren DC,5,10,5.5,10
+2026-05-11,SKU-112,Reusable Bottle,Supplies,Prizren DC,9,37,5.5,10
+2026-05-18,SKU-112,Reusable Bottle,Supplies,Prizren DC,6,31,5.5,10
+2026-05-25,SKU-112,Reusable Bottle,Supplies,Prizren DC,12,19,5.5,10
+2026-06-01,SKU-112,Reusable Bottle,Supplies,Prizren DC,7,12,5.5,10
+2026-06-08,SKU-112,Reusable Bottle,Supplies,Prizren DC,6,6,5.5,10
+2026-06-15,SKU-112,Reusable Bottle,Supplies,Prizren DC,6,40,5.5,10
+2026-06-22,SKU-112,Reusable Bottle,Supplies,Prizren DC,7,33,5.5,10
+2026-06-29,SKU-112,Reusable Bottle,Supplies,Prizren DC,9,24,5.5,10
+2026-07-06,SKU-112,Reusable Bottle,Supplies,Prizren DC,14,10,5.5,10
+2026-07-13,SKU-112,Reusable Bottle,Supplies,Prizren DC,8,42,5.5,10
+2026-07-20,SKU-112,Reusable Bottle,Supplies,Prizren DC,10,32,5.5,10
+2026-07-27,SKU-112,Reusable Bottle,Supplies,Prizren DC,5,27,5.5,10
+2026-08-03,SKU-112,Reusable Bottle,Supplies,Prizren DC,7,20,5.5,10
+2026-08-10,SKU-112,Reusable Bottle,Supplies,Prizren DC,5,15,5.5,10
+2026-08-17,SKU-112,Reusable Bottle,Supplies,Prizren DC,8,7,5.5,10
+2026-08-24,SKU-112,Reusable Bottle,Supplies,Prizren DC,7,35,5.5,10
+2026-08-31,SKU-112,Reusable Bottle,Supplies,Prizren DC,4,31,5.5,10
+2026-09-07,SKU-112,Reusable Bottle,Supplies,Prizren DC,7,24,5.5,10
+2026-09-14,SKU-112,Reusable Bottle,Supplies,Prizren DC,7,17,5.5,10
+2026-09-21,SKU-112,Reusable Bottle,Supplies,Prizren DC,7,10,5.5,10
+2026-09-28,SKU-112,Reusable Bottle,Supplies,Prizren DC,7,31,5.5,10

@@ -27,6 +27,8 @@ st.set_page_config(page_title=f"{theme.APP_NAME} · free data analysis", page_ic
 from ai import groq_client  # noqa: E402
 from core import alerts, auth, profiles, saved, share  # noqa: E402
 from core.monitoring import init_monitoring  # noqa: E402
+from core.operations import looks_like_stock  # noqa: E402
+from core.saas import detect_subscription_columns  # noqa: E402
 from core.advanced import detect_marketing_columns, guess_order_column, looks_like_budget  # noqa: E402
 from core.analysis import (ColumnConfig, Filters, apply_filters, label_for, ratio_table, run_analysis,  # noqa: E402
                            top_n_with_other)
@@ -40,10 +42,12 @@ from core.loading import (SAMPLES, LoadError, fetch_google_sheet, is_excel, list
 from core.metrics import AGGREGATIONS, GRANULARITIES, auto_granularity  # noqa: E402
 from core.templates import match_template  # noqa: E402
 from core.transform import TransformError, apply_ops, rename_map  # noqa: E402
+from core.analytics import GoatCounter  # noqa: E402
 from core.usage import UsageTracker, visitor_id  # noqa: E402
 from reports.excel import build_excel  # noqa: E402
 from reports.pdf import ReportData, build_report  # noqa: E402
-from ui import charts, views, views_plus  # noqa: E402
+from reports.slides import build_deck  # noqa: E402
+from ui import charts, commands, views, views_plus  # noqa: E402
 from ui import components as ui  # noqa: E402
 from ui.i18n import (alert_message, alert_rule_text, brief_sentences, fmt_date, insight_text,  # noqa: E402
                      kpi_label, lang, period_label, sample_questions, t)
@@ -67,8 +71,10 @@ def get_secret(name, default=None):
 
 @st.cache_resource
 def usage_tracker() -> UsageTracker:
+    goat = GoatCounter.from_secrets(get_secret("GOATCOUNTER_CODE"), get_secret("GOATCOUNTER_TOKEN"))
     return UsageTracker(per_visitor=int(get_secret("AI_DAILY_LIMIT_PER_VISITOR", 20)),
-                        global_cap=int(get_secret("AI_DAILY_LIMIT_TOTAL", 600)))
+                        global_cap=int(get_secret("AI_DAILY_LIMIT_TOTAL", 600)),
+                        on_event=goat.send if goat else None)
 
 
 def current_visitor() -> str:
@@ -180,6 +186,16 @@ def check_password() -> bool:
 
 if not check_password():
     st.stop()
+
+
+def start_over():
+    for k in ("source", "cfg", "chat_history", "cfg_draft", "skip_profile", "pending_view"):
+        state.pop(k, None)
+    st.query_params.pop("view", None)
+
+
+commands.apply_pending(start_over=start_over)
+commands.install()
 
 
 # --------------------------------------------------------------------------- shared report links (?report=<id>)
@@ -330,6 +346,7 @@ def landing():
 
 open_saved_view()
 if "source" not in state:
+    state.pop("_cmd_tabs", None)
     landing()
     st.stop()
 
@@ -357,12 +374,6 @@ source_name = source_label(source)
 
 
 # --------------------------------------------------------------------------- sidebar: data settings
-
-def start_over():
-    for k in ("source", "cfg", "chat_history", "cfg_draft", "skip_profile", "pending_view"):
-        state.pop(k, None)
-    st.query_params.pop("view", None)
-
 
 with st.sidebar:
     st.header(t("side_data"))
@@ -451,14 +462,27 @@ def _guess_auto() -> ColumnConfig:
         or (numeric_cols[0] if numeric_cols else None)
     quantity = guess_quantity_column(df_full, numeric_cols, exclude=(metric,))
     # a secondary metric only makes sense when it's something to compare against
-    secondary = first_match(("budget", "target", "plan", "cost", "spend", "stock", "inventory"), exclude=(metric,))
+    secondary = first_match(("budget", "target", "plan", "stock", "inventory", "on_hand", "cost", "spend"),
+                            exclude=(metric,))
     # with a quantity column, the product is the most useful grouping (price/volume/mix works per item)
-    product = next((c for c in ranked if any(k in c for k in ("product", "item", "sku", "article"))), None)
+    product = next((c for k in ("product", "item", "article", "sku") for c in ranked if k in c.lower()), None)
     category = (product if quantity and product else None) or (ranked[0] if ranked else None)
+
+    def mirrors(a, b):
+        # one-to-one columns (an SKU code next to its product name) make a useless second breakdown
+        pair = df_full[[a, b]].dropna().drop_duplicates()
+        return len(pair) == pair[a].nunique() == pair[b].nunique()
+
+    def text_len(c):
+        return df_full[c].dropna().astype(str).str.len().mean()
+    if category:
+        # of two one-to-one columns, group by the readable one ("Espresso Beans 1kg", not "SKU-101")
+        twins = [c for c in ranked if c != category and mirrors(category, c)]
+        category = max([category, *twins], key=text_len)
     return ColumnConfig(
         date_col=date_cols[0] if date_cols else None,
         metric_col=metric, category_col=category,
-        segment_col=next((c for c in ranked if c != category), None),
+        segment_col=next((c for c in ranked if c != category and not (category and mirrors(category, c))), None),
         secondary_col=secondary, entity_col=entity, quantity_col=quantity, order_col=order,
     )
 
@@ -816,6 +840,9 @@ if is_budget:
     tab_names.append(("budget", f":material/account_balance: {t('tab_budget')}"))
 if marketing_cols:
     tab_names.append(("marketing", f":material/campaign: {t('tab_marketing')}"))
+subs_cols = detect_subscription_columns(date_cols, numeric_cols)
+if subs_cols:
+    tab_names.append(("subs", f":material/autorenew: {t('tab_subs')}"))
 if cfg.order_col and cfg.category_col:
     tab_names.append(("basket", f":material/shopping_basket: {t('tab_basket')}"))
 if cfg.secondary_col and not is_budget and cfg.secondary_col not in (marketing_cols or {}).values():
@@ -824,6 +851,7 @@ if cfg.metric_col and cfg.agg == "sum":
     tab_names.append(("whatif", f":material/tune: {t('tab_whatif')}"))
 tab_names.append(("explore", f":material/insights: {t('tab_explore')}"))
 tab_names.append(("data", f":material/table_view: {t('tab_data')}"))
+commands.register_tabs([v for _, v in tab_names], f"main_tabs_{lang()}")
 tabs = dict(zip([k for k, _ in tab_names], st.tabs([v for _, v in tab_names], key=f"main_tabs_{lang()}",
                                                     on_change="rerun")))
 
@@ -862,10 +890,10 @@ def localized_insights() -> list:
     return [(i.kind, tags[i.kind], i.headline, insight_text(i, labels, granularity)) for i in analysis.insights]
 
 
-def build_pdf() -> bytes:
+def report_data() -> ReportData:
     ps = analysis.period_series
     fc = best_forecast(*forecasts(ps.complete, granularity)) if ps is not None else None
-    data = ReportData(
+    return ReportData(
         title=t("report_title"), app_name=theme.APP_NAME, source_label=source_name, date_span=span_text,
         filters=[text for text, _, _ in chips],
         kpis=[(kpi_label(k, labels, cfg.agg), k.display, k.delta_pct, k.higher_is_better) for k in analysis.kpis],
@@ -882,10 +910,20 @@ def build_pdf() -> bytes:
                 "of": t("pdf_of"), "trend": t("pdf_trend"), "top": t("pdf_top"), "forecast": t("pdf_forecast"),
                 "incomplete": t("ch_incomplete")},
     )
-    pdf, warnings = build_report(data)
+
+
+def build_pdf() -> bytes:
+    pdf, warnings = build_report(report_data())
     state["pdf_warnings"] = warnings
     usage_tracker().event("export_pdf", current_visitor())
     return pdf
+
+
+def build_slides() -> bytes:
+    deck, warnings = build_deck(report_data(), summary=brief_sentences(analysis, labels, granularity, cfg.agg))
+    state["pdf_warnings"] = warnings
+    usage_tracker().event("export_pptx", current_visitor())
+    return deck
 
 
 def build_xlsx() -> bytes:
@@ -982,6 +1020,9 @@ def export_buttons(key: str):
         st.download_button(t("export_xlsx"), data=build_xlsx, on_click="ignore", file_name=f"report_{stamp}.xlsx",
                            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                            icon=":material/table:", key=f"xlsx_{key}")
+        st.download_button(t("export_pptx"), data=build_slides, on_click="ignore", file_name=f"report_{stamp}.pptx",
+                           mime="application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                           icon=":material/slideshow:", key=f"pptx_{key}")
         st.download_button(t("export_csv"), data=lambda: df.to_csv(index=False).encode("utf-8"),
                            on_click="ignore", file_name=f"cleaned_data_{stamp}.csv", mime="text/csv",
                            icon=":material/download:", key=f"csv_{key}")
@@ -1306,6 +1347,7 @@ if "trends" in tabs and tabs["trends"].open:
                     bucket = df[cfg.date_col].dt.to_period(GRANULARITIES[line_gran]).dt.start_time
                     multi = df.assign(**{cfg.date_col: bucket}).dropna(subset=[cfg.date_col])
                     ui.chart(charts.lines_by_category(multi, cfg.date_col, cfg.category_col, cfg.metric_col))
+            views_plus.busy_hours_block(df, cfg, labels)
 
 
 # ---- compare
@@ -1349,6 +1391,9 @@ if "secondary" in tabs and tabs["secondary"].open:
                 ui.section_header(f"{labels.metric} ÷ {labels.secondary.lower()}", t("ratio_sub"))
                 ui.chart(charts.simple_bars(rt["ratio_pct"].dropna().head(20), t("ratio_pct")))
 
+            if looks_like_stock(cfg.secondary_col) and cfg.date_col and cfg.category_col:
+                views_plus.stock_cover_block(df, cfg, labels)
+
             def status(p):
                 if pd.isna(p):
                     return t("st_none")
@@ -1364,6 +1409,12 @@ if "secondary" in tabs and tabs["secondary"].open:
                              column_config={labels.metric: st.column_config.NumberColumn(format="compact"),
                                             labels.secondary: st.column_config.NumberColumn(format="compact"),
                                             ratio_col: st.column_config.NumberColumn(format="%.1f%%")})
+
+
+# ---- subscriptions
+if "subs" in tabs and tabs["subs"].open:
+    with tabs["subs"]:
+        views_plus.subscriptions_tab(df, subs_cols, cfg.category_col, labels.category)
 
 
 # ---- what if

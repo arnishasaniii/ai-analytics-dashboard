@@ -188,6 +188,10 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .ax-tour {{ display:flex; gap: 6px 20px; flex-wrap: wrap; color: {t["ink2"]}; font-size: .88rem; }}
 .ax-tour b {{ color: {t["ink"]}; font-weight: 600; }}
 .st-key-tour_dismiss button p {{ white-space: nowrap; }}
+.st-key-cmd_triggers {{ display: none; }}
+[class*="st-key-cmd_item_"] button, [class*="st-key-cmd_item_"] button > div {{ justify-content: flex-start; }}
+[class*="st-key-cmd_item_"] button {{ padding: 0.35rem 0.6rem; border-radius: 0.5rem; }}
+[class*="st-key-cmd_item_"] button:hover {{ background: var(--ax-soft, rgba(127,127,127,0.12)); }}
 [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] div, [data-testid="stMetricLabel"] p {{ white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }}
 .ax-feature h4 {{ margin: 8px 0 4px; font-size: .98rem; color: {t["ink"]}; }}
 .ax-feature p {{ margin: 0; color: {t["ink2"]}; font-size: .88rem; line-height: 1.45; }}
