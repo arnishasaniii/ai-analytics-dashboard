@@ -13,6 +13,7 @@ import hashlib
 import hmac
 import uuid
 from dataclasses import asdict
+from pathlib import Path
 from datetime import datetime
 
 import pandas as pd
@@ -268,6 +269,11 @@ def landing():
 
     ui.section_header(t("how_title"))
     ui.how_it_works()
+    shot = Path(__file__).with_name("docs") / "img" / f"overview_{theme.mode()}.webp"
+    if not shot.exists():
+        shot = shot.with_name("overview_light.webp")
+    if shot.exists():
+        st.image(str(shot), caption=t("landing_shot"), width="stretch")
     ui.section_header(t("features_title"))
     ui.feature_grid()
     page_footer()

@@ -914,3 +914,6 @@ STRINGS["sq"]["privacy_extra"] = (
     "**Raportet e gabimeve.** Nëse diçka prishet, aplikacioni mund t'i dërgojë Sentry-t llojin e gabimit dhe vendin "
     "në kod ku ndodhi. Mesazhet e gabimit, vlerat e të dhënave, adresat IP dhe detaje të tjera personale hiqen më parë."
 )
+
+STRINGS["en"]["landing_shot"] = "A dashboard built from the e-commerce sample"
+STRINGS["sq"]["landing_shot"] = "Një panel i ndërtuar nga shembulli i porosive online"

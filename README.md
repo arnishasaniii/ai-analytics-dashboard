@@ -7,8 +7,13 @@ data, shows exactly what the cleaning changed, builds a dashboard with written f
 and answers questions in plain English or Albanian. Everything can be exported as a
 branded PDF, a formatted Excel workbook or a clean CSV.
 
-> **Screenshots:** _placeholder. Add `docs/landing.png`, `docs/overview.png` and
-> `docs/compare.png` and reference them here._
+![TesseraAnalysis demo](docs/img/demo.gif)
+
+| Overview | Compare two periods |
+|---|---|
+| ![Overview](docs/img/overview_light.webp) | ![Compare](docs/img/compare_dark.webp) |
+| **Ask your data** | **Bought together** |
+| ![Ask your data](docs/img/ask_light.webp) | ![Basket analysis](docs/img/basket_light.webp) |
 
 ## Features
 
