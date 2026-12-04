@@ -113,7 +113,9 @@ def insight_grid(items: list, labels=None, granularity: str = "week") -> None:
 
 
 def chart(fig, key: str | None = None) -> None:
-    st.plotly_chart(fig, width="stretch", config=theme.CHART_CONFIG, key=key)
+    if fig.layout.paper_bgcolor is None:
+        fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+    st.plotly_chart(fig, width="stretch", config=theme.CHART_CONFIG, key=key, theme=None)  # our template, not Streamlit's
 
 
 def card(title: str | None = None, subtitle: str | None = None):
@@ -158,8 +160,9 @@ def feature_grid() -> None:
     with st.container(key="feature_grid"):
         for icon, key in FEATURES:
             with st.container(border=True):
-                st.html(f'<div class="ax-feature"><span class="material-symbols-rounded">{icon}</span>'
-                        f'<h4>{html.escape(t(key + "_t"))}</h4><p>{html.escape(t(key + "_d"))}</p></div>')
+                st.markdown(f":material/{icon}:")      # Streamlit's own icon font (not available inside st.html)
+                st.html(f'<div class="ax-feature"><h4>{html.escape(t(key + "_t"))}</h4>'
+                        f'<p>{html.escape(t(key + "_d"))}</p></div>')
 
 
 def how_it_works() -> None:
@@ -180,13 +183,14 @@ def brief_card(sentences: list) -> None:
 
 
 def tour_card() -> None:
-    """First-run tips, dismissible for this session."""
+    """First-run tips in one slim row, dismissible for this session."""
     if st.session_state.get("tour_done"):
         return
     with st.container(border=True):
-        section_header(t("tour_title"))
-        st.markdown("\n".join(f"{i}. {t(f'tour_{i}')}" for i in (1, 2, 3, 4)))
-        if st.button(t("tour_dismiss"), key="tour_dismiss", type="primary", icon=":material/check:"):
+        cols = st.columns([5, 1], vertical_alignment="center")
+        tips = "".join(f"<span><b>{i}.</b> {html.escape(t(f'tour_{i}'))}</span>" for i in (1, 2, 3, 4))
+        cols[0].html(f'<div class="ax-tour"><span><b>{html.escape(t("tour_title"))}</b></span>{tips}</div>')
+        if cols[1].button(t("tour_dismiss"), key="tour_dismiss", icon=":material/check:", width="stretch"):
             st.session_state["tour_done"] = True
             st.rerun()
 

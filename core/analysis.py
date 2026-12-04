@@ -133,9 +133,17 @@ def build_kpis(df, cfg: ColumnConfig, granularity: str, ps_metric: PeriodSeries 
         kpis.append(KPI("categories", f"{lb.category} count", n, f"{n:,}", delta, spark=spark))
     if cfg.metric_col and cfg.agg == "sum" and len(kpis) < 4:
         avg = df[cfg.metric_col].mean()
-        kpis.append(KPI("avg_per_record", f"Average {lb.metric.lower()} per record", avg, fmt_num(avg)))
+        ps = aggregate_periods(df, cfg.date_col, cfg.metric_col, granularity, "mean") if has_time else None
+        delta, spark = _delta(ps)
+        kpis.append(KPI("avg_per_record", f"Average {lb.metric.lower()} per record", avg, fmt_num(avg),
+                        delta, spark=spark))
     for k in kpis:
         k.granularity = granularity
+        if k.spark and max(k.spark) == min(k.spark):
+            # a flat line and +0.0% tell the reader nothing
+            k.spark = []
+            if k.delta_pct is not None and abs(k.delta_pct) < 0.05:
+                k.delta_pct = None
         if k.delta_pct is not None:
             k.delta_text = f"{k.delta_pct:+.1f}% vs previous {granularity}"
     return kpis[:4]

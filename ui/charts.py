@@ -21,9 +21,14 @@ def trend(series: pd.Series, label: str, *, moving_avg: int | None = None, parti
           anomalies: pd.DataFrame | None = None, forecast=None, title: str | None = None,
           height: int = 340) -> go.Figure:
     fig = go.Figure()
-    fig.add_trace(go.Scatter(x=series.index, y=series.values, mode="lines", name=label,
+    main = series.iloc[:-1] if partial_last and len(series) > 2 else series
+    fig.add_trace(go.Scatter(x=main.index, y=main.values, mode="lines", name=label,
                              line=dict(color=theme.tok("accent"), width=2), fill="tozeroy",
                              fillcolor=theme.tok("fill")))
+    if main is not series:
+        # the unfinished period is drawn dotted so a partial total doesn't read as a collapse
+        fig.add_trace(go.Scatter(x=series.index[-2:], y=series.values[-2:], mode="lines", showlegend=False,
+                                 line=dict(color=theme.tok("accent"), width=2, dash="dot"), hoverinfo="skip"))
     if moving_avg and len(series) >= moving_avg:
         ma = series.rolling(moving_avg, min_periods=1).mean()
         fig.add_trace(go.Scatter(x=ma.index, y=ma.values, mode="lines", name=t("ch_ma", n=moving_avg),

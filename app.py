@@ -237,17 +237,19 @@ def load_google_sheet():
 
 def landing():
     ui.brand_header()
-    ui.hero()
     if state.get("load_error"):
         st.error(state.pop("load_error"), icon=":material/error:")
 
-    ui.section_header(t("start_title"))
-    with st.container(border=True):
+    # above the fold: the promise on the left, the action on the right
+    hero_col, start_col = st.columns([3, 2], gap="medium")
+    with hero_col:
+        ui.hero()
+    with start_col, st.container(border=True, key="hero_start"):
+        ui.section_header(t("start_title"), t("upload_sub"))
         up, gs = st.tabs([f":material/upload_file: {t('src_upload')}", f":material/table: {t('src_gsheet')}"])
         with up:
             st.file_uploader(t("upload_label"), type=["csv", "xlsx", "xls"], key="uploader",
                              on_change=on_upload, label_visibility="collapsed")
-            st.caption(t("upload_sub"))
         with gs:
             with st.form("gsheet_form", border=False):
                 st.text_input(t("gsheet_label"), key="gsheet_url",
@@ -262,16 +264,17 @@ def landing():
             with st.container(border=True):
                 st.markdown(f"**{t(f'sample_{sample.key}_title')}**")
                 st.caption(t(f"sample_{sample.key}_desc"))
-                if st.button(t("open_demo"), key=f"sample_{sample.key}", icon=":material/play_arrow:"):
+                if st.button(t("open_demo"), key=f"sample_{sample.key}", icon=":material/play_arrow:",
+                             width="stretch"):
                     data, name = read_sample(sample.key)
                     set_source(data, name, fmcg=sample.fmcg, label=sample.key, sample=sample.key, kind="sample")
                     st.rerun()
 
     ui.section_header(t("how_title"))
     ui.how_it_works()
-    shot = Path(__file__).with_name("docs") / "img" / f"overview_{theme.mode()}.webp"
+    shot = Path(__file__).with_name("docs") / "img" / f"preview_{theme.mode()}.webp"
     if not shot.exists():
-        shot = shot.with_name("overview_light.webp")
+        shot = shot.with_name("preview_light.webp")
     if shot.exists():
         st.image(str(shot), caption=t("landing_shot"), width="stretch")
     ui.section_header(t("features_title"))
@@ -590,10 +593,11 @@ with st.sidebar:
                                            help=t("target_help")) or 0.0
     cat_filter = category_filter(cfg.category_col, labels.category, "cat") if cfg.category_col else None
     seg_filter = category_filter(cfg.segment_col, labels.segment, "seg") if cfg.segment_col else None
-    st.button(t("edit_mapping"), icon=":material/tune:", width="stretch", on_click=edit_mapping)
+    mapping_box = st.expander(t("mapping_section"), icon=":material/tune:")
+    mapping_box.button(t("edit_mapping"), icon=":material/edit:", width="stretch", on_click=edit_mapping)
     if state.get("profile_name"):
-        st.caption(t("mapping_in_use", name=state["profile_name"]))
-        with st.container(horizontal=True):
+        mapping_box.caption(t("mapping_in_use", name=state["profile_name"]))
+        with mapping_box, st.container(horizontal=True):
             st.download_button(t("export"), data=profiles.export_json(asdict(cfg), df_full.columns, fmcg_mode,
                                                                       state["profile_name"]),
                                file_name="column_mapping.json", mime="application/json", on_click="ignore",
@@ -1022,7 +1026,8 @@ if "category" in tabs and tabs["category"].open:
                 if g is not None:
                     first, second, change = t("first_half"), t("second_half"), t("change_pct")
                     st.dataframe(
-                        g.rename(columns={"earlier_period": first, "later_period": second, "change_pct": change}),
+                        g.rename(columns={"earlier_period": first, "later_period": second, "change_pct": change})
+                        .rename_axis(labels.category),
                         width="stretch",
                         column_config={first: st.column_config.NumberColumn(format="compact"),
                                        second: st.column_config.NumberColumn(format="compact"),
@@ -1110,8 +1115,9 @@ if "trends" in tabs and tabs["trends"].open:
             if cfg.category_col:
                 with st.container(border=True):
                     ui.section_header(t("by_cat_time", metric=labels.metric, category=labels.category.lower()),
-                                      t("top7_sub"))
-                    bucket = df[cfg.date_col].dt.to_period(GRANULARITIES[granularity]).dt.start_time
+                                      t("top7_sub") + " · " + t("per_gran", gran=gran_name(line_gran)))
+                    line_gran = "month" if granularity in ("day", "week") else granularity   # weekly x 8 lines is unreadable
+                    bucket = df[cfg.date_col].dt.to_period(GRANULARITIES[line_gran]).dt.start_time
                     multi = df.assign(**{cfg.date_col: bucket}).dropna(subset=[cfg.date_col])
                     ui.chart(charts.lines_by_category(multi, cfg.date_col, cfg.category_col, cfg.metric_col))
 
@@ -1190,7 +1196,9 @@ if tabs["data"].open:
             if search:
                 mask = df.astype(str).apply(lambda c: c.str.contains(search, case=False, na=False, regex=False)).any(axis=1)
                 view = df[mask]
-            st.dataframe(view, width="stretch", hide_index=True)
+            st.dataframe(view, width="stretch", hide_index=True,
+                         column_config={c: st.column_config.DateColumn(format="YYYY-MM-DD")
+                                        for c in view.columns if pd.api.types.is_datetime64_any_dtype(view[c])})
             export_buttons("data")
         left, right = st.columns(2)
         with left:

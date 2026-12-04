@@ -96,7 +96,9 @@ def style(fig: go.Figure, height: int = 340, hover_format: str = ",.0f") -> go.F
     legend = fig.layout.showlegend is not False and len(fig.data) > 1
     top = 44 if title else (36 if legend else 12)
     fig.update_layout(template=f"app_{mode()}", height=height, title_text=title or "",
-                      margin=dict(l=8, r=16, t=top, b=8))
+                      margin=dict(l=8, r=16, t=top, b=8),
+                      # set on the figure itself: Streamlit paints its own background when these are unset
+                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
     fig.update_yaxes(tickformat="~s", hoverformat=hover_format)
     return fig
 
@@ -115,8 +117,11 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 :root {{ --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; }}
 .block-container {{ padding-top: var(--s4) !important; padding-bottom: var(--s5) !important; max-width: 1360px; }}
 
+/* bordered containers ("cards"): newer Streamlit marks them with an overflow attribute */
 [data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"]),
+[data-testid="stMain"] [data-testid="stVerticalBlock"][overflow][direction="column"]:not(.st-key-kpi_grid):not(.st-key-insight_grid):not(.st-key-feature_grid):not(.st-key-sample_grid),
 [data-testid="stMetric"] {{ background: {t["surface"]}; box-shadow: {t["shadow"]}; }}
+[data-testid="stMain"] [data-testid="stVerticalBlock"][overflow][direction="column"]:not(.st-key-kpi_grid):not(.st-key-insight_grid):not(.st-key-feature_grid):not(.st-key-sample_grid) {{ padding: 20px 20px 16px !important; }}
 [data-testid="stMetric"] {{ padding: var(--s2) var(--s2) var(--s1); }}
 [data-testid="stMetricLabel"] p {{ color: {t["ink2"]}; font-weight: 500; font-size: 0.82rem; }}
 [data-testid="stMetricValue"] {{ font-weight: 600; letter-spacing: -0.02em; }}
@@ -144,7 +149,8 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 
 .ax-section {{ margin: var(--s3) 0 var(--s1); }}
 .ax-section h3 {{ margin: 0; font-size: 1.05rem; font-weight: 600; color: {t["ink"]}; }}
-[data-testid="stVerticalBlockBorderWrapper"] .ax-section {{ margin-top: 0; }}
+[data-testid="stVerticalBlockBorderWrapper"] .ax-section,
+[data-testid="stVerticalBlock"][overflow] .ax-section {{ margin-top: 0; }}
 .ax-section p {{ margin: 2px 0 0; color: {t["ink2"]}; font-size: 0.86rem; }}
 
 .ax-steps {{ display: flex; gap: var(--s1); flex-wrap: wrap; margin: var(--s1) 0 var(--s3); }}
@@ -167,12 +173,22 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .ax-empty h2 {{ color: {t["ink"]}; font-weight: 650; letter-spacing: -0.02em; margin-bottom: 4px; }}
 
 /* landing */
-.ax-hero {{ background: {t["hero"]}; border-radius: 16px; padding: 48px 40px; color: #fff; margin-bottom: var(--s3);
+.ax-hero {{ background: {t["hero"]}; border-radius: 16px; padding: 44px 40px; color: #fff; margin-bottom: 0; height: 100%;
   background-image: radial-gradient(circle at 85% 20%, rgba(57,135,229,.35), transparent 45%); }}
 .ax-hero h1 {{ color: #fff; font-size: 2.35rem; line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 12px; max-width: 760px; font-weight: 700; }}
 .ax-hero p {{ color: #C6D2E3; font-size: 1.05rem; max-width: 640px; margin: 0; line-height: 1.5; }}
 .ax-hero .ax-free {{ display: inline-block; margin-bottom: 16px; padding: 3px 10px; border-radius: 999px; font-size: .78rem;
   font-weight: 600; letter-spacing: .04em; text-transform: uppercase; background: rgba(255,255,255,.12); color: #E6EBF2; }}
+.st-key-feature_grid [data-testid="stMarkdownContainer"] p {{ margin: 0; }}
+.st-key-feature_grid span[role="img"] {{ color: {t["accent"]}; font-size: 26px !important; }}
+/* sample cards: same height, button pinned to the bottom */
+.st-key-sample_grid [data-testid="stVerticalBlock"][overflow] {{ height: 100%; }}
+.st-key-sample_grid [data-testid="stVerticalBlock"][overflow] > :last-child {{ margin-top: auto; }}
+.st-key-hero_start {{ height: 100%; }}
+.ax-tour {{ display:flex; gap: 6px 20px; flex-wrap: wrap; color: {t["ink2"]}; font-size: .88rem; }}
+.ax-tour b {{ color: {t["ink"]}; font-weight: 600; }}
+.st-key-tour_dismiss button p {{ white-space: nowrap; }}
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] div, [data-testid="stMetricLabel"] p {{ white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }}
 .ax-feature h4 {{ margin: 8px 0 4px; font-size: .98rem; color: {t["ink"]}; }}
 .ax-feature p {{ margin: 0; color: {t["ink2"]}; font-size: .88rem; line-height: 1.45; }}
 .ax-feature .material-symbols-rounded {{ color: {t["accent"]}; font-size: 26px; }}

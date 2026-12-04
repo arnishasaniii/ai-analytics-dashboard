@@ -168,7 +168,7 @@ STRINGS: dict[str, dict[str, str]] = {
         # KPIs
         "kpi_metric_sum": "Total {metric}", "kpi_metric_mean": "Average {metric}",
         "kpi_secondary": "Total {secondary}", "kpi_records": "Records", "kpi_categories": "{category} count",
-        "kpi_avg_per_record": "Average {metric} per record",
+        "kpi_avg_per_record": "{metric} per record",
         "vs_previous": "Compared with the previous complete {period}",
         "gran_day": "day", "gran_week": "week", "gran_month": "month", "gran_quarter": "quarter",
         "gran_title_day": "Day", "gran_title_week": "Week", "gran_title_month": "Month", "gran_title_quarter": "Quarter",
@@ -323,7 +323,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "ch_expected": "E pritur", "ch_other": "Të tjera",
         "kpi_metric_sum": "{metric} gjithsej", "kpi_metric_mean": "{metric} mesatare",
         "kpi_secondary": "{secondary} gjithsej", "kpi_records": "Regjistrime", "kpi_categories": "Numri: {category}",
-        "kpi_avg_per_record": "{metric} mesatare për regjistrim",
+        "kpi_avg_per_record": "{metric} për regjistrim",
         "vs_previous": "Krahasuar me periudhën e plotë të mëparshme ({period})",
         "gran_day": "ditë", "gran_week": "javë", "gran_month": "muaj", "gran_quarter": "tremujor",
         "gran_title_day": "Ditë", "gran_title_week": "Javë", "gran_title_month": "Muaj", "gran_title_quarter": "Tremujor",
@@ -917,3 +917,6 @@ STRINGS["sq"]["privacy_extra"] = (
 
 STRINGS["en"]["landing_shot"] = "A dashboard built from the e-commerce sample"
 STRINGS["sq"]["landing_shot"] = "Një panel i ndërtuar nga shembulli i porosive online"
+
+STRINGS["en"]["mapping_section"] = "Column mapping"
+STRINGS["sq"]["mapping_section"] = "Hartëzimi i kolonave"

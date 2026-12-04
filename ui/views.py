@@ -73,7 +73,8 @@ def compare_tab(df: pd.DataFrame, cfg, labels) -> None:
             ui.section_header(t("cmp_detail"))
             a_col, b_col, ch, chp, con = t("col_a"), t("col_b"), t("col_change"), t("change_pct"), t("col_contrib")
             st.dataframe(cmp.by_group.rename(columns={"a": a_col, "b": b_col, "change": ch,
-                                                      "change_pct": chp, "contribution_pct": con}),
+                                                      "change_pct": chp, "contribution_pct": con})
+                         .rename_axis(labels.category),
                          width="stretch", height=380,
                          column_config={a_col: st.column_config.NumberColumn(format="compact"),
                                         b_col: st.column_config.NumberColumn(format="compact"),
@@ -187,7 +188,8 @@ def budget_tab(df: pd.DataFrame, cfg, labels) -> None:
         with right, st.container(border=True):
             ui.section_header(t("cmp_detail"))
             b, a, v, vp = t("bud_budget"), t("bud_actual"), t("bud_variance"), t("bud_variance_pct")
-            st.dataframe(by.rename(columns={"budget": b, "actual": a, "variance": v, "variance_pct": vp}),
+            st.dataframe(by.rename(columns={"budget": b, "actual": a, "variance": v, "variance_pct": vp})
+                         .rename_axis(labels.category),
                          width="stretch", height=380,
                          column_config={b: st.column_config.NumberColumn(format="compact"),
                                         a: st.column_config.NumberColumn(format="compact"),
