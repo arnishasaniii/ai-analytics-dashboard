@@ -33,9 +33,18 @@ def brand_header(right_caption: str | None = None) -> None:
         if right_caption:
             st.caption(right_caption, text_alignment="right")
         if "lang" not in st.session_state:
-            st.session_state["lang"] = "en"
+            # the language lives in the URL (?lang=sq), so it survives reloads and shared links
+            wanted = st.query_params.get("lang", "en")
+            st.session_state["lang"] = wanted if wanted in LANGUAGES else "en"
         st.segmented_control(t("language"), list(LANGUAGES), format_func=LANGUAGES.get, key="lang",
-                             label_visibility="collapsed", required=True)
+                             label_visibility="collapsed", required=True, on_change=_sync_lang)
+
+
+def _sync_lang() -> None:
+    if st.session_state.get("lang") == "en":
+        st.query_params.pop("lang", None)
+    else:
+        st.query_params["lang"] = st.session_state["lang"]
 
 
 def step_indicator(current: int) -> None:
@@ -165,6 +174,9 @@ def brief_card(sentences: list) -> None:
     with st.container(border=True):
         section_header(t("brief_title"))
         st.html(f'<div class="ax-brief">{" ".join(_rich(s) for s in sentences)}</div>')
+        with st.popover(t("copy"), icon=":material/content_copy:"):
+            st.caption(t("copy_hint"))
+            st.code(" ".join(sentences).replace("**", ""), language=None, wrap_lines=True)
 
 
 def tour_card() -> None:

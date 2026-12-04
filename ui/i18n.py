@@ -709,3 +709,38 @@ def brief_sentences(analysis, labels, granularity: str, agg: str) -> list:
     if opps:
         out.append(t("brief_opp", text=insight_text(opps[0], labels, granularity)))
     return out
+
+
+# Example questions tailored to each demo dataset (all answerable by the query-plan language).
+SAMPLE_QUESTIONS = {
+    "en": {
+        "fmcg": ["Top 5 accounts by revenue", "Revenue per month this year", "Units by region",
+                 "Average revenue by campaign"],
+        "ecommerce": ["Top 5 products by revenue", "Revenue per month by channel this year",
+                      "How many orders per country?", "Average discount by category"],
+        "marketing": ["Total spend by channel", "Conversions per month this year",
+                      "Which campaign brought the most revenue?", "Clicks by channel last 90 days"],
+        "finance": ["Actual cost by department", "Budget vs actual by cost category",
+                    "Actual cost per month this year", "Which department spent the most on travel?"],
+        "hr": ["Average monthly salary by department", "How many employees per location?",
+               "Average performance score by level", "How many people left per department?"],
+    },
+    "sq": {
+        "fmcg": ["Top 5 llogaritë sipas të ardhurave", "Të ardhurat për çdo muaj këtë vit", "Njësitë sipas rajonit",
+                 "Të ardhurat mesatare sipas fushatës"],
+        "ecommerce": ["Top 5 produktet sipas të ardhurave", "Të ardhurat për muaj sipas kanalit këtë vit",
+                      "Sa porosi ka për çdo shtet?", "Zbritja mesatare sipas kategorisë"],
+        "marketing": ["Shpenzimet totale sipas kanalit", "Konvertimet për çdo muaj këtë vit",
+                      "Cila fushatë solli më shumë të ardhura?", "Klikimet sipas kanalit në 90 ditët e fundit"],
+        "finance": ["Kostoja reale sipas departamentit", "Buxheti kundrejt realizimit sipas kategorisë",
+                    "Kostoja reale për çdo muaj këtë vit", "Cili departament shpenzoi më shumë për udhëtime?"],
+        "hr": ["Paga mesatare mujore sipas departamentit", "Sa punonjës ka në çdo lokacion?",
+               "Vlerësimi mesatar i performancës sipas nivelit", "Sa persona u larguan nga çdo departament?"],
+    },
+}
+
+
+def sample_questions(sample: str | None) -> list:
+    if not sample:
+        return []
+    return SAMPLE_QUESTIONS.get(lang(), SAMPLE_QUESTIONS["en"]).get(sample, [])

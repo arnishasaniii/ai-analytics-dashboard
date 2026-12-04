@@ -40,7 +40,8 @@ from reports.excel import build_excel  # noqa: E402
 from reports.pdf import ReportData, build_report  # noqa: E402
 from ui import charts, views  # noqa: E402
 from ui import components as ui  # noqa: E402
-from ui.i18n import brief_sentences, fmt_date, insight_text, kpi_label, lang, period_label, t  # noqa: E402
+from ui.i18n import (brief_sentences, fmt_date, insight_text, kpi_label, lang, period_label,  # noqa: E402
+                     sample_questions, t)
 
 theme.register_plotly_template()
 theme.inject_css()
@@ -772,6 +773,9 @@ def render_ai_turn(turn, idx):
 
 def suggested_questions() -> list:
     m, c, s = labels.metric.lower(), labels.category.lower(), labels.segment.lower()
+    tailored = sample_questions(source.get("sample"))
+    if tailored:
+        return tailored
     qs = []
     if cfg.category_col and cfg.metric_col:
         qs.append(t("sugg_top5", category=c, metric=m))
