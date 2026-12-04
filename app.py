@@ -43,6 +43,8 @@ from core.metrics import AGGREGATIONS, GRANULARITIES, auto_granularity  # noqa: 
 from core.templates import match_template  # noqa: E402
 from core.transform import TransformError, apply_ops, rename_map  # noqa: E402
 from core.analytics import GoatCounter  # noqa: E402
+from core.health import check as health_check  # noqa: E402
+from core.insights import by_importance  # noqa: E402
 from core.usage import UsageTracker, visitor_id  # noqa: E402
 from reports.excel import build_excel  # noqa: E402
 from reports.pdf import ReportData, build_report  # noqa: E402
@@ -57,6 +59,7 @@ theme.inject_css()
 state = st.session_state
 NONE = "(none)"
 REPO_URL = "https://github.com/arnishasaniii/ai-analytics-dashboard"
+GUIDE_URL = "https://arnishasaniii.github.io/ai-analytics-dashboard/guide.html"
 DIGEST_DOCS = f"{REPO_URL}#weekly-email-digest"
 
 
@@ -124,7 +127,7 @@ def load_error_message(e: Exception) -> str:
 
 
 def page_footer():
-    ui.footer(get_secret("FEEDBACK_URL") or f"{REPO_URL}/issues/new", REPO_URL)
+    ui.footer(get_secret("FEEDBACK_URL") or f"{REPO_URL}/issues/new", REPO_URL, GUIDE_URL)
     admin_view()
 
 
@@ -851,6 +854,13 @@ if cfg.metric_col and cfg.agg == "sum":
     tab_names.append(("whatif", f":material/tune: {t('tab_whatif')}"))
 tab_names.append(("explore", f":material/insights: {t('tab_explore')}"))
 tab_names.append(("data", f":material/table_view: {t('tab_data')}"))
+@st.cache_data(show_spinner=False, max_entries=8, ttl="30m")
+def cached_health(data: pd.DataFrame, cfg_dict: dict, text: tuple) -> list:
+    return health_check(data, ColumnConfig(**cfg_dict), list(text))
+
+
+health_issues = cached_health(df_full, asdict(cfg), tuple(text_cols))
+
 commands.register_tabs([v for _, v in tab_names], f"main_tabs_{lang()}")
 tabs = dict(zip([k for k, _ in tab_names], st.tabs([v for _, v in tab_names], key=f"main_tabs_{lang()}",
                                                     on_change="rerun")))
@@ -1095,6 +1105,9 @@ def add_join(data: bytes, name: str, left_on: str, right_on: str):
 if tabs["overview"].open:
     with tabs["overview"]:
         ui.tour_card()
+        if health_issues:
+            with st.expander(t("health_title", n=len(health_issues)), icon=":material/health_and_safety:"):
+                views_plus.health_list(health_issues, labels)
         if analysis.comparison is not None:
             for rule, actual in alerts.check(state.get("alerts", []), analysis.comparison):
                 st.warning(alert_message(rule, actual, labels.metric,
@@ -1104,7 +1117,11 @@ if tabs["overview"].open:
         if (cap := comparison_caption()):
             st.caption(cap)
         views_plus.drivers_block(df, cfg, labels, analysis.comparison, granularity)
-        ui.brief_card(brief_sentences(analysis, labels, granularity, cfg.agg))
+        ui.brief_card(brief_sentences(analysis, labels, granularity, cfg.agg), share={
+            "title": f"{source_name}: summary", "span": span_text,
+            "kpis": [(kpi_label(k, labels, cfg.agg), k.display, k.delta_pct) for k in analysis.kpis],
+            "findings": [insight_text(i, labels, granularity) for i in by_importance(analysis.insights)
+                         if i.key != "none"]})
         if target_value and cfg.agg == "sum":
             views.target_block(analysis.period_series, target_value, labels, granularity,
                                analysis.date_span[1] if analysis.date_span else None)
@@ -1456,5 +1473,8 @@ if tabs["data"].open:
         with st.container(border=True):
             ui.section_header(t("dq_title"), t("dq_sub"))
             render_data_quality()
+            if health_issues:
+                st.markdown(f"**{t('health_title', n=len(health_issues))}**")
+                views_plus.health_list(health_issues, labels)
 
 page_footer()

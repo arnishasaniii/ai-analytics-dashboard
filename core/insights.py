@@ -10,6 +10,12 @@ import pandas as pd
 from core.metrics import PeriodComparison, period_label
 
 OPPORTUNITY, RISK, INFO = "opportunity", "risk", "info"
+
+
+def by_importance(items: list) -> list:
+    """Risks first, then opportunities, then info (stable within each kind)."""
+    order = {RISK: 0, OPPORTUNITY: 1, INFO: 2}
+    return sorted(items, key=lambda i: order.get(i.kind, 3))
 MIN_GROUPS_FOR_OUTLIERS = 5
 
 

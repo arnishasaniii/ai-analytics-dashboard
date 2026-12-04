@@ -18,6 +18,7 @@ import pandas as pd
 from core import alerts
 from core.analysis import ColumnConfig, Filters, apply_filters, run_analysis
 from core.cleaning import clean_data
+from core.insights import by_importance, fmt_num
 from core.loading import SAMPLES, fetch_google_sheet, read_sample, read_table
 from core.metrics import GRANULARITIES, auto_granularity
 from core.transform import apply_ops
@@ -89,25 +90,77 @@ def _rich(text: str) -> str:
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(text))
 
 
+def week_change(data, cfg) -> dict | None:
+    """The last 7 days of data against the 7 before: what changed since last week's email."""
+    if not (cfg.date_col and cfg.date_col in data.columns) or data[cfg.date_col].dropna().empty:
+        return None
+    d = data.dropna(subset=[cfg.date_col])
+    end = d[cfg.date_col].max().normalize() + pd.Timedelta(days=1)
+    cur = d[(d[cfg.date_col] >= end - pd.Timedelta(days=7)) & (d[cfg.date_col] < end)]
+    prev = d[(d[cfg.date_col] >= end - pd.Timedelta(days=14)) & (d[cfg.date_col] < end - pd.Timedelta(days=7))]
+    if prev.empty or cur.empty:
+        return None
+
+    def total(x):
+        if not cfg.metric_col:
+            return float(len(x))
+        return float(x[cfg.metric_col].sum() if cfg.agg == "sum" else x[cfg.metric_col].mean())
+    a, b = total(prev), total(cur)
+    movers = []
+    if cfg.category_col and cfg.metric_col and cfg.agg == "sum":
+        ch = (cur.groupby(cfg.category_col)[cfg.metric_col].sum()
+              .sub(prev.groupby(cfg.category_col)[cfg.metric_col].sum(), fill_value=0))
+        ch = ch[ch != 0]
+        movers = [(str(k), float(v)) for k, v in ch.reindex(ch.abs().sort_values(ascending=False).index).head(3).items()]
+    return {"current": b, "previous": a, "pct": (b - a) / abs(a) * 100 if a else None,
+            "start": (end - pd.Timedelta(days=7)), "end": end - pd.Timedelta(days=1), "movers": movers}
+
+
+def bars_html(values, color: str = "#2A78D6", height: int = 60) -> str:
+    """A tiny bar chart made of table cells: works in every email client (no images, no SVG)."""
+    vals = [float(v) for v in values if v == v]
+    if len(vals) < 2 or max(vals) <= 0:
+        return ""
+    top = max(vals)
+    cells = "".join(
+        f'<td style="vertical-align:bottom;padding:0 2px"><div style="width:16px;height:{max(2, round(v / top * height))}px;'
+        f'background:{color if i == len(vals) - 1 else "#9EC5F4"};border-radius:2px 2px 0 0"></div></td>'
+        for i, v in enumerate(vals))
+    return f'<table role="presentation" style="border-collapse:collapse;height:{height}px"><tr>{cells}</tr></table>'
+
+
 def build_email(view: dict, p: Prepared, source_label: str, link: str | None) -> dict:
     """Subject, plain text and HTML in the view's language. Text helpers come from ui.i18n."""
     from ui.i18n import alert_message, brief_sentences, fmt_date, insight_text, kpi_label, t
     a, labels = p.analysis, p.cfg.labels()
     hits = alerts.check(view["alerts"], a.comparison)
+    from ui.i18n import period_label
     period = None
     if a.comparison is not None:
-        from ui.i18n import period_label
         period = period_label(a.comparison.current_start, p.granularity)
     alert_lines = [alert_message(rule, actual, labels.metric, period or "") for rule, actual in hits]
     kpis = [(kpi_label(k, labels, p.cfg.agg), k.display, k.delta_pct) for k in a.kpis]
     brief = brief_sentences(a, labels, p.granularity, p.cfg.agg)
-    findings = [insight_text(i, labels, p.granularity) for i in a.insights if i.key != "none"][:5]
+    findings = [insight_text(i, labels, p.granularity) for i in by_importance(a.insights) if i.key != "none"][:5]
     span = f"{fmt_date(a.date_span[0])} – {fmt_date(a.date_span[1])}" if a.date_span else ""
+    week = week_change(p.data, p.cfg)
+    metric_name = labels.metric if p.cfg.metric_col else t("records")
+    week_line = None
+    if week:
+        week_line = (f"{metric_name}, {fmt_date(week['start'])} – {fmt_date(week['end'])}: **{fmt_num(week['current'])}**"
+                     + (f" ({week['pct']:+.1f}% vs the 7 days before)" if week["pct"] is not None else ""))
+        if week["movers"]:
+            week_line += ". Biggest changes: " + ", ".join(
+                f"{name} {'+' if v >= 0 else '−'}{fmt_num(abs(v))}" for name, v in week["movers"])
+    ps = a.period_series
+    trend = ps.complete.tail(12) if ps is not None else None
 
     subject = t("dg_subject", source=source_label) + (f" · {t('dg_alerts_n', n=len(hits))}" if hits else "")
     plain = [subject, span, ""]
     if alert_lines:
         plain += [t("dg_alerts")] + [f"! {x}" for x in alert_lines] + [""]
+    if week_line:
+        plain += ["Since last week", week_line.replace("**", ""), ""]
     plain += [f"{l}: {v}" + (f" ({d:+.1f}%)" if d is not None else "") for l, v, d in kpis] + [""]
     plain += [" ".join(brief).replace("**", ""), ""]
     if findings:
@@ -135,8 +188,17 @@ def build_email(view: dict, p: Prepared, source_label: str, link: str | None) ->
         parts.append('<div style="background:#FEF3F2;border:1px solid #FECDCA;border-radius:8px;padding:12px 16px;'
                      f'margin-bottom:16px"><b>{html.escape(t("dg_alerts"))}</b><ul style="margin:6px 0 0 18px;'
                      f'padding:0">{"".join(f"<li>{_rich(x)}</li>" for x in alert_lines)}</ul></div>')
+    if week_line:
+        parts.append('<div style="background:#F2F7FE;border:1px solid #CDE2FB;border-radius:8px;padding:12px 16px;'
+                     f'margin-bottom:16px"><b>Since last week</b><div style="margin-top:4px">{_rich(week_line)}</div></div>')
     parts.append('<table style="border-collapse:separate;border-spacing:8px;margin:0 -8px 8px"><tr>'
                  + "".join(kpi_cell(*k) for k in kpis) + "</tr></table>")
+    chart = bars_html(trend.tolist()) if trend is not None else ""
+    if chart:
+        first, last = trend.index[0], trend.index[-1]
+        parts.append(f'<div style="margin:8px 0 16px"><div style="color:#475467;font-size:12px;margin-bottom:6px">'
+                     f'{html.escape(metric_name)} · {html.escape(period_label(first, p.granularity))} – '
+                     f'{html.escape(period_label(last, p.granularity))}</div>{chart}</div>')
     parts.append(f'<p style="line-height:1.6">{" ".join(_rich(s) for s in brief)}</p>')
     if findings:
         parts.append(f'<h3 style="margin:20px 0 6px">{html.escape(t("findings"))}</h3><ul style="padding-left:18px;'
@@ -145,5 +207,5 @@ def build_email(view: dict, p: Prepared, source_label: str, link: str | None) ->
         parts.append(f'<p style="margin:24px 0"><a href="{html.escape(link, quote=True)}" style="background:#2A78D6;'
                      f'color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">'
                      f'{html.escape(t("dg_open"))}</a></p>')
-    parts.append(f'<p style="color:#8A94A6;font-size:12px">{html.escape(t("dg_footer"))}</p></div>')
+    parts.append(f'<p style="color:#626B7E;font-size:12px">{html.escape(t("dg_footer"))}</p></div>')
     return {"subject": subject, "text": "\n".join(plain), "html": "".join(parts), "alerts": len(hits)}

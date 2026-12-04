@@ -19,7 +19,7 @@ FONT = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif"
 
 TOKENS = {
     "light": {
-        "ink": "#0F1B2D", "ink2": "#475467", "muted": "#8A94A6", "grid": "#EEF0F3", "axis": "#D0D5DD",
+        "ink": "#0F1B2D", "ink2": "#475467", "muted": "#626B7E", "grid": "#EEF0F3", "axis": "#D0D5DD",
         "surface": "#FFFFFF", "page": "#F7F7F5", "accent": "#2A78D6", "accent_strong": "#256ABF",
         "good": "#0CA30C", "good_text": "#067647", "bad": "#D03B3B", "bad_text": "#B42318", "other": "#B4BAC5",
         "chip_bg": "#EAF2FC", "chip_border": "#CDE2FB", "opp_bg": "#E7F6EC", "risk_bg": "#FDECEC",
@@ -27,7 +27,7 @@ TOKENS = {
         "fill": "rgba(42,120,214,0.08)", "band": "rgba(42,120,214,0.12)", "hero": "#0F1B2D",
     },
     "dark": {
-        "ink": "#E6EBF2", "ink2": "#AEB8C6", "muted": "#7D889A", "grid": "#233044", "axis": "#33425A",
+        "ink": "#E6EBF2", "ink2": "#AEB8C6", "muted": "#8E99AB", "grid": "#233044", "axis": "#33425A",
         "surface": "#141E2E", "page": "#0B1320", "accent": "#3987E5", "accent_strong": "#5598E7",
         "good": "#0CA30C", "good_text": "#3CCB5A", "bad": "#E66767", "bad_text": "#F08A8A", "other": "#56637A",
         "chip_bg": "#17304F", "chip_border": "#24446E", "opp_bg": "#123524", "risk_bg": "#3A1A1C",
@@ -189,6 +189,15 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .ax-tour b {{ color: {t["ink"]}; font-weight: 600; }}
 .st-key-tour_dismiss button p {{ white-space: nowrap; }}
 .st-key-cmd_triggers {{ display: none; }}
+/* accessibility: visible keyboard focus, text only for screen readers, less motion when asked */
+button:focus-visible, a:focus-visible, [role="tab"]:focus-visible, input:focus-visible, textarea:focus-visible,
+[role="option"]:focus-visible {{ outline: 2px solid {t["accent"]} !important; outline-offset: 2px; }}
+.ax-sr {{ position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; }}
+[data-testid="stElementContainer"]:has(.ax-sr) {{ position: absolute !important; width: 1px; height: 1px;
+  overflow: hidden; margin: 0 !important; }}
+@media (prefers-reduced-motion: reduce) {{ *, *::before, *::after {{ animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }} }}
 [class*="st-key-cmd_item_"] button, [class*="st-key-cmd_item_"] button > div {{ justify-content: flex-start; }}
 [class*="st-key-cmd_item_"] button {{ padding: 0.35rem 0.6rem; border-radius: 0.5rem; }}
 [class*="st-key-cmd_item_"] button:hover {{ background: var(--ax-soft, rgba(127,127,127,0.12)); }}

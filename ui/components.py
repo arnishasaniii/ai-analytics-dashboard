@@ -6,6 +6,7 @@ before it is placed in custom markup.
 from __future__ import annotations
 
 import html
+import numbers
 import re
 
 import pandas as pd
@@ -75,7 +76,8 @@ def kpi_card(kpi, labels=None, agg: str = "sum") -> None:
     flat = kpi.delta_pct is not None and abs(kpi.delta_pct) < 0.05
     st.metric(
         kpi_label(kpi, labels, agg) if labels is not None else kpi.label, kpi.display,
-        help=t("vs_previous", period=t(f"gran_{kpi.granularity}")) if kpi.delta_pct is not None else None,
+        help=(t("vs_same_weekday") if kpi.granularity == "day" else t("vs_previous", period=t(f"gran_{kpi.granularity}")))
+        if kpi.delta_pct is not None else None,
         delta=f"{kpi.delta_pct:+.1f}%" if kpi.delta_pct is not None else None,
         delta_color="off" if flat else ("normal" if kpi.higher_is_better else "inverse"),
         delta_arrow="off" if flat else "auto",
@@ -115,7 +117,43 @@ def insight_grid(items: list, labels=None, granularity: str = "week") -> None:
             insight_card(item, f"{j}_{item.key}", labels, granularity)
 
 
+def _seq(values) -> list:
+    return [] if values is None else list(values)
+
+
+def chart_description(fig) -> str:
+    """A short text version of a chart for screen readers: type, series, range and latest value."""
+    from core.insights import fmt_num
+    parts = []
+    for tr in fig.data[:6]:
+        kind = {"scatter": "line", "bar": "bar", "heatmap": "heatmap", "pie": "pie"}.get(tr.type, tr.type)
+        name = getattr(tr, "name", None) or ""
+        if tr.type == "heatmap" or tr.type == "pie":
+            parts.append(f"{kind} chart {name}".strip())
+            continue
+        xs, ys = _seq(tr.x), _seq(tr.y)
+        if tr.type == "bar" and getattr(tr, "orientation", None) == "h":
+            xs, ys = ys, xs
+        ys = [float(v) for v in ys if isinstance(v, numbers.Number) and v == v]
+        if not ys:
+            continue
+        text = f"{kind} chart{' of ' + name if name else ''}: {len(ys)} values from {fmt_num(min(ys))} to {fmt_num(max(ys))}"
+        if xs and tr.type == "scatter":
+            text += f", latest {fmt_num(ys[-1])} at {str(xs[-1])[:10]}"
+        elif xs and tr.type == "bar":
+            top = max(range(len(ys)), key=lambda i: ys[i])
+            if top < len(xs):
+                text += f", highest {xs[top]}"
+        parts.append(text)
+    title = fig.layout.title.text if fig.layout.title and fig.layout.title.text else ""
+    return (f"{title}. " if title else "") + ("; ".join(parts) if parts else "Chart")
+
+
 def chart(fig, key: str | None = None) -> None:
+    try:
+        st.html(f'<p class="ax-sr">{html.escape(chart_description(fig))}</p>')
+    except Exception:
+        pass                           # a description must never break the chart
     if fig.layout.paper_bgcolor is None:
         fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
     st.plotly_chart(fig, width="stretch", config=theme.CHART_CONFIG, key=key, theme=None)  # our template, not Streamlit's
@@ -174,15 +212,22 @@ def how_it_works() -> None:
     st.html(f'<div class="ax-steps">{steps}</div>')
 
 
-def brief_card(sentences: list) -> None:
+def brief_card(sentences: list, share: dict | None = None) -> None:
+    """share: {title, span, kpis, findings, link} for the "Copy for Slack / email" text."""
     if not sentences:
         return
+    from core.summary_text import FORMATS, summary_text
     with st.container(border=True):
         section_header(t("brief_title"))
         st.html(f'<div class="ax-brief">{" ".join(_rich(s) for s in sentences)}</div>')
-        with st.popover(t("copy"), icon=":material/content_copy:"):
+        with st.popover(t("copy_summary"), icon=":material/content_copy:"):
+            fmt = st.segmented_control(t("copy_format"), FORMATS, format_func=lambda f: t(f"copy_fmt_{f}"),
+                                       default="slack", key="copy_fmt", required=True)
             st.caption(t("copy_hint"))
-            st.code(" ".join(sentences).replace("**", ""), language=None, wrap_lines=True)
+            share = share or {}
+            text = summary_text(fmt, share.get("title", t("brief_title")), share.get("span"), share.get("kpis", []),
+                                sentences, share.get("findings", []), share.get("link"))
+            st.code(text, language=None, wrap_lines=True)
 
 
 def tour_card() -> None:
@@ -212,7 +257,7 @@ def _about_dialog() -> None:
     st.markdown(t("about_text"))
 
 
-def footer(feedback_url: str | None, source_url: str | None) -> None:
+def footer(feedback_url: str | None, source_url: str | None, guide_url: str | None = None) -> None:
     st.html(f'<div class="ax-footer">{html.escape(theme.APP_NAME)} · {html.escape(t("footer_note"))}</div>')
     with st.container(horizontal=True, key="footer_links"):
         if st.button(t("privacy"), type="tertiary", key="ft_privacy", icon=":material/shield:"):
@@ -224,6 +269,8 @@ def footer(feedback_url: str | None, source_url: str | None) -> None:
         if st.button(t("kb_title"), type="tertiary", key="ft_keys", icon=":material/keyboard:"):
             from ui.commands import shortcuts_dialog
             shortcuts_dialog()
+        if guide_url:
+            st.link_button(t("guide"), guide_url, type="tertiary", icon=":material/menu_book:")
         if feedback_url:
             st.link_button(t("feedback"), feedback_url, type="tertiary", icon=":material/chat_bubble:")
         if source_url:

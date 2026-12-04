@@ -272,6 +272,19 @@ def stock_cover_block(df: pd.DataFrame, cfg, labels) -> None:
 
 # ---------------------------------------------------------------- busy hours
 
+def health_list(issues: list, labels) -> None:
+    from core.analysis import label_for
+    for issue in issues:
+        p = dict(issue.params)
+        if "col" in p:
+            p["col"] = label_for(p["col"])
+        if "unit" in p:
+            p["unit"] = t("health_unit_" + p["unit"])
+        icon = ":material/warning:" if issue.severity == "warn" else ":material/info:"
+        st.markdown(f"{icon} " + t("health_" + issue.key, **p))
+    st.caption(t("health_note"))
+
+
 def busy_hours_block(df: pd.DataFrame, cfg, labels) -> None:
     from core.operations import busy_hours, has_time_of_day
     if not cfg.date_col or not has_time_of_day(df[cfg.date_col]):

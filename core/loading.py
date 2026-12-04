@@ -120,8 +120,15 @@ def _read_csv(file_bytes: bytes) -> pd.DataFrame:
         sep = csv.Sniffer().sniff(sample, delimiters=",;\t|").delimiter
     except csv.Error:
         sep = ","
-    raw = pd.read_csv(io.StringIO(text), sep=sep, header=None, dtype=str, keep_default_na=True,
-                      skip_blank_lines=True, on_bad_lines="skip", engine="python")
+    # fast C parser; the column count comes from the widest of the first rows, so title lines
+    # above the real header (which are narrower) don't decide the table's width
+    try:
+        width = max((len(r) for r in csv.reader(io.StringIO(sample), delimiter=sep)), default=1)
+        raw = pd.read_csv(io.StringIO(text), sep=sep, header=None, names=range(width), dtype=str,
+                          keep_default_na=True, skip_blank_lines=True, on_bad_lines="skip", engine="c")
+    except (pd.errors.ParserError, ValueError, csv.Error):
+        raw = pd.read_csv(io.StringIO(text), sep=sep, header=None, dtype=str, keep_default_na=True,
+                          skip_blank_lines=True, on_bad_lines="skip", engine="python")
     return _apply_header(raw)
 
 

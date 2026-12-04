@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="goatcounter" content="">
+<title>How to read your dashboard · TesseraAnalysis guide</title>
+<meta name="description" content="A plain-language guide to TesseraAnalysis: key figures, written findings, why numbers changed, forecasts, comparisons, data health, subscriptions, stock cover and the weekly email.">
+<link rel="canonical" href="https://arnishasaniii.github.io/ai-analytics-dashboard/guide.html">
+<meta property="og:title" content="How to read your dashboard · TesseraAnalysis">
+<meta property="og:image" content="https://arnishasaniii.github.io/ai-analytics-dashboard/img/overview_light.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0F1B2D; --ink2:#475467; --muted:#626B7E; --page:#F7F7F5; --surface:#FFFFFF; --line:#E4E7EC;
+        --accent:#2A78D6; --accent-strong:#256ABF; --navy:#0F1B2D; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink:#E6EBF2; --ink2:#AEB8C6; --muted:#8E99AB; --page:#0B1320; --surface:#141E2E; --line:#24324A;
+          --accent:#3987E5; --accent-strong:#5598E7; }
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--page);
+       color:var(--ink); line-height:1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+header { display:flex; align-items:center; gap:10px; padding:20px 0; }
+.mark { width:30px; height:30px; border-radius:8px; background:var(--accent); display:grid; place-items:center; }
+.mark i { display:grid; grid-template-columns:1fr 1fr; gap:2px; width:14px; height:14px; }
+.mark b { background:#fff; border-radius:2px; } .mark b:nth-child(2), .mark b:nth-child(3) { opacity:.55; }
+.brand { font-weight:700; letter-spacing:-.01em; }
+.hero { background: var(--navy); color:#fff; border-radius:18px; padding:56px 44px; margin:8px 0 40px;
+        background-image: radial-gradient(circle at 85% 20%, rgba(57,135,229,.38), transparent 45%); }
+.pill { display:inline-block; font-size:.76rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+        padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.12); margin-bottom:16px; }
+h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height:1.1; letter-spacing:-.03em; margin:0 0 14px; max-width:780px; }
+.hero p { color:#C6D2E3; font-size:1.08rem; max-width:640px; margin:0 0 26px; }
+.cta { display:inline-block; background:#fff; color:#0F1B2D; font-weight:600; padding:12px 22px; border-radius:10px;
+       text-decoration:none; } .cta:hover { background:#EAF2FC; }
+.cta.alt { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.35); margin-left:8px; }
+h2 { font-size:1.35rem; letter-spacing:-.02em; margin: 0 0 16px; }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:16px; margin-bottom:44px; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; }
+.card h3 { margin:0 0 6px; font-size:1rem; } .card p { margin:0; color:var(--ink2); font-size:.93rem; }
+ol.steps { display:flex; flex-wrap:wrap; gap:10px; padding:0; list-style:none; margin:0 0 44px; counter-reset:s; }
+ol.steps li { counter-increment:s; background:var(--surface); border:1px solid var(--line); border-radius:999px;
+              padding:8px 16px 8px 8px; font-size:.93rem; display:flex; align-items:center; gap:10px; }
+ol.steps li::before { content: counter(s); width:24px; height:24px; border-radius:999px; background:var(--accent);
+                      color:#fff; display:grid; place-items:center; font-size:.8rem; font-weight:600; }
+.shot { width:100%; border-radius:14px; border:1px solid var(--line); box-shadow:0 8px 30px rgba(16,24,40,.12);
+        display:block; margin:0 0 44px; }
+footer { color:var(--muted); font-size:.85rem; padding:24px 0 40px; border-top:1px solid var(--line); }
+footer a { color:var(--accent-strong); }
+@media (max-width: 640px) { .hero { padding:34px 22px; } .cta.alt { margin:10px 0 0; } }
+
+article { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:28px 32px; margin:0 0 20px; }
+article h2 { margin-top:0; } article h3 { margin:22px 0 6px; font-size:1.02rem; }
+article p, article li { color:var(--ink2); } article strong { color:var(--ink); }
+nav.toc { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px; }
+nav.toc a { background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:6px 14px;
+            color:var(--ink); text-decoration:none; font-size:.9rem; } nav.toc a:hover { border-color:var(--accent); }
+.ex { border-left:3px solid var(--accent); background:var(--page); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; }
+kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 6px; font-size:.85em; background:var(--page); }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="./" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none"><div class="mark"><i><b></b><b></b><b></b><b></b></i></div><span class="brand">TesseraAnalysis</span></a></header>
+  <section class="hero" style="padding:40px 44px">
+    <span class="pill">Guide</span>
+    <h1>How to read your dashboard</h1>
+    <p>What every part of TesseraAnalysis shows, with examples. Five minutes, no jargon.</p>
+    <a class="cta" href="https://analyze-52zvneu2jgjkyefn6budkm.streamlit.app/">Open the app</a>
+  </section>
+  <nav class="toc" aria-label="Contents"><a href="#start">Getting started</a><a href="#kpis">Key figures</a><a href="#summary">Summary and findings</a><a href="#why">Why did it change?</a><a href="#trends">Trends and forecast</a><a href="#compare">Comparing periods</a><a href="#health">Data health</a><a href="#special">Subscriptions, stock and opening hours</a><a href="#plan">What if, alerts and the weekly email</a><a href="#ask">Asking questions</a><a href="#keys">Keyboard shortcuts</a><a href="#privacy">Privacy</a></nav>
+  <main><article id="start"><h2>Getting started</h2><p>Open the app, then either <strong>upload a file</strong> (CSV or Excel, up to 25 MB and 500,000 rows), paste a <strong>public Google Sheets link</strong>, or click <strong>Open demo</strong> on one of the eight sample datasets.</p>
+<p>The app then asks you to confirm what the columns mean: which column is the <strong>date</strong>, which number is the <strong>main metric</strong> (for example revenue), and how to <strong>group</strong> it (for example by product). It guesses for you; exports from Shopify, Stripe, Square, WooCommerce, Lightspeed, Xero, QuickBooks, Google Ads and Meta Ads are recognised automatically.</p></article><article id="kpis"><h2>Key figures</h2><p>The four cards at the top are your headline numbers. The small chart in each card shows the last 12 periods; the green or red percentage compares the <strong>last complete period</strong> with the one before.</p>
+<div class="ex"><strong>Example:</strong> "Total revenue 568.6K, ▲ +4.7%" means the latest full week (or month) brought in 4.7% more than the week before. A week that has only just started is left out so it can't look like a fall.</div>
+<p>With daily data, a day is compared with <strong>the same weekday a week earlier</strong>, so a quiet Sunday is never compared with a busy Saturday.</p>
+<p>Some files get cards that fit them better: a subscription list shows <strong>MRR now</strong>, <strong>active subscriptions</strong> and <strong>monthly churn</strong>; a stock list shows the <strong>latest stock level</strong> and <strong>items running low</strong>.</p></article><article id="summary"><h2>Summary and findings</h2><p>The <strong>summary</strong> is a short paragraph a colleague could read in ten seconds. Under it, <strong>Copy for Slack / email</strong> gives you the summary, key figures and findings ready to paste.</p>
+<p><strong>Findings</strong> are labelled:</p>
+<ul><li><strong>Risk</strong>: something that needs attention (a drop, an unusual week, items about to run out, high churn).</li>
+<li><strong>Opportunity</strong>: something working well that you could do more of (the fastest-growing product, overstock you could order less of).</li>
+<li><strong>Info</strong>: useful context (who leads, when you are busiest).</li></ul>
+<p>Every finding has <strong>Show data</strong> so you can check the numbers behind it.</p></article><article id="why"><h2>Why did it change?</h2><p>Under the key figures, the app splits the latest change into the groups that caused it.</p>
+<div class="ex"><strong>Example:</strong> "Revenue rose 3.2K. Coffee added 2.1K and Tea 1.4K; partly offset by Juice, −0.6K." The groups listed first explain most of the change.</div></article><article id="trends"><h2>Trends and forecast</h2><p>The <strong>Trends</strong> tab shows the metric over time with a moving average. Dots mark unusual periods (much higher or lower than the weeks around them). The <strong>forecast</strong> picks the method that would have predicted your own recent past best, and the shaded band shows the likely range: the wider it is, the less certain the forecast.</p></article><article id="compare"><h2>Comparing periods</h2><p>The <strong>Compare</strong> tab compares two date ranges: last 30 or 90 days, <strong>last 4 weeks vs the 4 before</strong> (same weekdays on both sides), the latest day vs the same weekday last week, a month vs the same month last year, year to date, or your own dates. With quantities and prices it also splits a revenue change into <strong>price</strong>, <strong>volume</strong> and <strong>mix</strong>.</p></article><article id="health"><h2>Data health</h2><p>If something in the file looks like a mistake rather than a real change, a <strong>Data health</strong> box appears on the overview: days with no rows at all while the days around them are busy, weeks with far fewer rows than usual, negative quantities, ID numbers that appear twice, dates in the future. Nothing is changed for you: check the export, or use <strong>Fix data</strong> in the Data tab.</p></article><article id="special"><h2>Subscriptions, stock and opening hours</h2><ul><li><strong>Subscriptions</strong> (one row per subscription with a start date, a cancel date and a monthly amount): MRR over time, new vs cancelled MRR, and churn. Under 5% churn a month is a common target.</li>
+<li><strong>Stock</strong> (a stock-on-hand column): weeks of cover per item, the stock you have divided by what you sell in a typical week. Under 2 weeks is low; over 12 weeks ties up cash.</li>
+<li><strong>Opening hours</strong> (dates with times, like till data): a weekday × hour heatmap of when sales happen, for planning staff.</li></ul></article><article id="plan"><h2>What if, alerts and the weekly email</h2><p><strong>What if</strong> lets you change prices and volumes and see the new total, including how much more you would need to sell to make up for a price cut.</p>
+<p><strong>Alerts</strong> (sidebar) warn you when a number crosses a line you set, for example a drop of more than 10%. <strong>Save view</strong> turns the dashboard into a link; with that link you can get a free <strong>weekly email</strong> with the key figures, what changed since last week and a small chart.</p></article><article id="ask"><h2>Asking questions</h2><p>In <strong>Ask your data</strong>, type a question such as <em>"Which product grew most last quarter?"</em>. The question becomes a calculation that runs on your data in the app; you see the answer, a chart and the steps. Your rows are not sent to the AI, only the column names and types.</p></article><article id="keys"><h2>Keyboard shortcuts</h2><ul><li><kbd>Ctrl</kbd> + <kbd>K</kbd> (<kbd>⌘</kbd> + <kbd>K</kbd> on Mac): command bar, to jump to any tab.</li>
+<li><kbd>Alt</kbd> + <kbd>1</kbd>…<kbd>9</kbd>: go to a tab.</li><li><kbd>/</kbd>: type a question. <kbd>?</kbd>: list the shortcuts.</li></ul></article><article id="privacy"><h2>Privacy</h2><p>Files are processed in memory for your session only and never stored. There are no tracking cookies. See the Privacy page in the app for the details.</p></article></main>
+  <footer>TesseraAnalysis is free and open source. · <a href="./">Home</a> · <a href="https://github.com/arnishasaniii/ai-analytics-dashboard">GitHub</a></footer>
+</div>
+<script>
+(function () {
+  var code = (document.querySelector('meta[name="goatcounter"]') || {}).content || "";
+  if (!/^[a-z0-9-]{2,50}$/.test(code)) return;
+  var s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + code + ".goatcounter.com/count");
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

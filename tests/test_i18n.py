@@ -14,9 +14,11 @@ def _fields(text: str) -> set:
 
 
 def test_every_english_string_has_albanian_with_same_placeholders():
+    # the app is English only now: Albanian is kept switched off, and newer English keys have no
+    # translation (they fall back to English). Existing translations must still match their English.
     en, sq = i18n.STRINGS["en"], i18n.STRINGS["sq"]
-    assert set(en) == set(sq), set(en) ^ set(sq)
-    for key in en:
+    assert set(sq) <= set(en), set(sq) - set(en)
+    for key in sq:
         assert _fields(en[key]) == _fields(sq[key]), key
 
 
@@ -56,4 +58,4 @@ def test_app_is_english_only():
     text = " ".join([m.value for m in at.markdown] + [c.value for c in at.caption]
                     + [h.proto.body for h in at.get("html")])
     assert "Findings" in text and "Gjetjet" not in text
-    assert any(m.label == "Records" for m in at.metric)
+    assert any(m.label.startswith("Total") for m in at.metric)

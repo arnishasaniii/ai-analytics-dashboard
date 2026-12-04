@@ -12,7 +12,7 @@ import pandas as pd
 
 # ---------------------------------------------------------------- period comparison
 
-COMPARE_PRESETS = ("last_30", "last_90", "last_month_yoy", "ytd_yoy", "custom")
+COMPARE_PRESETS = ("last_30", "last_90", "last_28", "day_wow", "last_month_yoy", "ytd_yoy", "custom")
 
 
 def preset_ranges(preset: str, min_date: pd.Timestamp, max_date: pd.Timestamp):
@@ -22,6 +22,13 @@ def preset_ranges(preset: str, min_date: pd.Timestamp, max_date: pd.Timestamp):
         n = 30 if preset == "last_30" else 90
         b = (end - pd.Timedelta(days=n - 1), end)
         a = (b[0] - pd.Timedelta(days=n), b[0] - pd.Timedelta(days=1))
+    elif preset == "last_28":
+        # four whole weeks each: every weekday appears four times on both sides
+        b = (end - pd.Timedelta(days=27), end)
+        a = (b[0] - pd.Timedelta(days=28), b[0] - pd.Timedelta(days=1))
+    elif preset == "day_wow":
+        b = (end, end)
+        a = (end - pd.Timedelta(days=7), end - pd.Timedelta(days=7))
     elif preset == "last_month_yoy":
         # last complete month (or the current one if the data ends on its last day)
         month_end = end if (end + pd.Timedelta(days=1)).day == 1 else end.replace(day=1) - pd.Timedelta(days=1)

@@ -123,35 +123,52 @@ def _latest_per_period(df, date_col, col, granularity) -> PeriodSeries | None:
     return ps
 
 
-def _mrr_now(df, cfg: ColumnConfig) -> KPI | None:
+def _series_delta(series: pd.Series) -> float | None:
+    if len(series) < 2 or not series.iloc[-2]:
+        return None
+    return (series.iloc[-1] / series.iloc[-2] - 1) * 100
+
+
+def _subscription_kpis(df, cfg: ColumnConfig) -> list | None:
     """
     For a subscription list (start, cancel date, monthly amount) adding up the amounts of every
-    subscription ever started means nothing; the MRR of the ones still active does.
+    subscription ever started means nothing: show MRR, active subscriptions and churn instead.
     """
-    if not (cfg.metric_col and cfg.agg == "sum" and cfg.date_col):
-        return None
-    from core.saas import detect_subscription_columns, subscription_stats
-    date_cols = [c for c in df.columns if pd.api.types.is_datetime64_any_dtype(df[c])]
-    cols = detect_subscription_columns(date_cols, [cfg.metric_col])
-    if not cols or cols["start"] != cfg.date_col:
-        return None
-    stats = subscription_stats(df, cols["start"], cols["end"], cols["amount"])
+    from core.domain import subscription_view
+    from core.saas import recent_churn
+    _, stats = subscription_view(df, cfg)
     if stats is None or stats.table.empty:
         return None
-    mrr = stats.table["mrr"]
-    value = float(mrr.iloc[-1])
-    prev = float(mrr.iloc[-2]) if len(mrr) > 1 else 0.0
-    delta = (value / prev - 1) * 100 if prev else None
-    return KPI("mrr_now", "MRR now", value, fmt_num(value), delta, spark=[float(v) for v in mrr.tail(12)])
+    tab = stats.table
+    mrr, active = tab["mrr"], tab["customers"].astype(float)
+    out = [KPI("mrr_now", "MRR now", float(mrr.iloc[-1]), fmt_num(float(mrr.iloc[-1])), _series_delta(mrr),
+               spark=[float(v) for v in mrr.tail(12)]),
+           KPI("subs_active", "Active subscriptions", float(active.iloc[-1]), f"{int(active.iloc[-1]):,}",
+               _series_delta(active), spark=[float(v) for v in active.tail(12)])]
+    churn = recent_churn(stats)
+    if churn is not None:
+        series = stats.complete["churn_pct"].dropna()
+        out.append(KPI("subs_churn", "Monthly churn", churn, f"{churn:.1f}%", None,
+                       spark=[float(v) for v in series.tail(12)], higher_is_better=False))
+    return out
+
+
+def _items_low_kpi(df, cfg: ColumnConfig) -> KPI | None:
+    from core.domain import stock_view
+    cover = stock_view(df, cfg)
+    if cover is None or cover.empty:
+        return None
+    n = int(cover["status"].isin(["out", "low"]).sum())
+    return KPI("items_low", "Items running low", n, f"{n:,} of {len(cover):,}", None, higher_is_better=False)
 
 
 def build_kpis(df, cfg: ColumnConfig, granularity: str, ps_metric: PeriodSeries | None) -> list:
     lb = cfg.labels()
     has_time = bool(cfg.date_col)
     kpis = []
-    mrr = _mrr_now(df, cfg)
-    if mrr is not None:
-        kpis.append(mrr)
+    subs = _subscription_kpis(df, cfg)
+    if subs:
+        kpis += subs
     elif cfg.metric_col:
         value = df[cfg.metric_col].sum() if cfg.agg == "sum" else df[cfg.metric_col].mean()
         delta, spark = _delta(ps_metric)
@@ -168,9 +185,13 @@ def build_kpis(df, cfg: ColumnConfig, granularity: str, ps_metric: PeriodSeries 
         ps = aggregate_periods(df, cfg.date_col, cfg.secondary_col, granularity) if has_time else None
         delta, spark = _delta(ps)
         kpis.append(KPI("secondary", f"Total {lb.secondary.lower()}", value, fmt_num(value), delta, spark=spark))
-    ps_rows = aggregate_periods(df, cfg.date_col, None, granularity) if has_time else None
-    delta, spark = _delta(ps_rows)
-    kpis.append(KPI("records", "Records", len(df), f"{len(df):,}", delta, spark=spark))
+    low = _items_low_kpi(df, cfg)
+    if low is not None:
+        kpis.append(low)
+    elif not subs:
+        ps_rows = aggregate_periods(df, cfg.date_col, None, granularity) if has_time else None
+        delta, spark = _delta(ps_rows)
+        kpis.append(KPI("records", "Records", len(df), f"{len(df):,}", delta, spark=spark))
     if cfg.category_col:
         n = df[cfg.category_col].nunique()
         ps = _distinct_per_period(df, cfg.date_col, cfg.category_col, granularity) if has_time else None
@@ -183,7 +204,7 @@ def build_kpis(df, cfg: ColumnConfig, granularity: str, ps_metric: PeriodSeries 
         kpis.append(KPI("avg_per_record", f"Average {lb.metric.lower()} per record", avg, fmt_num(avg),
                         delta, spark=spark))
     for k in kpis:
-        k.granularity = "month" if k.key == "mrr_now" else granularity
+        k.granularity = "month" if k.key in ("mrr_now", "subs_active", "subs_churn") else granularity
         if k.spark and max(k.spark) == min(k.spark):
             # a flat line and +0.0% tell the reader nothing
             k.spark = []
@@ -213,6 +234,10 @@ def run_analysis(df: pd.DataFrame, cfg: ColumnConfig, granularity: str) -> Analy
         segment_col=cfg.segment_col, secondary_col=cfg.secondary_col, comparison=cmp,
         granularity=granularity, agg=cfg.agg, labels=cfg.labels(),
     )
+    from core.domain import extra_insights
+    extra = extra_insights(df, cfg, cfg.labels())
+    if extra:
+        insights = [i for i in insights if i.key != "none"] + extra
     anomalies = None
     if ps is not None and len(ps.complete) >= MIN_POINTS:
         anomalies = detect_anomalies(ps.complete)

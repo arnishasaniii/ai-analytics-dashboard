@@ -21,13 +21,13 @@ FONT_DIR = Path(__file__).resolve().parents[1] / "assets" / "fonts"
 NAVY = (15, 27, 45)
 INK = (15, 27, 45)
 INK_2 = (71, 84, 103)
-MUTED = (138, 148, 166)
+MUTED = (98, 107, 126)
 BORDER = (228, 231, 236)
 ACCENT = (42, 120, 214)
 GOOD = (6, 118, 71)
 BAD = (180, 35, 24)
 TAG = {"opportunity": ((231, 246, 236), GOOD), "risk": ((253, 236, 236), BAD), "info": ((234, 242, 252), (37, 106, 191))}
-HEX = {"accent": "#2A78D6", "ink": "#0F1B2D", "muted": "#8A94A6", "grid": "#EEF0F3", "other": "#B4BAC5"}
+HEX = {"accent": "#2A78D6", "ink": "#0F1B2D", "muted": "#626B7E", "grid": "#EEF0F3", "other": "#B4BAC5"}
 
 
 @dataclass

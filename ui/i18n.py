@@ -450,6 +450,8 @@ def _kpi_label(kpi, labels, agg: str) -> str:
         return t("kpi_secondary", secondary=labels.secondary.lower())
     if kpi.key == "mrr_now":
         return t("subs_mrr")
+    if kpi.key in ("subs_active", "subs_churn", "items_low"):
+        return t("kpi_" + kpi.key)
     if kpi.key == "secondary_latest":
         return t("kpi_secondary_latest", secondary=labels.secondary)
     if kpi.key == "records":
@@ -1207,4 +1209,29 @@ _SQ_C8 = {
     "cmd_lang": "Ndrysho gjuhën në {name}",
 }
 STRINGS["en"].update(_EN_C8)
+
+# English only from here on (the app no longer offers Albanian; missing keys fall back to English)
+STRINGS["en"].update({
+    "health_title": "Data health: {n} thing(s) to check",
+    "health_date_gaps": "**{n} {unit} have no rows at all**, though the days around them do (e.g. {examples}). "
+                        "Check that the export covers the whole period.",
+    "health_thin_period": "**{n} week(s) have far fewer rows than the weeks around them** (from {first}: {rows} "
+                          "rows, usually about {typical}). Data may be missing.",
+    "health_negatives": "**{n} negative values in {col}.** Fine if they are returns or refunds; otherwise "
+                        "they lower the totals.",
+    "health_duplicate_ids": "**{col} looks like a unique ID, but {n} value(s) appear more than once** "
+                            "(e.g. {examples}). Possible double entries.",
+    "health_future_dates": "**{n} row(s) are dated in the future** (latest {last}).",
+    "health_zeros": "**{pct}% of rows have {col} = 0.** If 0 means \"not recorded\", averages will be too low.",
+    "vs_same_weekday": "Compared with the same weekday a week earlier (like for like)",
+    "cmp_last_28": "Last 4 weeks vs the 4 before (same weekdays)",
+    "cmp_day_wow": "Latest day vs the same weekday last week",
+    "guide": "Guide",
+    "copy_summary": "Copy for Slack / email", "copy_format": "Format",
+    "copy_fmt_slack": "Slack / Teams", "copy_fmt_email": "Email", "copy_fmt_plain": "Plain text",
+    "kpi_subs_active": "Active subscriptions", "kpi_subs_churn": "Monthly churn",
+    "kpi_items_low": "Items running low",
+    "health_unit_days": "days", "health_unit_weeks": "weeks",
+    "health_note": "Nothing is changed automatically. Use Fix data in the Data tab if something needs correcting.",
+})
 STRINGS["sq"].update(_SQ_C8)

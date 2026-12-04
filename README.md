@@ -20,9 +20,9 @@ branded PDF, a formatted Excel workbook or a clean CSV.
 | Area | What you get |
 |---|---|
 | **Import** | CSV (any encoding or delimiter), Excel with a sheet picker, public Google Sheets links. Title lines above the real header are skipped automatically. Eight sample datasets to try in one click (FMCG, e-commerce, marketing, finance, HR, inventory, SaaS subscriptions, restaurant till). |
-| **Cleaning** | Duplicates, dates, numbers and missing values handled; every change is listed in the *Data quality* panel. Missing numbers stay blank, never silently 0. |
-| **Overview** | KPI cards with change vs the previous *complete* period and sparklines, a written summary, Risk / Opportunity / Info finding cards, trend and top-groups charts. |
-| **Compare** | Last 30/90 days, last month vs the same month last year, year to date vs last year, or custom dates. Biggest movers, and a price / volume / mix breakdown of revenue changes. |
+| **Cleaning** | Duplicates, dates, numbers and missing values handled; every change is listed in the *Data quality* panel. Missing numbers stay blank, never silently 0. A *Data health* check flags likely mistakes: days or weeks with missing rows, negative quantities, repeated IDs, future dates. |
+| **Overview** | KPI cards with change vs the previous *complete* period (daily data: vs the same weekday last week) and sparklines, a written summary with *Copy for Slack / email*, Risk / Opportunity / Info finding cards, trend and top-groups charts. Subscription lists get MRR, active subscriptions and churn; stock lists get items running low; till data gets the busiest hours. |
+| **Compare** | Last 30/90 days, last 4 weeks vs the 4 before (same weekdays), latest day vs the same weekday last week, last month vs the same month last year, year to date vs last year, or custom dates. Biggest movers, and a price / volume / mix breakdown of revenue changes. |
 | **Why did it change?** | Under every period comparison: which groups drove the change, how much each one explains, and what partly offset it. |
 | **What if** | Change price and volume (with an optional price sensitivity), override single groups, and see the new total next to today's, plus the volume needed to break even on a price cut. |
 | **Compare two versions** | Load an older or newer copy of the same file to see new, gone and changed rows by group. |
@@ -35,11 +35,11 @@ branded PDF, a formatted Excel workbook or a clean CSV.
 | **Subscriptions** | From one row per subscription (start, cancel date, monthly amount): MRR over time, ARR, new vs cancelled MRR and monthly churn. |
 | **Stock and opening hours** | Weeks of stock cover per item (out, low, healthy, overstocked) when there is a stock column; a weekday × hour heatmap when dates include times. |
 | **Targets** | Set a target per period and see on-track / off-track with a run-rate projection. |
-| **Fix data** | Rename, change types, fill or drop missing values, remove columns, join a second file; every step can be undone. Shopify, Stripe, Google Ads and Meta Ads exports are recognised. |
+| **Fix data** | Rename, change types, fill or drop missing values, remove columns, join a second file; every step can be undone. Exports from Shopify, Stripe, Square, WooCommerce, Lightspeed, Xero, QuickBooks, Google Ads and Meta Ads are recognised. |
 | **Export & share** | Branded PDF, PowerPoint slides, formatted Excel (Summary, Findings, Data, Data quality), cleaned CSV, and read-only share links (summary only, never rows). |
 | **Saved views & alerts** | Save the current dashboard (filters, mapping, fixes) as a link; set alerts such as "tell me if sales drop more than 10%"; get a free weekly email digest (see below). |
 | **Keyboard** | `Ctrl/⌘ + K` opens a command bar (jump to a tab, start over), `Alt + 1…9` switches tabs, `/` focuses the question box, `?` lists the shortcuts. |
-| **Everywhere** | Light and dark mode, works on phones. |
+| **Everywhere** | Light and dark mode, works on phones, readable contrast (WCAG AA), keyboard focus outlines, text descriptions of charts for screen readers. |
 
 ## Free by design
 
@@ -58,7 +58,8 @@ Everything runs on free services:
 - **Feedback:** a link to GitHub issues, or any free form via `FEEDBACK_URL`.
 - **Share links:** stored as unlisted GitHub Gists (free) with a token that only has the `gist` scope (`GIST_TOKEN`).
 - **Error reports:** Sentry's free tier (`SENTRY_DSN`), with messages and data stripped before sending.
-- **Website for search engines:** `docs/index.html`, served free by GitHub Pages.
+- **Website for search engines:** `docs/index.html` and a plain-language guide, `docs/guide.html`
+  ("How to read your dashboard"), served free by GitHub Pages, with `docs/sitemap.xml`.
 
 Limits: files up to 25 MB and 500,000 rows.
 
@@ -160,6 +161,8 @@ Get a short summary (key figures, written summary, alerts, top findings) every M
    - `DIGEST_FROM` (optional): a sender on a domain verified in Resend. Without one, Resend's test sender only delivers to your own Resend account address.
    - `APP_URL` (optional): the public app address, for the "Open the dashboard" button
 4. The **Weekly digest** workflow runs every Monday at 07:00 UTC; run it by hand from the **Actions** tab to test.
+
+Each email has the alerts, a *Since last week* box (the last 7 days against the 7 before, with the groups that moved most), the key figures, a small bar chart of recent periods, the summary and the top findings.
 
 Uploaded files are never stored, so views built on an uploaded file can't be emailed. Try it locally without sending anything:
 `python scripts/send_digest.py --dry-run` (writes the emails to `digest_out/`).

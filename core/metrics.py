@@ -93,17 +93,25 @@ class PeriodComparison:
 
 
 def period_over_period(ps: PeriodSeries | None) -> PeriodComparison | None:
-    """Compare the last two complete periods."""
+    """
+    Compare the last two complete periods. Daily data is compared like for like: the last day
+    against the same weekday a week earlier (a Monday is not compared with a Sunday).
+    """
     if ps is None:
         return None
     complete = ps.values.iloc[:-1] if ps.partial_last else ps.values
     complete = complete.dropna()
     if len(complete) < 2:
         return None
-    cur, prev = complete.iloc[-1], complete.iloc[-2]
+    back = 2
+    if ps.granularity == "day":
+        week_ago = complete.index[-1] - pd.Timedelta(days=7)
+        if week_ago in complete.index:
+            back = len(complete) - complete.index.get_loc(week_ago)
+    cur, prev = complete.iloc[-1], complete.iloc[-back]
     pct = (cur - prev) / abs(prev) * 100 if prev else None
     return PeriodComparison(
-        current_start=complete.index[-1], previous_start=complete.index[-2],
+        current_start=complete.index[-1], previous_start=complete.index[-back],
         current=float(cur), previous=float(prev),
         pct_change=None if pct is None or np.isnan(pct) else float(pct),
         excluded_partial=ps.values.index[-1] if ps.partial_last else None,

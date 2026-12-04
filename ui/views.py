@@ -37,7 +37,7 @@ def compare_tab(df: pd.DataFrame, cfg, labels) -> None:
     with st.container(border=True):
         ui.section_header(t("cmp_title"))
         preset = st.selectbox(t("cmp_preset"), COMPARE_PRESETS, format_func=lambda p: t(f"cmp_{p}"),
-                              key="cmp_preset", index=2)
+                              key="cmp_preset", index=COMPARE_PRESETS.index("last_month_yoy"))
         if preset == "custom":
             c1, c2 = st.columns(2)
             default_a, default_b = preset_ranges("last_90", dmin, dmax)
