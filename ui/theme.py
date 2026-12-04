@@ -91,6 +91,7 @@ def register_plotly_template() -> None:
 
 def style(fig: go.Figure, height: int = 340, hover_format: str = ",.0f") -> go.Figure:
     """Apply the current mode's template plus figure-specific defaults."""
+    register_plotly_template()
     title = fig.layout.title.text
     legend = fig.layout.showlegend is not False and len(fig.data) > 1
     top = 44 if title else (36 if legend else 12)

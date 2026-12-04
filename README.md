@@ -1,63 +1,64 @@
-# Stratum *(working name)*
+# TesseraAnalysis
 
-Drop in a spreadsheet, get the analyst's read.
+**Your data, read like an analyst would.** Free, no sign-up.
 
-Upload any CSV or Excel file and the app cleans it, shows you exactly what the
-cleaning changed, builds a dashboard (KPIs, written findings, charts, forecast,
-anomalies) and lets you ask questions in plain English or Albanian. Everything
-can be exported as a branded PDF, a formatted Excel workbook or a clean CSV.
+Upload a CSV or Excel file, or paste a Google Sheets link. TesseraAnalysis cleans the
+data, shows exactly what the cleaning changed, builds a dashboard with written findings,
+and answers questions in plain English or Albanian. Everything can be exported as a
+branded PDF, a formatted Excel workbook or a clean CSV.
 
-> **Screenshots:** _placeholder. Add `docs/overview.png`, `docs/findings.png`
-> and `docs/ask.png` and reference them here._
+> **Screenshots:** _placeholder. Add `docs/landing.png`, `docs/overview.png` and
+> `docs/compare.png` and reference them here._
 
-## What it does
+## Features
 
-| Step | What happens |
+| Area | What you get |
 |---|---|
-| **Upload** | CSV (any encoding/delimiter) or Excel, or one of two bundled demo datasets (FMCG sales, HR workforce). |
-| **Confirm columns** | The app guesses the date, main metric and grouping columns; you correct them once. The mapping is remembered for files with the same layout. |
-| **Dashboard** | KPI cards with change vs the previous *complete* period and sparklines; Risk / Opportunity / Info finding cards; trend, breakdown, segment, ratio and forecast views; removable filter chips. |
-| **Ask your data** | Questions in plain language become a validated query plan that runs locally with pandas. |
-| **Export** | Branded PDF (cover, KPIs, findings, charts, page numbers), Excel (Summary, Findings, Data, Data quality sheets), cleaned CSV. |
+| **Import** | CSV (any encoding or delimiter), Excel with a sheet picker, public Google Sheets links. Title lines above the real header are skipped automatically. Five sample datasets to try in one click. |
+| **Cleaning** | Duplicates, dates, numbers and missing values handled; every change is listed in the *Data quality* panel. Missing numbers stay blank, never silently 0. |
+| **Overview** | KPI cards with change vs the previous *complete* period and sparklines, a written summary, Risk / Opportunity / Info finding cards, trend and top-groups charts. |
+| **Compare** | Last 30/90 days, last month vs the same month last year, year to date vs last year, or custom dates. Biggest movers, and a price / volume / mix breakdown of revenue changes. |
+| **Breakdowns** | Groups and segments, share of total, an 80/20 view, heatmaps, first-half vs second-half growth. |
+| **Trends** | Moving average, anomaly markers, and a forecast: linear baseline or Holt-Winters, picked by a backtest, with an uncertainty band. |
+| **Retention** | Monthly customer cohorts: who comes back, and when. |
+| **Explore** | Build any chart from your columns (bar, line, area, scatter, box; split by a category). |
+| **Ask your data** | Plain-language questions become a validated query plan that runs locally with pandas; answers come with a chart, the calculation steps and a copy button. |
+| **Export** | Branded PDF, formatted Excel (Summary, Findings, Data, Data quality), cleaned CSV. |
+| **Everywhere** | English and Albanian, light and dark mode, works on phones. |
 
-Two modes: **FMCG / retail** recognises commercial columns (revenue, units,
-accounts, campaigns, stock) and normalises common aliases. **General** leaves
-column names alone and works on any dataset. The mode is detected automatically
-from the column names and can be switched in the sidebar.
+## Free by design
 
-### Analysis details
+Everything runs on free services:
 
-- **Cleaning is transparent.** Duplicates removed, empty rows and columns, date and
-  number conversions, alias renames and missing values per column are all listed
-  in the *Data quality* panel. Missing numbers stay blank (never silently 0).
-- **Date detection** only looks at text columns and needs ≥ 80% of values to parse.
-- **Period-over-period** comparisons skip an incomplete last period and say so.
-  Granularity (day / week / month / quarter) is chosen automatically and can be changed.
-- **Anomalies** are found with a robust z-score on residuals from a rolling median
-  (log scale, weekday-adjusted for daily data).
-- **Forecasts:** a linear baseline plus Holt-Winters (seasonal when there are two full
-  seasons of history). A hold-out backtest picks the default and is shown to the user,
-  with an uncertainty band and an honest caveat.
-- **Languages:** English and Albanian (Shqip) for all UI text, findings, PDF and Excel.
+- **Hosting:** Streamlit Community Cloud.
+- **AI:** Groq's free tier. To keep it free for everyone, AI questions are capped per
+  visitor per day and in total per day (both configurable). When the cap is reached
+  the AI pauses until tomorrow; everything else keeps working. The written summary and
+  all findings are computed without AI, so they cost nothing.
+- **No paid analytics:** anonymous usage counts are kept in memory and shown only to the
+  owner (`?admin=<ADMIN_TOKEN>`).
+- **Feedback:** a link to GitHub issues, or any free form via `FEEDBACK_URL`.
+
+Limits: files up to 25 MB and 500,000 rows.
 
 ## Privacy
 
-- Uploaded files are processed in memory for the current session. They are not
-  written to disk and are not sent to any third party.
-- **AI is optional.** It can be switched off in the sidebar, or for the whole
-  deployment with the `DISABLE_AI` secret.
-- **What the AI provider (Groq) receives when you ask a question:** your question,
-  column names, column types, numeric min/max, date range, distinct-value counts
-  and row count.
-- **Only if you turn on "Send sample values to AI":** up to 5 example values per
-  text column (sanitised and truncated to 40 characters) and the computed answer
-  table (max 20 rows), so the AI can phrase the answer.
-- **Never sent:** the file, full rows, or any API key. The AI never runs code: it
-  returns a JSON query plan that is validated against the real columns and then
-  executed by the app's own pandas code. Answers are stripped of links and images.
-- The Groq key from server secrets is used only on the server and never rendered
-  into the page.
+- Files and sheets are processed in memory for the visitor's session. They are not
+  written to disk and not sent to any third party.
+- **What the AI provider (Groq) receives when someone asks a question:** the question,
+  column names, column types, numeric min/max, date range, distinct-value counts and
+  row count.
+- **Only if "Send sample values to AI" is switched on:** up to 5 example values per text
+  column (sanitised, max 40 characters) and the computed answer table (max 20 rows).
+- **Never sent:** the file, full rows, or any API key. The AI never runs code: it returns
+  a JSON query plan that is checked against the real columns and executed by the app's
+  own pandas code. Answers are stripped of links and images.
+- Visitors are counted by a salted one-way hash, never by name or raw IP address. No
+  tracking cookies.
 - Saved column mappings contain column names and choices only, never data.
+- Google Sheets import only accepts `docs.google.com` links.
+
+The in-app *Privacy* and *Terms* pages say the same in plain language.
 
 ## Run locally
 
@@ -70,57 +71,51 @@ pip install -r requirements-dev.txt
 streamlit run app.py
 ```
 
-Optional secrets: copy `.streamlit/secrets.example.toml` to
-`.streamlit/secrets.toml` and fill in what you need. `secrets.toml` is git-ignored;
-never commit it.
+Optional secrets: copy `.streamlit/secrets.example.toml` to `.streamlit/secrets.toml`
+and fill in what you need. `secrets.toml` is git-ignored; never commit it.
 
-Run the tests:
+Tests and demo data:
 
 ```bash
 python -m pytest
-```
-
-Regenerate the demo datasets and test fixtures (deterministic):
-
-```bash
 python scripts/make_sample_data.py
 ```
 
-## Deploy (Streamlit Community Cloud)
+## Deploy (Streamlit Community Cloud, free)
 
 1. Push this repository to GitHub.
-2. On share.streamlit.io choose **New app**, pick the repo and set **Main file path** to
-   `app.py`. (`analyse.py` still works as a thin shim for existing deployments.)
-3. Under **Advanced settings** pick Python **3.12** (pandas 3 needs 3.11+).
-4. Paste your secrets (see `.streamlit/secrets.example.toml`) into **Secrets**.
-   Use a long random password if you enable the password gate.
-5. Deploy. The theme comes from `.streamlit/config.toml`.
+2. On share.streamlit.io choose **New app**, pick the repo, set **Main file path** to
+   `app.py` and, under **Advanced settings**, Python **3.12**.
+3. Paste your secrets into **Secrets** (see `.streamlit/secrets.example.toml`). For the
+   public app, **do not** set `APP_PASSWORD`.
+4. Deploy. Later pushes to `main` redeploy automatically.
 
-Notes: saved column mappings live in `profiles/` on the server, which is reset when
-Cloud restarts the app; users can export and import mappings as JSON. The password
-gate rate-limits wrong attempts per browser session. For stronger protection put the
-app behind your platform's authentication.
+Notes: the free tier has about 1 GB of memory and the app sleeps after a few days
+without visitors (the first visit wakes it). Usage counts and saved column mappings
+reset when the app restarts; users can export and import mappings as JSON.
 
 ## Project structure
 
 ```
-app.py                  entry point and page layout
+app.py                  entry point and page flow
 analyse.py              backwards-compatible shim -> app.py
-core/                   loading, cleaning, detection, metrics, insights, anomalies,
-                        forecast, analysis (filters + KPIs), profiles, auth
+core/                   loading, cleaning, detection, metrics, insights, anomalies, forecast,
+                        advanced (compare, price/volume/mix, 80/20, cohorts), analysis,
+                        profiles, usage limits, auth
 ai/                     query_plan (validated JSON plans run with pandas), groq_client
-ui/                     theme (palette, Plotly template, CSS), components, charts, i18n
+ui/                     theme (light/dark tokens, chart templates, CSS), components, charts,
+                        views (compare, explore, retention), i18n (English + Albanian)
 reports/                pdf (fpdf2 + matplotlib, DejaVu font), excel (xlsxwriter)
-data/samples/           bundled demo datasets
-tests/                  pytest suite + fixtures (FMCG, HR, messy)
+data/samples/           demo datasets (FMCG, e-commerce, marketing, finance, HR)
+tests/                  pytest suite + fixtures
 ```
 
 ## Background
 
-I built this after an internship at Coca-Cola HBC Kosovo, where much of the work
-was building reports and dashboards by hand. The goal is a tool that works the way
-a senior analyst thinks: clean first, summarise the KPIs, find the trend, flag the
-outliers, recommend action.
+I built this after an internship at Coca-Cola HBC Kosovo, where much of the work was
+building reports and dashboards by hand. The goal is a tool that works the way a senior
+analyst thinks: clean first, summarise the KPIs, find the trend, flag the outliers,
+recommend action, and make that free for anyone.
 
 ## Stack
 
