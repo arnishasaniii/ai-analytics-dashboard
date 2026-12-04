@@ -40,18 +40,20 @@ def isolated_profiles(tmp_path, monkeypatch):
     monkeypatch.setattr(profiles, "PROFILE_DIR", tmp_path)
 
 
-def test_dashboard_in_albanian():
+def test_app_is_english_only():
     at = AppTest.from_file("app.py", default_timeout=60)
     at.secrets["APP_PASSWORD"] = ""
     at.secrets["GROQ_API_KEY"] = ""
+    at.query_params["lang"] = "sq"                              # old Albanian links open in English
     at.run()
     at.button(key="sample_fmcg").click().run()
     at.button(key="build_dashboard").click().run()
     at.session_state["lang"] = "sq"
     at.run()
     assert not at.exception
+    assert i18n.lang() == "en" or at.session_state["lang"] == "en"
+    assert not at.get("segmented_control") or all(c.label != "Language" for c in at.get("segmented_control"))
     text = " ".join([m.value for m in at.markdown] + [c.value for c in at.caption]
                     + [h.proto.body for h in at.get("html")])
-    assert "Gjetjet" in text                                    # section header
-    assert re.search(r"prin me|u rrit|ra me|Rrezik|Mundësi", text)   # an Albanian insight / tag
-    assert any(m.label.endswith("gjithsej") or m.label == "Regjistrime" for m in at.metric)
+    assert "Findings" in text and "Gjetjet" not in text
+    assert any(m.label == "Records" for m in at.metric)

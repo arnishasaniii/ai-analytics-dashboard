@@ -32,6 +32,9 @@ def brand_header(right_caption: str | None = None) -> None:
     with cols[1], st.container(horizontal=True, horizontal_alignment="right", vertical_alignment="center"):
         if right_caption:
             st.caption(right_caption, text_alignment="right")
+        if len(LANGUAGES) < 2:
+            st.session_state["lang"] = "en"
+            return
         if "lang" not in st.session_state:
             # the language lives in the URL (?lang=sq), so it survives reloads and shared links
             wanted = st.query_params.get("lang", "en")

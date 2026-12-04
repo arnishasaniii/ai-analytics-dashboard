@@ -10,7 +10,9 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
-LANGUAGES = {"en": "EN", "sq": "SQ"}
+# The app is English only. The Albanian strings below are kept but switched off; add
+# "sq": "SQ" here to bring back the language switch.
+LANGUAGES = {"en": "EN"}
 
 STRINGS: dict[str, dict[str, str]] = {
     "en": {
@@ -385,7 +387,8 @@ MONTHS = {
 
 
 def lang() -> str:
-    return st.session_state.get("lang") or "en"
+    wanted = st.session_state.get("lang")
+    return wanted if wanted in LANGUAGES else "en"
 
 
 def t(key: str, **kwargs) -> str:
@@ -886,7 +889,7 @@ _EN_C4 = {
     "about": "About",
     "about_text": (
         "**TesseraAnalysis** turns a spreadsheet into a dashboard with written findings in seconds: cleaning, "
-        "KPIs, trends, forecasts, comparisons and plain-language questions, in English and Albanian.\n\n"
+        "KPIs, trends, forecasts, comparisons and plain-language questions.\n\n"
         "It is free to use, with no sign-up, and the code is open source. It was built in Kosovo after an "
         "internship where reports were still made by hand.\n\n"
         "Ideas or problems? Use *Send feedback* at the bottom of the page."
@@ -1191,7 +1194,7 @@ STRINGS["sq"].update(_SQ_C7)
 
 
 _EN_C8 = {
-    "kb_title": "Keyboard shortcuts", "kb_cmd": "Open the command bar (jump to a tab, switch language, start over)",
+    "kb_title": "Keyboard shortcuts", "kb_cmd": "Open the command bar (jump to a tab, start over)",
     "kb_tabs": "Go to the 1st to 9th tab", "kb_ask": "Type a question", "kb_help": "Show this list",
     "cmd_title": "Go to", "cmd_search": "Search", "cmd_placeholder": "Type to find a tab or action…", "cmd_none": "Nothing matches.",
     "cmd_hint": "Tip: Ctrl + K (⌘ K on Mac) opens this from anywhere.", "cmd_lang": "Switch language to {name}",

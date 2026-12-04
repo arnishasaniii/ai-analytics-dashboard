@@ -2,7 +2,7 @@
 TesseraAnalysis: entry point and page layout.
 
 Business logic lives in core/, AI in ai/, presentation in ui/, exports in
-reports/. All UI text goes through ui.i18n.t() (English and Albanian).
+reports/. All UI text goes through ui.i18n.t() (English; Albanian strings are kept but switched off).
 
     streamlit run app.py
 """

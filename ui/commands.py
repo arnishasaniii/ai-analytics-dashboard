@@ -75,8 +75,9 @@ def shortcuts_dialog() -> None:
 def _actions() -> list:
     """(label, icon, kind, value): tabs registered by the app, then global actions."""
     out = [(label, _icon(label), "tab", label) for label in st.session_state.get("_cmd_tabs", [])]
-    other = "sq" if st.session_state.get("lang", "en") == "en" else "en"
-    out.append((t("cmd_lang", name=LANGUAGE_NAMES[other]), ":material/translate:", "lang", other))
+    if len(LANGUAGES) > 1:
+        other = next(k for k in LANGUAGES if k != st.session_state.get("lang", "en"))
+        out.append((t("cmd_lang", name=LANGUAGE_NAMES[other]), ":material/translate:", "lang", other))
     if st.session_state.get("source"):
         out.append((t("start_over"), ":material/restart_alt:", "start_over", None))
     out.append((t("kb_title"), ":material/keyboard:", "help", None))

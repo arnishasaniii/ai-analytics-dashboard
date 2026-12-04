@@ -4,7 +4,7 @@
 
 Upload a CSV or Excel file, or paste a Google Sheets link. TesseraAnalysis cleans the
 data, shows exactly what the cleaning changed, builds a dashboard with written findings,
-and answers questions in plain English or Albanian. Everything can be exported as a
+and answers questions in plain English. Everything can be exported as a
 branded PDF, a formatted Excel workbook or a clean CSV.
 
 ![TesseraAnalysis demo](docs/img/demo.gif)
@@ -38,8 +38,8 @@ branded PDF, a formatted Excel workbook or a clean CSV.
 | **Fix data** | Rename, change types, fill or drop missing values, remove columns, join a second file; every step can be undone. Shopify, Stripe, Google Ads and Meta Ads exports are recognised. |
 | **Export & share** | Branded PDF, PowerPoint slides, formatted Excel (Summary, Findings, Data, Data quality), cleaned CSV, and read-only share links (summary only, never rows). |
 | **Saved views & alerts** | Save the current dashboard (filters, mapping, fixes) as a link; set alerts such as "tell me if sales drop more than 10%"; get a free weekly email digest (see below). |
-| **Keyboard** | `Ctrl/⌘ + K` opens a command bar (jump to a tab, switch language, start over), `Alt + 1…9` switches tabs, `/` focuses the question box, `?` lists the shortcuts. |
-| **Everywhere** | English and Albanian, light and dark mode, works on phones. |
+| **Keyboard** | `Ctrl/⌘ + K` opens a command bar (jump to a tab, start over), `Alt + 1…9` switches tabs, `/` focuses the question box, `?` lists the shortcuts. |
+| **Everywhere** | Light and dark mode, works on phones. |
 
 ## Free by design
 
@@ -129,7 +129,7 @@ core/                   loading, cleaning, detection, metrics, insights, anomali
                         profiles, usage limits, auth
 ai/                     query_plan (validated JSON plans run with pandas), groq_client
 ui/                     theme (light/dark tokens, chart templates, CSS), components, charts,
-                        views (compare, explore, retention), i18n (English + Albanian)
+                        views (compare, explore, retention), i18n (English; Albanian kept but switched off)
 reports/                pdf (fpdf2 + matplotlib, DejaVu font), slides (python-pptx), excel (xlsxwriter)
 data/samples/           demo datasets (FMCG, e-commerce, marketing, finance, HR, inventory,
                         SaaS subscriptions, restaurant till)

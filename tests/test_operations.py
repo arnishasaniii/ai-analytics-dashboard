@@ -80,7 +80,7 @@ def test_usage_tracker_forwards_events():
     UsageTracker(on_event=lambda n, v: 1 / 0).event("visit")      # a failing sender never breaks the app
 
 
-def test_command_bar_switches_tab_and_language(tmp_path, monkeypatch):
+def test_command_bar_switches_tab(tmp_path, monkeypatch):
     from streamlit.testing.v1 import AppTest
     from core import profiles
     monkeypatch.setattr(profiles, "PROFILE_DIR", tmp_path)
@@ -95,11 +95,13 @@ def test_command_bar_switches_tab_and_language(tmp_path, monkeypatch):
     assert not at.exception
     tabs = at.session_state["_cmd_tabs"]
     at.session_state["_cmd_goto_tab"] = tabs[2]
-    at.session_state["_cmd_lang"] = "sq"
+    at.session_state["_cmd_lang"] = "sq"                       # ignored: the app is English only
     at.run()
     assert not at.exception
-    assert at.session_state["lang"] == "sq"
-    assert at.query_params.get("lang") in ("sq", ["sq"])
+    assert at.session_state[f"main_tabs_en"] == tabs[2]
+    assert at.query_params.get("lang") in (None, [])
+    from ui.commands import _actions
+    assert not any(kind == "lang" for _, _, kind, _ in _actions())
 
 
 def test_subscription_list_shows_mrr_now_not_a_sum():
