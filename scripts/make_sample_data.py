@@ -123,8 +123,13 @@ def ecommerce_demo(rng: np.random.Generator, n_customers: int = 2200) -> pd.Data
         when = first
         while when <= end:
             order_no += 1
-            for _ in range(int(rng.choice([1, 1, 1, 2, 2, 3]))):
-                product = rng.choice(products, p=weights)
+            basket = [str(rng.choice(products, p=weights)) for _ in range(int(rng.choice([1, 1, 1, 2, 2, 3])))]
+            # bundles people really buy together (for the basket analysis)
+            if "Camp Stove" in basket and rng.random() < 0.7:
+                basket.append("Trail Bottle")
+            if "Linen Shirt" in basket and rng.random() < 0.4:
+                basket.append("Wool Scarf")
+            for product in dict.fromkeys(basket):
                 category, price = CATALOG[product]
                 if when >= pd.Timestamp("2026-06-01") and category in ("Home", "Outdoor"):
                     price *= 1.08                                   # summer price rise

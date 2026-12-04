@@ -33,6 +33,7 @@ class ColumnConfig:
     agg: str = "sum"
     entity_col: str | None = None          # customer / client / user id, for retention cohorts
     quantity_col: str | None = None        # units sold, for price / volume / mix
+    order_col: str | None = None           # order / invoice id, for basket analysis
 
     def labels(self) -> Labels:
         return Labels(metric=label_for(self.metric_col) or "Metric",

@@ -18,7 +18,7 @@ from pathlib import Path
 
 PROFILE_DIR = Path(os.environ.get("PROFILE_DIR", Path(__file__).resolve().parents[1] / "profiles"))
 CONFIG_KEYS = ("date_col", "metric_col", "category_col", "segment_col", "secondary_col", "agg",
-               "entity_col", "quantity_col")
+               "entity_col", "quantity_col", "order_col")
 
 
 def signature(columns, fmcg_mode: bool) -> str:

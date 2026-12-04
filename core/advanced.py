@@ -197,3 +197,155 @@ def retention_cohorts(df, entity_col, date_col, max_months: int = 12) -> Cohorts
     months_per_entity = month.groupby(data[entity_col]).nunique()
     return Cohorts(sizes=sizes, retention=retention, customers=int(len(months_per_entity)),
                    repeat_rate=float((months_per_entity > 1).mean() * 100))
+
+
+# ---------------------------------------------------------------- budget vs actual
+
+BUDGET_HINTS = ("budget", "target", "plan", "forecast", "quota", "goal")
+
+
+def looks_like_budget(col: str | None) -> bool:
+    return bool(col) and any(h in str(col).lower() for h in BUDGET_HINTS)
+
+
+def budget_variance(df, group_col, actual_col, budget_col) -> pd.DataFrame:
+    """Per group: budget, actual, variance (actual - budget) and variance %. Positive = over budget."""
+    g = df.groupby(group_col)[[budget_col, actual_col]].sum() if group_col else \
+        df[[budget_col, actual_col]].sum().to_frame("total").T
+    g.columns = ["budget", "actual"]
+    g["variance"] = g["actual"] - g["budget"]
+    g["variance_pct"] = np.where(g["budget"] != 0, g["variance"] / g["budget"].abs() * 100, np.nan)
+    return g.sort_values("variance", ascending=False)
+
+
+def variance_over_time(df, date_col, actual_col, budget_col) -> pd.DataFrame:
+    """Monthly budget, actual and variance %."""
+    data = df.dropna(subset=[date_col])
+    t = data.groupby(data[date_col].dt.to_period("M"))[[budget_col, actual_col]].sum()
+    t.index = t.index.start_time
+    t.columns = ["budget", "actual"]
+    t["variance_pct"] = np.where(t["budget"] != 0, (t["actual"] - t["budget"]) / t["budget"].abs() * 100, np.nan)
+    return t
+
+
+# ---------------------------------------------------------------- marketing efficiency
+
+MARKETING_ROLES = {
+    "spend": ("spend", "cost", "ad_spend", "amount_spent"),
+    "revenue": ("revenue", "conversion_value", "sales", "purchase_value"),
+    "conversions": ("conversions", "purchases", "orders", "leads", "results"),
+    "clicks": ("clicks", "link_clicks"),
+    "impressions": ("impressions", "impr"),
+}
+
+
+def detect_marketing_columns(numeric_cols) -> dict:
+    """Map marketing roles to numeric columns by name. Needs at least spend and one outcome."""
+    found = {}
+    for role, hints in MARKETING_ROLES.items():
+        for col in numeric_cols:
+            name = str(col).lower()
+            if col not in found.values() and any(h in name for h in hints):
+                found[role] = col
+                break
+    if "spend" not in found or not ({"revenue", "conversions"} & set(found)):
+        return {}
+    return found
+
+
+def marketing_efficiency(df, group_col, cols: dict) -> pd.DataFrame:
+    used = list(cols.values())
+    g = df.groupby(group_col)[used].sum() if group_col else df[used].sum().to_frame("total").T
+    g = g.rename(columns={v: k for k, v in cols.items()})
+    out = pd.DataFrame(index=g.index)
+    out["spend"] = g["spend"]
+    if "revenue" in g:
+        out["revenue"] = g["revenue"]
+        out["roas"] = np.where(g["spend"] > 0, g["revenue"] / g["spend"], np.nan)
+    if "conversions" in g:
+        out["conversions"] = g["conversions"]
+        out["cpa"] = np.where((g["conversions"] > 0) & (g["spend"] > 0), g["spend"] / g["conversions"], np.nan)
+    if "clicks" in g:
+        out["clicks"] = g["clicks"]
+        out["cpc"] = np.where((g["clicks"] > 0) & (g["spend"] > 0), g["spend"] / g["clicks"], np.nan)
+        if "impressions" in g:
+            out["ctr_pct"] = np.where(g["impressions"] > 0, g["clicks"] / g["impressions"] * 100, np.nan)
+        if "conversions" in g:
+            out["cvr_pct"] = np.where(g["clicks"] > 0, g["conversions"] / g["clicks"] * 100, np.nan)
+    sort_col = "roas" if "roas" in out else "cpa"
+    return out.sort_values(sort_col, ascending=sort_col == "cpa", na_position="last")
+
+
+# ---------------------------------------------------------------- basket analysis
+
+ORDER_HINTS = ("order", "invoice", "receipt", "transaction", "basket", "ticket")
+
+
+def guess_order_column(df, text_cols) -> str | None:
+    for col in text_cols:
+        name = str(col).lower()
+        if any(h in name for h in ORDER_HINTS):
+            n = df[col].nunique()
+            if 10 <= n < len(df):             # repeated ids = several lines per order
+                return col
+    return None
+
+
+def basket_pairs(df, order_col, item_col, min_orders: int = 5, top: int = 25) -> pd.DataFrame | None:
+    """
+    Items bought together. For each pair: orders containing both, support (% of
+    multi-item orders), confidence A→B and lift (>1 = bought together more than chance).
+    """
+    from itertools import combinations
+    from collections import Counter
+
+    baskets = df[[order_col, item_col]].dropna().drop_duplicates().groupby(order_col)[item_col].apply(
+        lambda s: tuple(sorted(map(str, s))))
+    n_orders = len(baskets)
+    multi = baskets[baskets.map(len) > 1]
+    if n_orders < 20 or len(multi) < 10:
+        return None
+    item_count = Counter(i for b in baskets for i in b)
+    pair_count = Counter(p for b in multi for p in combinations(b[:30], 2))
+    rows = []
+    for (a, b), n in pair_count.items():
+        if n < min_orders:
+            continue
+        support_ab = n / n_orders
+        conf = n / item_count[a]
+        lift = support_ab / ((item_count[a] / n_orders) * (item_count[b] / n_orders))
+        rows.append({"item_a": a, "item_b": b, "orders": n, "support_pct": support_ab * 100,
+                     "confidence_pct": conf * 100, "lift": lift})
+    if not rows:
+        return None
+    return pd.DataFrame(rows).sort_values(["lift", "orders"], ascending=False).head(top).reset_index(drop=True)
+
+
+# ---------------------------------------------------------------- targets
+
+@dataclass
+class TargetStatus:
+    table: pd.DataFrame         # index=period start, actual, target, achieved_pct
+    current_actual: float
+    projected: float | None     # run-rate projection for an incomplete current period
+    hit_rate: float             # % of complete periods that met the target
+
+
+def target_progress(series: pd.Series, target: float, partial_last: bool, period_end: pd.Timestamp | None,
+                    last_date: pd.Timestamp | None) -> TargetStatus | None:
+    """Compare each period with a fixed target; project the current incomplete period at its run rate."""
+    if series is None or len(series) == 0 or not target:
+        return None
+    table = pd.DataFrame({"actual": series.astype(float)})
+    table["target"] = float(target)
+    table["achieved_pct"] = table["actual"] / table["target"] * 100
+    complete = table.iloc[:-1] if partial_last else table
+    projected = None
+    if partial_last and period_end is not None and last_date is not None:
+        start = series.index[-1]
+        elapsed = (pd.Timestamp(last_date).normalize() - start).days + 1
+        total = (pd.Timestamp(period_end).normalize() - start).days + 1
+        if 0 < elapsed < total:
+            projected = float(series.iloc[-1]) * total / elapsed
+    hit = float((complete["actual"] >= target).mean() * 100) if len(complete) else 0.0
+    return TargetStatus(table=table, current_actual=float(series.iloc[-1]), projected=projected, hit_rate=hit)

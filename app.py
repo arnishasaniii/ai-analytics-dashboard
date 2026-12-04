@@ -25,6 +25,7 @@ st.set_page_config(page_title=f"{theme.APP_NAME} · free data analysis", page_ic
 
 from ai import groq_client  # noqa: E402
 from core import auth, profiles  # noqa: E402
+from core.advanced import detect_marketing_columns, guess_order_column, looks_like_budget  # noqa: E402
 from core.analysis import (ColumnConfig, Filters, apply_filters, label_for, ratio_table, run_analysis,  # noqa: E402
                            top_n_with_other)
 from core.cleaning import MISSING_TEXT, clean_data  # noqa: E402
@@ -297,7 +298,8 @@ date_cols = existing_date_columns(df_full)
 def guess_config() -> ColumnConfig:
     ranked = guess_category_columns(df_full, text_cols)
     entity = guess_entity_column(df_full, text_cols)
-    ranked = [c for c in ranked if c != entity]
+    order = guess_order_column(df_full, text_cols)
+    ranked = [c for c in ranked if c not in (entity, order)]
     if fmcg_mode:
         volume = find_first_match(df_full, "volume", ["volume", "unit", "qty", "quantity", "case"])
         revenue = find_first_match(df_full, "revenue", ["revenue", "sales", "turnover", "value", "amount"])
@@ -312,7 +314,7 @@ def guess_config() -> ColumnConfig:
             metric_col=metric, category_col=category,
             segment_col=campaign or next((c for c in ranked if c != category), None),
             secondary_col=stock or (volume if volume != metric else None),
-            entity_col=entity, quantity_col=volume if volume and volume != metric else None,
+            entity_col=entity, quantity_col=volume if volume and volume != metric else None, order_col=order,
         )
     def first_match(keywords, exclude=()):
         # keyword order is the priority order (revenue beats spend)
@@ -334,7 +336,7 @@ def guess_config() -> ColumnConfig:
         date_col=date_cols[0] if date_cols else None,
         metric_col=metric, category_col=category,
         segment_col=next((c for c in ranked if c != category), None),
-        secondary_col=secondary, entity_col=entity, quantity_col=quantity,
+        secondary_col=secondary, entity_col=entity, quantity_col=quantity, order_col=order,
     )
 
 
@@ -366,13 +368,15 @@ def confirm_columns():
                                     format_func=fmt, help=t("secondary_group_help"))
             agg = a3.segmented_control(t("combine"), list(AGGREGATIONS), default=current.agg, required=True,
                                        format_func=lambda a: t(f"agg_{a}"), help=t("combine_help"))
-            b1, b2, _ = st.columns(3)
+            b1, b2, b3 = st.columns(3)
             ent_opts = [NONE] + text_cols
             qty_opts = [NONE] + [c for c in numeric_cols if c != metric_pick]
             ent_pick = b1.selectbox(t("entity_col"), ent_opts, index=opt_index(ent_opts, current.entity_col),
                                     format_func=fmt, help=t("entity_help"))
             qty_pick = b2.selectbox(t("quantity_col"), qty_opts, index=opt_index(qty_opts, current.quantity_col),
                                     format_func=fmt, help=t("quantity_help"))
+            ord_pick = b3.selectbox(t("order_col"), ent_opts, index=opt_index(ent_opts, current.order_col),
+                                    format_func=fmt, help=t("order_help"))
 
         with st.expander(t("dq_expander"), icon=":material/fact_check:"):
             render_data_quality()
@@ -391,7 +395,8 @@ def confirm_columns():
             apply_config(asdict(ColumnConfig(date_col=none_if(date_pick), metric_col=none_if(metric_pick),
                                              category_col=none_if(cat_pick), segment_col=none_if(seg_pick),
                                              secondary_col=none_if(sec_pick), agg=agg or "sum",
-                                             entity_col=none_if(ent_pick), quantity_col=none_if(qty_pick))),
+                                             entity_col=none_if(ent_pick), quantity_col=none_if(qty_pick),
+                                             order_col=none_if(ord_pick))),
                          remember=remember)
             st.rerun()
     page_footer()
@@ -493,6 +498,7 @@ with st.sidebar:
     st.header(t("filters"))
     date_range = None
     granularity = "week"
+    target_value = 0.0
     dmin = dmax = None
     if cfg.date_col and df_full[cfg.date_col].notna().any():
         dmin, dmax = df_full[cfg.date_col].min().date(), df_full[cfg.date_col].max().date()
@@ -504,6 +510,11 @@ with st.sidebar:
             t("compare_by"), list(GRANULARITIES), default=default_gran, required=True,
             format_func=lambda g: t(f"gran_title_{g}"), key="granularity", help=t("compare_help"),
         ) or default_gran
+        target_value = 0.0
+        if cfg.metric_col:
+            target_value = st.number_input(t("target_input", gran=t(f"gran_{granularity}")), min_value=0.0,
+                                           value=None, step=None, placeholder="—", key=f"target_{granularity}",
+                                           help=t("target_help")) or 0.0
     cat_filter = category_filter(cfg.category_col, labels.category, "cat") if cfg.category_col else None
     seg_filter = category_filter(cfg.segment_col, labels.segment, "seg") if cfg.segment_col else None
     st.button(t("edit_mapping"), icon=":material/tune:", width="stretch", on_click=edit_mapping)
@@ -599,7 +610,15 @@ if has_time:
     tab_names.append(("compare", f":material/compare_arrows: {t('tab_compare')}"))
 if has_time and cfg.entity_col:
     tab_names.append(("retention", f":material/group: {t('tab_retention')}"))
-if cfg.secondary_col:
+marketing_cols = detect_marketing_columns(numeric_cols)
+is_budget = bool(cfg.metric_col and looks_like_budget(cfg.secondary_col))
+if is_budget:
+    tab_names.append(("budget", f":material/account_balance: {t('tab_budget')}"))
+if marketing_cols:
+    tab_names.append(("marketing", f":material/campaign: {t('tab_marketing')}"))
+if cfg.order_col and cfg.category_col:
+    tab_names.append(("basket", f":material/shopping_basket: {t('tab_basket')}"))
+if cfg.secondary_col and not is_budget and cfg.secondary_col not in (marketing_cols or {}).values():
     tab_names.append(("secondary", f":material/inventory_2: {labels.secondary}"))
 tab_names.append(("explore", f":material/insights: {t('tab_explore')}"))
 tab_names.append(("data", f":material/table_view: {t('tab_data')}"))
@@ -715,6 +734,9 @@ if tabs["overview"].open:
         if (cap := comparison_caption()):
             st.caption(cap)
         ui.brief_card(brief_sentences(analysis, labels, granularity, cfg.agg))
+        if target_value and cfg.agg == "sum":
+            views.target_block(analysis.period_series, target_value, labels, granularity,
+                               analysis.date_span[1] if analysis.date_span else None)
 
         ui.section_header(t("findings"), t("findings_sub"))
         ui.insight_grid(analysis.insights, labels, granularity)
@@ -964,6 +986,20 @@ if "compare" in tabs and tabs["compare"].open:
 if "retention" in tabs and tabs["retention"].open:
     with tabs["retention"]:
         views.retention_tab(df, cfg)
+
+
+# ---- budget / marketing / basket
+if "budget" in tabs and tabs["budget"].open:
+    with tabs["budget"]:
+        views.budget_tab(df, cfg, labels)
+
+if "marketing" in tabs and tabs["marketing"].open:
+    with tabs["marketing"]:
+        views.marketing_tab(df, marketing_cols, views.marketing_group_column(cfg, text_cols))
+
+if "basket" in tabs and tabs["basket"].open:
+    with tabs["basket"]:
+        views.basket_tab(df, cfg, labels)
 
 
 # ---- secondary

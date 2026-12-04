@@ -158,3 +158,132 @@ def retention_tab(df: pd.DataFrame, cfg) -> None:
     with st.container(border=True):
         ui.section_header(t("ret_title"), t("ret_sub"))
         ui.chart(charts.cohort_heatmap(c.retention.tail(18), c.sizes))
+
+
+# ---------------------------------------------------------------- budget vs actual
+
+def budget_tab(df: pd.DataFrame, cfg, labels) -> None:
+    from core.advanced import budget_variance, variance_over_time
+    actual, budget = cfg.metric_col, cfg.secondary_col
+    total = budget_variance(df, None, actual, budget).iloc[0]
+    with st.container(key="kpi_grid"):
+        st.metric(t("bud_budget"), fmt_num(total["budget"]), border=True)
+        st.metric(t("bud_actual"), fmt_num(total["actual"]), border=True)
+        st.metric(t("bud_variance"), ("+" if total["variance"] >= 0 else "") + fmt_num(total["variance"]),
+                  delta=f"{total['variance_pct']:+.1f}%" if pd.notna(total["variance_pct"]) else None,
+                  delta_color="inverse", border=True, help=t("bud_variance_help"))
+    if cfg.date_col:
+        with st.container(border=True):
+            ui.section_header(t("bud_over_time"), t("bud_over_time_sub"))
+            ui.chart(charts.two_lines(variance_over_time(df, cfg.date_col, actual, budget), "budget", "actual",
+                                      t("bud_budget"), t("bud_actual")))
+    if cfg.category_col:
+        by = budget_variance(df, cfg.category_col, actual, budget)
+        left, right = st.columns([3, 2])
+        with left, st.container(border=True):
+            ui.section_header(t("bud_by", category=labels.category.lower()), t("bud_by_sub"))
+            ui.chart(charts.change_bars(by.sort_values("variance", key=lambda s: s.abs(), ascending=False),
+                                        col="variance", higher_is_good=False))
+        with right, st.container(border=True):
+            ui.section_header(t("cmp_detail"))
+            b, a, v, vp = t("bud_budget"), t("bud_actual"), t("bud_variance"), t("bud_variance_pct")
+            st.dataframe(by.rename(columns={"budget": b, "actual": a, "variance": v, "variance_pct": vp}),
+                         width="stretch", height=380,
+                         column_config={b: st.column_config.NumberColumn(format="compact"),
+                                        a: st.column_config.NumberColumn(format="compact"),
+                                        v: st.column_config.NumberColumn(format="compact"),
+                                        vp: st.column_config.NumberColumn(format="%+.1f%%")})
+
+
+# ---------------------------------------------------------------- marketing efficiency
+
+def marketing_group_column(cfg, text_cols) -> str | None:
+    for hint in ("channel", "source", "platform", "network", "campaign"):
+        for col in text_cols:
+            if hint in str(col).lower():
+                return col
+    return cfg.category_col
+
+
+def marketing_tab(df: pd.DataFrame, cols: dict, group_col: str | None) -> None:
+    from core.advanced import marketing_efficiency
+    m = marketing_efficiency(df, group_col, cols)
+    paid = df[df[cols["spend"]] > 0]                       # headline ratios: paid activity only
+    total = marketing_efficiency(paid if len(paid) else df, None, cols).iloc[0]
+    total["spend"] = df[cols["spend"]].sum()
+    with st.container(key="kpi_grid"):
+        st.metric(t("mkt_spend"), fmt_num(total["spend"]), border=True)
+        if "roas" in total:
+            st.metric(t("mkt_roas"), f"{total['roas']:.2f}×" if pd.notna(total["roas"]) else "—",
+                      border=True, help=t("mkt_roas_help"))
+        if "cpa" in total:
+            st.metric(t("mkt_cpa"), fmt_num(total["cpa"]) if pd.notna(total["cpa"]) else "—",
+                      border=True, help=t("mkt_cpa_help"))
+        if "ctr_pct" in total:
+            st.metric(t("mkt_ctr"), f"{total['ctr_pct']:.2f}%", border=True)
+    if group_col:
+        key = "roas" if "roas" in m else "cpa"
+        left, right = st.columns([2, 3])
+        with left, st.container(border=True):
+            ui.section_header(t("mkt_by", metric=t(f"mkt_{key}"), group=label_for(group_col).lower()),
+                              t("mkt_roas_help") if key == "roas" else t("mkt_cpa_help"))
+            ui.chart(charts.simple_bars(m[key].dropna(), t(f"mkt_{key}")))
+        with right, st.container(border=True):
+            ui.section_header(t("cmp_detail"))
+            names = {"spend": t("mkt_spend"), "revenue": t("mkt_revenue"), "roas": t("mkt_roas"),
+                     "conversions": t("mkt_conversions"), "cpa": t("mkt_cpa"), "clicks": t("mkt_clicks"),
+                     "cpc": t("mkt_cpc"), "ctr_pct": t("mkt_ctr"), "cvr_pct": t("mkt_cvr")}
+            conf = {names[c]: st.column_config.NumberColumn(format="%.2f" if c in ("roas", "cpc", "cpa") else
+                                                            "%.2f%%" if c.endswith("_pct") else "compact")
+                    for c in m.columns}
+            st.dataframe(m.rename(columns=names), width="stretch", column_config=conf)
+
+
+# ---------------------------------------------------------------- basket analysis
+
+def basket_tab(df: pd.DataFrame, cfg, labels) -> None:
+    from core.advanced import basket_pairs
+    pairs = basket_pairs(df, cfg.order_col, cfg.category_col)
+    if pairs is None:
+        st.info(t("bsk_too_few"))
+        return
+    with st.container(border=True):
+        ui.section_header(t("bsk_title", category=labels.category), t("bsk_sub"))
+        ui.chart(charts.pair_bars(pairs))
+        st.caption(t("bsk_explain"))
+    with st.container(border=True):
+        ui.section_header(t("cmp_detail"))
+        a, b, o, sup, con, lift = (t("bsk_a"), t("bsk_b"), t("bsk_orders"), t("bsk_support"),
+                                   t("bsk_confidence"), t("bsk_lift"))
+        st.dataframe(pairs.rename(columns={"item_a": a, "item_b": b, "orders": o, "support_pct": sup,
+                                           "confidence_pct": con, "lift": lift}),
+                     width="stretch", hide_index=True,
+                     column_config={sup: st.column_config.NumberColumn(format="%.1f%%"),
+                                    con: st.column_config.NumberColumn(format="%.0f%%"),
+                                    lift: st.column_config.NumberColumn(format="%.2f×")})
+
+
+# ---------------------------------------------------------------- targets
+
+def target_block(period_series, target: float, labels, granularity: str, last_date) -> None:
+    from core.advanced import target_progress
+    from core.metrics import GRANULARITIES
+    from ui.i18n import period_label
+    if period_series is None or not target:
+        return
+    values = period_series.values
+    period_end = values.index[-1].to_period(GRANULARITIES[granularity]).end_time if len(values) else None
+    st_ = target_progress(values.tail(24), target, period_series.partial_last, period_end, last_date)
+    if st_ is None:
+        return
+    current = period_label(values.index[-1], granularity)
+    with st.container(border=True):
+        ui.section_header(t("tgt_title", metric=labels.metric, gran=t(f"gran_{granularity}")),
+                          t("tgt_sub", target=fmt_num(target), hit=f"{st_.hit_rate:.0f}"))
+        if st_.projected is not None:
+            on_track = st_.projected >= target
+            msg = t("tgt_on_track" if on_track else "tgt_off_track", period=current,
+                    projected=fmt_num(st_.projected), pct=f"{st_.projected / target * 100:.0f}")
+            (st.success if on_track else st.warning)(msg, icon=":material/flag:")
+        ui.chart(charts.target_chart(st_.table, target, labels.metric, t("tgt_line"),
+                                     st_.projected, t("tgt_projected")))

@@ -213,16 +213,17 @@ def waterfall(steps: list, label_fn) -> go.Figure:
     return theme.style(fig, 360)
 
 
-def change_bars(by_group: pd.DataFrame, top_n: int = 12) -> go.Figure:
-    """Biggest movers between two periods, green up / red down."""
+def change_bars(by_group: pd.DataFrame, top_n: int = 12, col: str = "change", higher_is_good: bool = True) -> go.Figure:
+    """Signed horizontal bars (movers, variances): good direction green, bad red."""
     d = by_group.head(top_n).iloc[::-1]
-    colors = [theme.tok("good") if v >= 0 else theme.tok("bad") for v in d["change"]]
-    fig = go.Figure(go.Bar(x=d["change"], y=[str(i) for i in d.index], orientation="h", marker_color=colors,
-                           text=[("+" if v >= 0 else "") + _short(v) for v in d["change"]], textposition="outside",
+    good, bad = theme.tok("good"), theme.tok("bad")
+    colors = [(good if v >= 0 else bad) if higher_is_good else (bad if v > 0 else good) for v in d[col]]
+    fig = go.Figure(go.Bar(x=d[col], y=[str(i) for i in d.index], orientation="h", marker_color=colors,
+                           text=[("+" if v >= 0 else "") + _short(v) for v in d[col]], textposition="outside",
                            cliponaxis=False, textfont=dict(color=theme.tok("ink2"), size=11),
                            hovertemplate="%{y}<br>%{x:+,.0f}<extra></extra>"))
-    span = float(d["change"].abs().max() or 1) * 1.25
-    fig.update_xaxes(range=[-span if (d["change"] < 0).any() else 0, span if (d["change"] > 0).any() else 0],
+    span = float(d[col].abs().max() or 1) * 1.25
+    fig.update_xaxes(range=[-span if (d[col] < 0).any() else 0, span if (d[col] > 0).any() else 0],
                      zeroline=True, zerolinecolor=theme.tok("axis"))
     fig.update_yaxes(showgrid=False, showline=False)
     return theme.style(fig, height=max(240, 32 * len(d) + 70))
@@ -309,3 +310,49 @@ def auto_result_chart(result: pd.DataFrame) -> go.Figure | None:
         return None
     s = data.set_index(data[x].astype(str))[yv]
     return category_bars(s, str(yv).replace("_", " "), top_n=30)
+
+
+def two_lines(frame: pd.DataFrame, a: str, b: str, a_label: str, b_label: str, target: float | None = None,
+              target_label: str = "") -> go.Figure:
+    """Two series in the same unit on one axis (e.g. budget vs actual)."""
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=frame.index, y=frame[a], name=a_label, mode="lines",
+                             line=dict(color=theme.tok("ink2"), width=2, dash="dot")))
+    fig.add_trace(go.Scatter(x=frame.index, y=frame[b], name=b_label, mode="lines",
+                             line=dict(color=theme.tok("accent"), width=2)))
+    if target:
+        fig.add_hline(y=target, line=dict(color=theme.tok("good"), width=1, dash="dash"),
+                      annotation_text=target_label, annotation_position="top left")
+    fig.update_layout(hovermode="x unified")
+    return theme.style(fig, 340)
+
+
+def target_chart(table: pd.DataFrame, target: float, actual_label: str, target_label: str,
+                 projected: float | None = None, projected_label: str = "") -> go.Figure:
+    colors = [theme.tok("good") if v >= target else theme.tok("bad") for v in table["actual"]]
+    if projected is not None:
+        colors[-1] = theme.tok("other")          # the current period isn't finished: not a miss yet
+    fig = go.Figure(go.Bar(x=table.index, y=table["actual"], name=actual_label, marker_color=colors,
+                           hovertemplate="%{x|%d %b %Y}<br>%{y:,.0f}<extra></extra>"))
+    if projected is not None:
+        fig.add_trace(go.Scatter(x=[table.index[-1]], y=[projected], mode="markers", name=projected_label,
+                                 marker=dict(size=12, symbol="line-ew-open", color=theme.tok("ink2"),
+                                             line=dict(width=3))))
+    fig.add_hline(y=target, line=dict(color=theme.tok("ink2"), width=1.5, dash="dash"),
+                  annotation_text=target_label, annotation_position="top left")
+    fig.update_layout(showlegend=projected is not None)
+    return theme.style(fig, 320)
+
+
+def pair_bars(pairs: pd.DataFrame, value_col: str = "lift", top_n: int = 12) -> go.Figure:
+    d = pairs.head(top_n).iloc[::-1]
+    labels = [f"{a} + {b}" for a, b in zip(d["item_a"], d["item_b"])]
+    colors = [theme.tok("accent") if v > 1 else theme.tok("other") for v in d[value_col]]
+    fig = go.Figure(go.Bar(x=d[value_col], y=labels, orientation="h", marker_color=colors,
+                           text=[f"{v:.2f}×" for v in d[value_col]], textposition="outside", cliponaxis=False,
+                           textfont=dict(color=theme.tok("ink2"), size=11),
+                           customdata=d["orders"], hovertemplate="%{y}<br>%{x:.2f}× · %{customdata} orders<extra></extra>"))
+    fig.add_vline(x=1, line=dict(color=theme.tok("axis"), width=1, dash="dot"))
+    fig.update_yaxes(showgrid=False, showline=False)
+    fig.update_xaxes(range=[0, float(d[value_col].max()) * 1.2])
+    return theme.style(fig, height=max(240, 32 * len(d) + 70), hover_format=".2f")

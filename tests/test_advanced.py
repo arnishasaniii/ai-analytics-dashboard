@@ -144,3 +144,52 @@ def test_visitor_id_is_anonymous_and_stable():
     v1 = visitor_id({"X-Forwarded-For": "1.2.3.4, 10.0.0.1"}, None, "s1", "salt")
     v2 = visitor_id({"X-Forwarded-For": "1.2.3.4"}, None, "s2", "salt")
     assert v1 == v2 and "1.2.3.4" not in v1
+
+
+# ------------------------------------------------------------------ chunk 2 analyses
+
+from core.advanced import (basket_pairs, budget_variance, detect_marketing_columns, guess_order_column,  # noqa: E402
+                           looks_like_budget, marketing_efficiency, target_progress, variance_over_time)
+
+
+def test_budget_variance():
+    df = pd.DataFrame({"dept": ["A", "A", "B"], "budget": [100, 100, 50], "actual": [120, 110, 40],
+                       "month": pd.to_datetime(["2026-01-01", "2026-02-01", "2026-01-01"])})
+    v = budget_variance(df, "dept", "actual", "budget")
+    assert v.loc["A", "variance"] == 30 and v.loc["A", "variance_pct"] == 15
+    assert v.loc["B", "variance"] == -10
+    assert looks_like_budget("budget_eur") and not looks_like_budget("revenue")
+    assert variance_over_time(df, "month", "actual", "budget").loc[pd.Timestamp("2026-01-01"), "actual"] == 160
+
+
+def test_marketing_efficiency():
+    df = pd.DataFrame({"channel": ["G", "G", "M"], "spend": [50, 50, 100], "revenue": [300, 100, 150],
+                       "clicks": [100, 100, 400], "impressions": [1000, 1000, 8000], "conversions": [4, 4, 3]})
+    cols = detect_marketing_columns(["spend", "revenue", "clicks", "impressions", "conversions"])
+    assert cols == {"spend": "spend", "revenue": "revenue", "conversions": "conversions",
+                    "clicks": "clicks", "impressions": "impressions"}
+    m = marketing_efficiency(df, "channel", cols)
+    assert m.loc["G", "roas"] == 4 and m.loc["M", "roas"] == 1.5
+    assert m.loc["G", "cpa"] == 12.5 and m.loc["G", "ctr_pct"] == 10 and m.loc["G", "cvr_pct"] == 4
+    assert list(m.index) == ["G", "M"]
+    assert detect_marketing_columns(["revenue", "units"]) == {}
+
+
+def test_basket_pairs_find_bundles():
+    rows = []
+    for i in range(60):
+        rows += [(f"o{i}", "stove"), (f"o{i}", "bottle")] if i < 30 else [(f"o{i}", "shirt"), (f"o{i}", f"x{i % 7}")]
+    df = pd.DataFrame(rows, columns=["order_id", "product"])
+    assert guess_order_column(df, ["order_id", "product"]) == "order_id"
+    pairs = basket_pairs(df, "order_id", "product")
+    top = pairs.iloc[0]
+    assert {top.item_a, top.item_b} == {"bottle", "stove"} and top.orders == 30 and top.lift == pytest.approx(2.0)
+
+
+def test_target_progress_projection():
+    idx = pd.date_range("2026-01-01", periods=3, freq="MS")
+    s = pd.Series([120.0, 80.0, 50.0], index=idx)          # March is incomplete: 50 after 10 days
+    st_ = target_progress(s, 100, partial_last=True, period_end=pd.Timestamp("2026-03-31"),
+                          last_date=pd.Timestamp("2026-03-10"))
+    assert st_.hit_rate == 50 and st_.projected == pytest.approx(155)
+    assert st_.table["achieved_pct"].tolist() == [120, 80, 50]

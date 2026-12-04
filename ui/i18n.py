@@ -744,3 +744,57 @@ def sample_questions(sample: str | None) -> list:
     if not sample:
         return []
     return SAMPLE_QUESTIONS.get(lang(), SAMPLE_QUESTIONS["en"]).get(sample, [])
+
+
+_EN_C2 = {
+    "tab_budget": "Budget vs actual", "tab_marketing": "Marketing", "tab_basket": "Bought together",
+    "bud_budget": "Budget", "bud_actual": "Actual", "bud_variance": "Variance", "bud_variance_pct": "Variance %",
+    "bud_variance_help": "Actual minus budget. Positive means over budget.",
+    "bud_over_time": "Budget and actual per month", "bud_over_time_sub": "Dotted line: budget",
+    "bud_by": "Variance by {category}", "bud_by_sub": "Red: over budget · green: under budget",
+    "mkt_spend": "Spend", "mkt_revenue": "Revenue", "mkt_roas": "Return on ad spend", "mkt_cpa": "Cost per conversion",
+    "mkt_conversions": "Conversions", "mkt_clicks": "Clicks", "mkt_cpc": "Cost per click", "mkt_ctr": "Click-through rate",
+    "mkt_cvr": "Conversion rate",
+    "mkt_roas_help": "Revenue earned for every 1 spent. Above 1 means the channel pays for itself.",
+    "mkt_cpa_help": "Spend divided by conversions. Lower is better.",
+    "mkt_by": "{metric} by {group}",
+    "bsk_title": "{category} bought together", "bsk_sub": "Pairs that appear in the same order more often than chance",
+    "bsk_explain": "Lift 2× means the pair is bought together twice as often as if purchases were random. "
+                   "Use strong pairs for bundles, cross-selling and shelf placement.",
+    "bsk_a": "Item", "bsk_b": "Bought with", "bsk_orders": "Orders", "bsk_support": "Share of orders",
+    "bsk_confidence": "Chance of B given A", "bsk_lift": "Lift",
+    "bsk_too_few": "Basket analysis needs at least 20 orders, some with more than one item.",
+    "order_col": "Order / invoice ID column", "order_help": "Used to find items bought together.",
+    "target_input": "Target per {gran}", "target_help": "Optional. Shows each period against this target.",
+    "tgt_title": "{metric} vs target per {gran}", "tgt_sub": "Target {target} · met in {hit}% of complete periods",
+    "tgt_on_track": "On track: {period} is heading for {projected} ({pct}% of target) at the current pace.",
+    "tgt_off_track": "Off track: {period} is heading for {projected} ({pct}% of target) at the current pace.",
+    "tgt_line": "Target", "tgt_projected": "Projected",
+}
+_SQ_C2 = {
+    "tab_budget": "Buxheti kundrejt realizimit", "tab_marketing": "Marketingu", "tab_basket": "Blihen bashkë",
+    "bud_budget": "Buxheti", "bud_actual": "Realizimi", "bud_variance": "Devijimi", "bud_variance_pct": "Devijimi %",
+    "bud_variance_help": "Realizimi minus buxheti. Pozitiv do të thotë mbi buxhet.",
+    "bud_over_time": "Buxheti dhe realizimi për muaj", "bud_over_time_sub": "Vija me pika: buxheti",
+    "bud_by": "Devijimi sipas {category}", "bud_by_sub": "E kuqe: mbi buxhet · e gjelbër: nën buxhet",
+    "mkt_spend": "Shpenzimet", "mkt_revenue": "Të ardhurat", "mkt_roas": "Kthimi nga reklamat", "mkt_cpa": "Kosto për konvertim",
+    "mkt_conversions": "Konvertimet", "mkt_clicks": "Klikimet", "mkt_cpc": "Kosto për klikim", "mkt_ctr": "Shkalla e klikimeve",
+    "mkt_cvr": "Shkalla e konvertimit",
+    "mkt_roas_help": "Të ardhurat për çdo 1 të shpenzuar. Mbi 1 do të thotë që kanali e paguan veten.",
+    "mkt_cpa_help": "Shpenzimet pjesëtuar me konvertimet. Sa më e ulët, aq më mirë.",
+    "mkt_by": "{metric} sipas {group}",
+    "bsk_title": "{category} që blihen bashkë", "bsk_sub": "Çifte që shfaqen në të njëjtën porosi më shpesh se rastësisht",
+    "bsk_explain": "Lift 2× do të thotë që çifti blihet bashkë dy herë më shpesh se sikur blerjet të ishin të rastësishme. "
+                   "Përdor çiftet e forta për paketa, shitje të ndërthurura dhe vendosje në rafte.",
+    "bsk_a": "Artikulli", "bsk_b": "Blihet me", "bsk_orders": "Porosi", "bsk_support": "Pjesa e porosive",
+    "bsk_confidence": "Gjasa për B kur blihet A", "bsk_lift": "Lift",
+    "bsk_too_few": "Analiza e shportës kërkon të paktën 20 porosi, disa me më shumë se një artikull.",
+    "order_col": "Kolona e porosisë / faturës", "order_help": "Përdoret për të gjetur artikujt që blihen bashkë.",
+    "target_input": "Objektivi për {gran}", "target_help": "Opsional. Tregon çdo periudhë kundrejt këtij objektivi.",
+    "tgt_title": "{metric} kundrejt objektivit për {gran}", "tgt_sub": "Objektivi {target} · arritur në {hit}% të periudhave të plota",
+    "tgt_on_track": "Në rrugë të mbarë: {period} po shkon drejt {projected} ({pct}% e objektivit) me ritmin aktual.",
+    "tgt_off_track": "Jashtë objektivit: {period} po shkon drejt {projected} ({pct}% e objektivit) me ritmin aktual.",
+    "tgt_line": "Objektivi", "tgt_projected": "Parashikuar",
+}
+STRINGS["en"].update(_EN_C2)
+STRINGS["sq"].update(_SQ_C2)
