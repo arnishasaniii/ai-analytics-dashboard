@@ -43,7 +43,7 @@ from core.transform import TransformError, apply_ops, rename_map  # noqa: E402
 from core.usage import UsageTracker, visitor_id  # noqa: E402
 from reports.excel import build_excel  # noqa: E402
 from reports.pdf import ReportData, build_report  # noqa: E402
-from ui import charts, views  # noqa: E402
+from ui import charts, views, views_plus  # noqa: E402
 from ui import components as ui  # noqa: E402
 from ui.i18n import (brief_sentences, fmt_date, insight_text, kpi_label, lang, period_label,  # noqa: E402
                      sample_questions, t)
@@ -697,6 +697,8 @@ if cfg.order_col and cfg.category_col:
     tab_names.append(("basket", f":material/shopping_basket: {t('tab_basket')}"))
 if cfg.secondary_col and not is_budget and cfg.secondary_col not in (marketing_cols or {}).values():
     tab_names.append(("secondary", f":material/inventory_2: {labels.secondary}"))
+if cfg.metric_col and cfg.agg == "sum":
+    tab_names.append(("whatif", f":material/tune: {t('tab_whatif')}"))
 tab_names.append(("explore", f":material/insights: {t('tab_explore')}"))
 tab_names.append(("data", f":material/table_view: {t('tab_data')}"))
 tabs = dict(zip([k for k, _ in tab_names], st.tabs([v for _, v in tab_names], key=f"main_tabs_{lang()}",
@@ -830,6 +832,17 @@ def export_buttons(key: str):
                     st.error(state.pop("share_error"))
 
 
+def read_other_version(data: bytes, name: str) -> pd.DataFrame:
+    """Another version of the current file, cleaned and fixed the same way so the columns line up."""
+    other = load_and_clean(data, name, fmcg_mode, None)[0]
+    if state.get("ops"):
+        try:
+            other = apply_ops(other, state["ops"], join_frames())
+        except TransformError:
+            pass
+    return apply_filters(other, cfg, Filters(categories=cat_filter, segments=seg_filter))
+
+
 # ---- data fixes (callbacks used by the Data tab)
 def _store_op(op: dict):
     try:
@@ -877,6 +890,7 @@ if tabs["overview"].open:
         ui.kpi_row(analysis.kpis, labels, cfg.agg)
         if (cap := comparison_caption()):
             st.caption(cap)
+        views_plus.drivers_block(df, cfg, labels, analysis.comparison, granularity)
         ui.brief_card(brief_sentences(analysis, labels, granularity, cfg.agg))
         if target_value and cfg.agg == "sum":
             views.target_block(analysis.period_series, target_value, labels, granularity,
@@ -1114,9 +1128,9 @@ if "trends" in tabs and tabs["trends"].open:
                     st.caption(" ".join(notes))
             if cfg.category_col:
                 with st.container(border=True):
+                    line_gran = "month" if granularity in ("day", "week") else granularity   # weekly x 8 lines is unreadable
                     ui.section_header(t("by_cat_time", metric=labels.metric, category=labels.category.lower()),
                                       t("top7_sub") + " · " + t("per_gran", gran=gran_name(line_gran)))
-                    line_gran = "month" if granularity in ("day", "week") else granularity   # weekly x 8 lines is unreadable
                     bucket = df[cfg.date_col].dt.to_period(GRANULARITIES[line_gran]).dt.start_time
                     multi = df.assign(**{cfg.date_col: bucket}).dropna(subset=[cfg.date_col])
                     ui.chart(charts.lines_by_category(multi, cfg.date_col, cfg.category_col, cfg.metric_col))
@@ -1180,6 +1194,12 @@ if "secondary" in tabs and tabs["secondary"].open:
                                             ratio_col: st.column_config.NumberColumn(format="%.1f%%")})
 
 
+# ---- what if
+if "whatif" in tabs and tabs["whatif"].open:
+    with tabs["whatif"]:
+        views_plus.whatif_tab(df, cfg, labels, span_text)
+
+
 # ---- explore
 if tabs["explore"].open:
     with tabs["explore"]:
@@ -1207,6 +1227,9 @@ if tabs["data"].open:
                 st.error(state.pop("fix_error"))
         with right:
             views.join_panel(df_full, lambda b, n: load_and_clean(b, n, False, None)[0], add_join)
+        # whole files (group filters only): a date filter would make the two versions look different
+        views_plus.file_compare_panel(apply_filters(df_full, cfg, Filters(categories=cat_filter, segments=seg_filter)),
+                                      cfg, labels, read_other_version)
         with st.container(border=True):
             ui.section_header(t("dq_title"), t("dq_sub"))
             render_data_quality()

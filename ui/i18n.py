@@ -920,3 +920,98 @@ STRINGS["sq"]["landing_shot"] = "Një panel i ndërtuar nga shembulli i porosive
 
 STRINGS["en"]["mapping_section"] = "Column mapping"
 STRINGS["sq"]["mapping_section"] = "Hartëzimi i kolonave"
+
+
+# ---------------------------------------------------------------- drivers, what-if, file comparison
+_EN_C5 = {
+    "why_title": "Why did {metric} change?",
+    "why_by": "Split by",
+    "why_sentence": "{metric} {direction} {change} from {previous} to {current}. Biggest contributors: {movers}.",
+    "why_offset": "Partly offset by {movers}.",
+    "why_flat": "No change to explain between the last two complete periods.",
+    "why_share": "Share of change",
+    "why_note": "Each group's change adds up to the total change. Groups that moved the other way show "
+                "a negative share.",
+    "tab_whatif": "What if",
+    "wi_title": "What if prices or volumes change?",
+    "wi_sub": "Based on the data in the current filters ({period}).",
+    "wi_all_data": "all data",
+    "wi_price": "Price change", "wi_price_help": "Change in price (or value per unit) for every item.",
+    "wi_volume": "Volume change", "wi_volume_help": "Planned change in units sold, before any price reaction.",
+    "wi_elasticity": "Price sensitivity",
+    "wi_elasticity_help": "How customers react to price. 0 = not at all; -1 = a 5% price rise loses about 5% "
+                          "of volume. Most everyday products sit between -0.5 and -1.5.",
+    "wi_break_even_up": "With a {price}% price, volume can fall up to {volume}% before {metric_word} drops.",
+    "wi_break_even_down": "With a {price}% price, volume must grow {volume}% to keep the same total.",
+    "wi_per_group": "Different changes per {category}",
+    "wi_per_group_note": "Edit any row to give that group its own price or volume change.",
+    "wi_price_short": "Price %", "wi_volume_short": "Volume %",
+    "wi_baseline": "{metric} now", "wi_scenario": "{metric} in the scenario", "wi_units": "Units in the scenario",
+    "wi_impact": "Impact by {category}",
+    "wi_base_short": "Now", "wi_scen_short": "Scenario",
+    "wi_need_sum": "What-if planning needs a main metric that is summed (for example revenue).",
+    "wi_disclaimer": "A simple model: revenue = price × volume. It ignores costs, stock limits and competitors, "
+                     "so treat it as a sense check, not a forecast.",
+    "fd_title": "Compare with another version of this file",
+    "fd_sub": "Upload last month's (or next month's) export with the same columns to see what changed.",
+    "fd_upload": "Upload the other version",
+    "fd_read_error": "Could not read that file ({err}).",
+    "fd_order": "The uploaded file is",
+    "fd_older": "Older", "fd_newer": "Newer",
+    "fd_rows": "Rows (newer file)",
+    "fd_groups_changed": "Changed {category}",
+    "fd_groups_help": "{new} new and {gone} no longer present.",
+    "fd_spans": "Older: {old} · newer: {new}",
+    "fd_cols_added": "New columns: {cols}", "fd_cols_removed": "Columns removed: {cols}",
+    "fd_old": "Older", "fd_new": "Newer", "fd_status": "Status",
+    "fd_st_new": "New", "fd_st_gone": "Gone", "fd_st_changed": "Changed", "fd_st_same": "Same",
+    "fd_err_missing_col": "The other file has no “{col}” column, so the files can't be compared on it.",
+    "fd_err_not_numeric": "“{col}” isn't a number in one of the files.",
+}
+_SQ_C5 = {
+    "why_title": "Pse ndryshoi {metric}?",
+    "why_by": "Ndaje sipas",
+    "why_sentence": "{metric} {direction} {change} nga {previous} në {current}. Kontribuuesit kryesorë: {movers}.",
+    "why_offset": "Pjesërisht e kompensuar nga {movers}.",
+    "why_flat": "Nuk ka ndryshim për t'u shpjeguar mes dy periudhave të fundit të plota.",
+    "why_share": "Pjesa e ndryshimit",
+    "why_note": "Ndryshimet e grupeve mblidhen sa ndryshimi total. Grupet që lëvizën në drejtim tjetër kanë "
+                "pjesë negative.",
+    "tab_whatif": "Po sikur",
+    "wi_title": "Po sikur të ndryshojnë çmimet apo sasitë?",
+    "wi_sub": "Bazuar në të dhënat e filtrave aktualë ({period}).",
+    "wi_all_data": "të gjitha të dhënat",
+    "wi_price": "Ndryshimi i çmimit", "wi_price_help": "Ndryshimi i çmimit (ose vlerës për njësi) për çdo artikull.",
+    "wi_volume": "Ndryshimi i sasisë", "wi_volume_help": "Ndryshimi i planifikuar i njësive të shitura, para reagimit ndaj çmimit.",
+    "wi_elasticity": "Ndjeshmëria ndaj çmimit",
+    "wi_elasticity_help": "Si reagojnë klientët ndaj çmimit. 0 = aspak; -1 = një rritje çmimi 5% humb rreth 5% "
+                          "të sasisë. Shumica e produkteve të përditshme janë mes -0.5 dhe -1.5.",
+    "wi_break_even_up": "Me çmim {price}%, sasia mund të bjerë deri në {volume}% para se të bjerë {metric_word}.",
+    "wi_break_even_down": "Me çmim {price}%, sasia duhet të rritet {volume}% për të mbajtur të njëjtin total.",
+    "wi_per_group": "Ndryshime të ndryshme sipas {category}",
+    "wi_per_group_note": "Ndrysho çdo rresht për t'i dhënë atij grupi ndryshimin e vet të çmimit ose sasisë.",
+    "wi_price_short": "Çmimi %", "wi_volume_short": "Sasia %",
+    "wi_baseline": "{metric} tani", "wi_scenario": "{metric} në skenar", "wi_units": "Njësitë në skenar",
+    "wi_impact": "Ndikimi sipas {category}",
+    "wi_base_short": "Tani", "wi_scen_short": "Skenari",
+    "wi_need_sum": "Planifikimi “po sikur” kërkon një metrikë kryesore që mblidhet (p.sh. të ardhurat).",
+    "wi_disclaimer": "Model i thjeshtë: të ardhurat = çmimi × sasia. Nuk merr parasysh kostot, kufijtë e stokut "
+                     "apo konkurrencën, ndaj përdore si kontroll, jo si parashikim.",
+    "fd_title": "Krahaso me një version tjetër të këtij skedari",
+    "fd_sub": "Ngarko eksportin e muajit të kaluar (ose të ardhshëm) me të njëjtat kolona për të parë çfarë ndryshoi.",
+    "fd_upload": "Ngarko versionin tjetër",
+    "fd_read_error": "Ai skedar nuk u lexua dot ({err}).",
+    "fd_order": "Skedari i ngarkuar është",
+    "fd_older": "Më i vjetër", "fd_newer": "Më i ri",
+    "fd_rows": "Rreshta (skedari më i ri)",
+    "fd_groups_changed": "Ndryshuan: {category}",
+    "fd_groups_help": "{new} të reja dhe {gone} që nuk janë më.",
+    "fd_spans": "Më i vjetri: {old} · më i riu: {new}",
+    "fd_cols_added": "Kolona të reja: {cols}", "fd_cols_removed": "Kolona të hequra: {cols}",
+    "fd_old": "Më i vjetri", "fd_new": "Më i riu", "fd_status": "Statusi",
+    "fd_st_new": "I ri", "fd_st_gone": "Mungon", "fd_st_changed": "Ndryshoi", "fd_st_same": "Njësoj",
+    "fd_err_missing_col": "Skedari tjetër nuk ka kolonën “{col}”, ndaj skedarët nuk krahasohen dot sipas saj.",
+    "fd_err_not_numeric": "“{col}” nuk është numër në njërin nga skedarët.",
+}
+STRINGS["en"].update(_EN_C5)
+STRINGS["sq"].update(_SQ_C5)
