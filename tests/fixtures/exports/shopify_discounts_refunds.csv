@@ -1,0 +1,6 @@
+Name,Email,Financial Status,Paid at,Fulfillment Status,Currency,Subtotal,Shipping,Taxes,Total,Discount Code,Discount Amount,Refunded Amount,Created at,Lineitem quantity,Lineitem name,Lineitem price,Lineitem sku,Billing Country,Lineitem discount,Id
+#2001,dan@example.com,paid,2026-05-04 10:00:00 +0200,fulfilled,EUR,80.00,10.00,8.00,98.00,SAVE20,20.00,0.00,2026-05-04 09:59:00 +0200,2,Linen Shirt,30.00,SHIRT-1,FR,0.00,7001
+#2001,,,,,,,,,,,,,2026-05-04 09:59:00 +0200,1,Wool Scarf,40.00,SCARF-1,,0.00,
+#2002,eve@example.com,partially_refunded,2026-05-06 15:00:00 +0200,fulfilled,EUR,50.00,0.00,0.00,50.00,,0.00,15.00,2026-05-06 14:58:00 +0200,1,Canvas Bag,50.00,BAG-1,DE,0.00,7002
+#2003,fay@example.com,refunded,2026-05-07 11:00:00 +0200,,EUR,30.00,0.00,0.00,30.00,,0.00,30.00,2026-05-07 10:58:00 +0200,1,Linen Shirt,30.00,SHIRT-1,DE,0.00,7003
+#2004,dan@example.com,paid,2026-05-20 09:00:00 +0200,fulfilled,EUR,40.00,5.00,0.00,45.00,,0.00,0.00,2026-05-20 08:59:00 +0200,1,Wool Scarf,40.00,SCARF-1,FR,0.00,7004

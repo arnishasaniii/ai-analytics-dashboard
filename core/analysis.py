@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from core.anomalies import MIN_POINTS, detect_anomalies
+from core.commerce import has_orders, order_series, order_table, returning_flags
 from core.insights import (Labels, anomaly_insights, category_growth_table, category_totals, fmt_num,
                            generate_insights)
 from core.operations import looks_like_stock
@@ -174,6 +175,10 @@ def build_kpis(df, cfg: ColumnConfig, granularity: str, ps_metric: PeriodSeries 
         delta, spark = _delta(ps_metric)
         kpis.append(KPI("metric", f"{'Total' if cfg.agg == 'sum' else 'Average'} {lb.metric.lower()}",
                         value, fmt_num(value), delta, spark=spark))
+    if not subs and has_orders(df, cfg):
+        # a store export: count orders, not rows, and average per order, not per line
+        kpis += _order_kpis(df, cfg, granularity, has_time)
+        return _finish_kpis(kpis, granularity)
     if cfg.secondary_col and has_time and looks_like_stock(cfg.secondary_col):
         # stock is a snapshot: adding up weekly counts means nothing, the latest level does
         ps = _latest_per_period(df, cfg.date_col, cfg.secondary_col, granularity)
@@ -203,6 +208,35 @@ def build_kpis(df, cfg: ColumnConfig, granularity: str, ps_metric: PeriodSeries 
         delta, spark = _delta(ps)
         kpis.append(KPI("avg_per_record", f"Average {lb.metric.lower()} per record", avg, fmt_num(avg),
                         delta, spark=spark))
+    return _finish_kpis(kpis, granularity)
+
+
+def _order_kpis(df, cfg: ColumnConfig, granularity: str, has_time: bool) -> list:
+    orders = order_table(df, cfg)
+    n = len(orders)
+    if not n:
+        return []
+    series = order_series(df, cfg, granularity) if has_time else {}
+    out = []
+    delta, spark = _delta(series.get("orders"))
+    out.append(KPI("orders", "Orders", n, f"{n:,}", delta, spark=spark))
+    aov = float(orders["net"].sum()) / n
+    delta, spark = _delta(series.get("aov"))
+    out.append(KPI("aov", "Average order value", aov, fmt_num(aov), delta, spark=spark))
+    flags = returning_flags(orders)
+    if len(flags) and flags.index.nunique() >= 2:
+        rate = float(flags.mean() * 100)
+        delta, spark = _delta(series.get("returning"))
+        out.append(KPI("returning", "Orders from returning customers", rate, f"{rate:.0f}%", delta, spark=spark))
+    elif "units" in orders.columns:
+        units = float(orders["units"].sum())
+        ps = aggregate_periods(df, cfg.date_col, cfg.quantity_col, granularity) if has_time else None
+        delta, spark = _delta(ps)
+        out.append(KPI("units", "Units sold", units, fmt_num(units), delta, spark=spark))
+    return out
+
+
+def _finish_kpis(kpis: list, granularity: str) -> list:
     for k in kpis:
         k.granularity = "month" if k.key in ("mrr_now", "subs_active", "subs_churn") else granularity
         if k.spark and max(k.spark) == min(k.spark):

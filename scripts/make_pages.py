@@ -44,8 +44,11 @@ PAGES = [
             "in for you.",
         ],
         "gets": [
-            "<strong>Revenue per product line</strong>, worked out correctly from Shopify's one-row-per-item layout "
-            "(voided and refunded orders left out).",
+            "<strong>Orders, net sales and average order value</strong> counted per order, not per row, with a "
+            "breakdown from gross sales to net sales that is checked against your order totals.",
+            "<strong>Net sales per product</strong>: order discounts and partial refunds are shared out over each "
+            "order's products; voided and fully refunded orders are left out and listed.",
+            "<strong>Several currencies?</strong> They are never added together; you pick one at a time.",
             "<strong>Customers who have gone quiet</strong>: regular buyers who haven't ordered for longer than usual, "
             "as a list you can download.",
             "<strong>Discounts</strong>: discounted vs full-price orders, plus the extra sales a discount needs to break even.",

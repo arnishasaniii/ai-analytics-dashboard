@@ -72,12 +72,17 @@ def empty_state(title: str, body: str, icon: str = "upload_file") -> None:
             f'<h2>{html.escape(title)}</h2><p>{html.escape(body)}</p></div>')
 
 
+KPI_HELP = {"orders": "kpi_orders_help", "aov": "kpi_aov_help", "returning": "kpi_returning_help"}
+
+
 def kpi_card(kpi, labels=None, agg: str = "sum") -> None:
     flat = kpi.delta_pct is not None and abs(kpi.delta_pct) < 0.05
+    compare = ((t("vs_same_weekday") if kpi.granularity == "day" else t("vs_previous", period=t(f"gran_{kpi.granularity}")))
+               if kpi.delta_pct is not None else None)
+    help_text = " ".join(x for x in (t(KPI_HELP[kpi.key]) if kpi.key in KPI_HELP else None, compare) if x) or None
     st.metric(
         kpi_label(kpi, labels, agg) if labels is not None else kpi.label, kpi.display,
-        help=(t("vs_same_weekday") if kpi.granularity == "day" else t("vs_previous", period=t(f"gran_{kpi.granularity}")))
-        if kpi.delta_pct is not None else None,
+        help=help_text,
         delta=f"{kpi.delta_pct:+.1f}%" if kpi.delta_pct is not None else None,
         delta_color="off" if flat else ("normal" if kpi.higher_is_better else "inverse"),
         delta_arrow="off" if flat else "auto",

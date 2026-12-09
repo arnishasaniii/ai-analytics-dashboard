@@ -1314,3 +1314,37 @@ STRINGS["en"].update({
     "profit_rev_share": "Revenue share", "profit_profit_share": "Profit share",
 })
 STRINGS["sq"].update(_SQ_C8)
+
+# ---------------------------------------------------------------- orders, reconciliation, currency (phase 1)
+STRINGS["en"].update({
+    "rc_title": "How these numbers add up",
+    "rc_sub": "{rows} grouped into {orders}. Net sales = gross sales − discounts − refunds; "
+              "shipping and taxes are shown separately, as in Shopify and WooCommerce reports.",
+    "rc_sub_rows": "{rows}. Each figure below is added up from the rows shown in the Data tab.",
+    "rc_gross": "Gross sales", "rc_discounts": "Discounts", "rc_refunds": "Refunds",
+    "rc_net": "Net sales", "rc_shipping": "Shipping", "rc_taxes": "Taxes", "rc_collected": "Total collected",
+    "rc_fees": "Processing fees", "rc_fees_info": "Processing fees (not taken off above)",
+    "rc_after_fees": "After fees",
+    "rc_n_orders": "{n} orders", "rc_n_rows": "{n} rows", "rc_n_orders_one": "1 order", "rc_n_rows_one": "1 row",
+    "rc_left_out": "Left out of every figure: {items}.",
+    "rc_match": "Checked: this matches the order totals in your export ({total}).",
+    "rc_diff": "This differs from the order totals in your export ({total}) by {diff} ({pct}%). Common causes: "
+               "discounts on shipping, edited orders, or gift cards. Compare a few orders in your store admin.",
+    "rc_partial": "A product or segment filter is on, so shipping, taxes and the check against your store's "
+                  "totals are hidden: they belong to whole orders.",
+    "rc_rates": "Discounts are {d}% of gross sales and refunds {r}%.",
+    "rc_refund_timing": "Refunds count in the period of the original order, not the day they were paid back, "
+                        "and are spread over the order's products in proportion to their value.",
+    "ex_voided": "voided orders", "ex_refunded_in_full": "orders refunded in full", "ex_cancelled": "cancelled orders",
+    "ex_failed_payment": "failed payments", "ex_not_captured": "payments not captured",
+    "ex_not_a_sale": "withdrawals, transfers and conversions", "ex_outgoing_or_zero": "outgoing or zero payments",
+    "ex_not_completed": "pending or incomplete payments",
+    "cur_label": "Currency",
+    "cur_help": "Amounts in different currencies are never added together. Pick the currency to analyse.",
+    "cur_banner": "This file has amounts in {n} currencies ({codes}). They are never added together: every figure "
+                  "here is in **{code}** only. Pick another currency in the sidebar.",
+    "kpi_orders_help": "Distinct order IDs, not rows: an order with three products counts once.",
+    "kpi_aov_help": "Net sales divided by the number of orders.",
+    "kpi_returning_help": "Share of orders from customers who had already ordered earlier in this data. Customers "
+                          "whose first order is before the data starts count as new.",
+})

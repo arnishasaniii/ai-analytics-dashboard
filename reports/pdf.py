@@ -51,6 +51,8 @@ class ReportData:
     labels: dict = field(default_factory=dict)            # translated section titles
     notes: list = field(default_factory=list)            # (ISO date, text): the user's dated notes
     goal: str | None = None                              # e.g. "Month goal 100k: 62% done, on pace"
+    reconciliation: list = field(default_factory=list)   # (label, amount text, kind): how the numbers add up
+    reconciliation_note: str = ""                        # left-out rows, difference vs store totals
 
 
 def note_lines(notes: list) -> str:
@@ -69,6 +71,7 @@ DEFAULT_LABELS = {
     "no_filters": "None (all data)", "generated": "Generated", "page": "Page", "of": "of",
     "trend": "{metric} over time", "top": "Top {category}", "forecast": "Forecast",
     "incomplete": "Incomplete period", "notes": "Notes", "goal": "Goal",
+    "reconciliation": "How the numbers add up",
 }
 
 
@@ -265,6 +268,31 @@ class _Report:
                 pdf.cell(w - 8, 4, f"{arrow}{delta:+.1f}%")
         pdf.set_y(y + h + 6)
 
+    def reconciliation(self):
+        d = self.d
+        if not d.reconciliation:
+            return
+        pdf = self.pdf
+        if pdf.get_y() + 12 + 6 * len(d.reconciliation) > pdf.h - 20:
+            pdf.add_page()
+        self.heading(self.lb["reconciliation"])
+        label_w, amount_w = 70, 35
+        for label, amount, kind in d.reconciliation:
+            strong = kind in ("result", "total")
+            if strong:
+                pdf.set_draw_color(*BORDER)
+                pdf.line(pdf.l_margin, pdf.get_y(), pdf.l_margin + label_w + amount_w, pdf.get_y())
+            pdf.set_font("DejaVu", "B" if strong else "", 9)
+            pdf.set_text_color(*(INK if strong else INK_2))
+            pdf.cell(label_w, 6, label)
+            pdf.cell(amount_w, 6, amount, align="R", new_x="LMARGIN", new_y="NEXT")
+        if d.reconciliation_note:
+            pdf.ln(1)
+            pdf.set_font("DejaVu", "", 8)
+            pdf.set_text_color(*INK_2)
+            pdf.multi_cell(self.width, 4.2, d.reconciliation_note, new_x="LMARGIN", new_y="NEXT")
+        pdf.ln(4)
+
     def insight_cards(self):
         if not self.d.insights:
             return
@@ -339,6 +367,7 @@ class _Report:
         d, lb = self.d, self.lb
         self.cover()
         self.kpi_grid()
+        self.reconciliation()
         self.insight_cards()
         if d.trend is not None and len(d.trend) > 1:
             self.chart(lb["trend"].format(metric=d.trend_label), render_trend_png, d.trend,

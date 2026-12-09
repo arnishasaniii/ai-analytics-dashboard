@@ -25,7 +25,7 @@ st.set_page_config(page_title=f"{theme.APP_NAME} · free data analysis", page_ic
                    layout="wide", initial_sidebar_state="auto")
 
 from ai import groq_client  # noqa: E402
-from core import alerts, profiles, saved, share  # noqa: E402
+from core import alerts, commerce, profiles, saved, share  # noqa: E402
 from core.monitoring import init_monitoring  # noqa: E402
 from core.operations import looks_like_stock  # noqa: E402
 from core.saas import detect_subscription_columns  # noqa: E402
@@ -40,7 +40,7 @@ from core.insights import fmt_num  # noqa: E402
 from core.loading import (ALL_SHEETS, SAMPLES, LoadError, fetch_google_sheet, is_excel, list_sheets, read_sample,  # noqa: E402
                           read_table)
 from core.metrics import AGGREGATIONS, GRANULARITIES, auto_granularity  # noqa: E402
-from core.templates import match_template, prepare_export  # noqa: E402
+from core.templates import match_template, prepare_export_report  # noqa: E402
 from core.transform import TransformError, apply_ops, rename_map  # noqa: E402
 from core.analytics import GoatCounter  # noqa: E402
 from core.health import check as health_check  # noqa: E402
@@ -50,6 +50,7 @@ from reports.excel import build_excel, safe_csv_bytes  # noqa: E402
 from reports.pdf import ReportData, build_report  # noqa: E402
 from reports.slides import build_deck  # noqa: E402
 from ui import charts, commands, recent, views, views_biz, views_plus  # noqa: E402
+from ui import reconcile as reconcile_ui  # noqa: E402
 from core.business import goal_status, holiday_outlook, holidays_between  # noqa: E402
 from ui import components as ui  # noqa: E402
 from ui.i18n import (alert_message, alert_rule_text, brief_sentences, fmt_date, insight_text,  # noqa: E402
@@ -97,7 +98,8 @@ def current_visitor() -> str:
 def load_and_clean(file_bytes: bytes, file_name: str, fmcg_mode: bool, sheet: str | None):
     raw = read_table(file_bytes, file_name, sheet=sheet)
     df, report = clean_data(raw, fmcg_mode=fmcg_mode)
-    return prepare_export(df), report
+    df, prep = prepare_export_report(df)
+    return df, report, prep
 
 
 @st.cache_data(show_spinner=False, max_entries=16, ttl="30m")
@@ -389,7 +391,8 @@ with st.sidebar:
 
 try:
     with st.spinner(t("reading")):
-        df_full, cleaning_report = load_and_clean(source["bytes"], source["name"], fmcg_mode, source.get("sheet"))
+        df_full, cleaning_report, prep_report = load_and_clean(source["bytes"], source["name"], fmcg_mode,
+                                                               source.get("sheet"))
 except Exception as e:
     state["load_error"] = load_error_message(e)
     start_over()
@@ -666,6 +669,23 @@ if not config_is_current():
     confirm_columns()
     st.stop()
 cfg = ColumnConfig(**state["cfg"])
+
+# Amounts in different currencies must never be added together: analyse one currency at a time.
+currency_col = commerce.currency_column(df_full, prep_report.template)
+currency_codes = commerce.currencies(df_full, currency_col) if cfg.metric_col else []
+currency = currency_codes[0] if len(currency_codes) == 1 else None
+if len(currency_codes) > 1:
+    with st.sidebar:
+        currency = st.selectbox(t("cur_label"), currency_codes, key="currency_pick", help=t("cur_help"))
+    df_full = commerce.only_currency(df_full, currency_col, currency)
+
+
+def store_template() -> str | None:
+    """The export layout, when the dashboard still uses that layout's own amount (so its definitions hold)."""
+    found = match_template(df_full.columns)
+    if found and found[0].config.get("metric_col") == cfg.metric_col:
+        return found[0].key
+    return None
 
 
 # --------------------------------------------------------------------------- sidebar: filters + AI
@@ -980,7 +1000,41 @@ def report_data() -> ReportData:
                 "incomplete": t("ch_incomplete"), "notes": t("notes_section"), "goal": t("goal_section")},
         notes=[(n["date"], n["text"]) for n in state.get("notes") or []],
         goal=goal_line(),
+        **reconciliation_for_reports(),
     )
+
+
+def reconciliation_for_reports() -> dict:
+    rec, whole = current_reconciliation()
+    if rec is None or (len(rec.lines) == 1 and not rec.excluded):
+        return {}
+    return {"reconciliation": reconcile_ui.rows(rec, labels.metric),
+            "reconciliation_note": " ".join(reconcile_ui.notes(rec, whole))}
+
+
+def current_reconciliation():
+    whole = not (cat_filter or seg_filter)
+    excluded = [e for e in prep_report.excluded if e.currency in (None, currency)]
+    rec = commerce.reconcile(df, cfg, store_template(), excluded, whole_orders=whole)
+    if rec is not None and rec.currency is None:
+        rec.currency = currency
+    return rec, whole
+
+
+def reconciliation_panel() -> None:
+    rec, whole = current_reconciliation()
+    if rec is None:
+        return
+    with st.expander(t("rc_title"), icon=":material/receipt_long:"):
+        rows_text = reconcile_ui.count(rec.rows, "rows")
+        st.caption(t("rc_sub", rows=rows_text, orders=reconcile_ui.count(rec.orders, "orders")) if rec.orders
+                   else t("rc_sub_rows", rows=rows_text))
+        table = pd.DataFrame(reconcile_ui.rows(rec, labels.metric), columns=["item", "amount", "kind"])
+        st.dataframe(table[["item", "amount"]], hide_index=True, width="stretch",
+                     column_config={"item": st.column_config.TextColumn(""),
+                                    "amount": st.column_config.TextColumn(t("xl_value"))})
+        for line in reconcile_ui.notes(rec, whole):
+            st.caption(line)
 
 
 def goal_line() -> str | None:
@@ -1017,6 +1071,10 @@ def build_xlsx() -> bytes:
         t("dq_aliases"): ", ".join(f"{o} → {n}" for o, n in r.alias_renames.items()) or none,
         **{t("dq_missing_col", col=c): n for c, n in r.missing_by_column.items()},
     }
+    rec_part = reconciliation_for_reports()
+    if rec_part:
+        quality.update({label: amount for label, amount, _ in rec_part["reconciliation"]})
+        quality[t("rc_title")] = rec_part["reconciliation_note"] or none
     usage_tracker().event("export_xlsx", current_visitor())
     return build_excel(
         app_name=theme.APP_NAME, title=t("report_title"), source_label=source_name, date_span=span_text,
@@ -1223,9 +1281,13 @@ if tabs["overview"].open:
                 st.warning(alert_message(rule, actual, labels.metric,
                                          period_label(analysis.comparison.current_start, granularity)),
                            icon=":material/notifications_active:")
+        if len(currency_codes) > 1:
+            st.info(t("cur_banner", n=len(currency_codes), codes=", ".join(currency_codes), code=currency),
+                    icon=":material/currency_exchange:")
         ui.kpi_row(analysis.kpis, labels, cfg.agg)
         if (cap := comparison_caption()):
             st.caption(cap)
+        reconciliation_panel()
         views_plus.drivers_block(df, cfg, labels, analysis.comparison, granularity)
         ui.brief_card(brief_sentences(analysis, labels, granularity, cfg.agg), share={
             "title": f"{source_name}: summary", "span": span_text,
