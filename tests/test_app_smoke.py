@@ -13,7 +13,6 @@ def isolated_profiles(tmp_path, monkeypatch):
 
 def _app():
     at = AppTest.from_file("app.py", default_timeout=60)
-    at.secrets["APP_PASSWORD"] = ""
     at.secrets["GROQ_API_KEY"] = ""
     return at
 

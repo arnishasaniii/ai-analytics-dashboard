@@ -25,7 +25,7 @@ st.set_page_config(page_title=f"{theme.APP_NAME} · free data analysis", page_ic
                    layout="wide", initial_sidebar_state="auto")
 
 from ai import groq_client  # noqa: E402
-from core import alerts, auth, profiles, saved, share  # noqa: E402
+from core import alerts, profiles, saved, share  # noqa: E402
 from core.monitoring import init_monitoring  # noqa: E402
 from core.operations import looks_like_stock  # noqa: E402
 from core.saas import detect_subscription_columns  # noqa: E402
@@ -164,32 +164,6 @@ def share_owner(token: str) -> str | None:
 def load_shared(gist_id: str) -> dict:
     token = get_secret("GIST_TOKEN")
     return share.load_snapshot(gist_id, token, share_owner(token) if token else None)
-
-
-# --------------------------------------------------------------------------- auth (optional, for private use)
-
-def check_password() -> bool:
-    expected = get_secret("APP_PASSWORD")
-    if not expected or state.get("auth_ok"):
-        return True
-
-    def submit():
-        state["auth_last"] = auth.register_attempt(state, state.pop("password", ""), expected)
-
-    ui.brand_header()
-    locked_for = auth.seconds_remaining(state)
-    with st.container(border=True, width=420):
-        st.markdown(f"**{t('sign_in')}**")
-        st.text_input(t("password"), type="password", on_change=submit, key="password", disabled=locked_for > 0)
-        if locked_for > 0:
-            st.error(t("too_many", s=locked_for))
-        elif state.get("auth_last") == "wrong":
-            st.error(t("wrong_password"))
-    return False
-
-
-if not check_password():
-    st.stop()
 
 
 def start_over():

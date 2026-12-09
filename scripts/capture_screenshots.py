@@ -1,7 +1,7 @@
 """
 Refresh the README/website screenshots and demo GIF from a running local app.
 
-    streamlit run app.py --server.port 8765          # in one terminal (no APP_PASSWORD set)
+    streamlit run app.py --server.port 8765          # in one terminal
     python scripts/capture_screenshots.py shots      # uses the installed Microsoft Edge
 Then copy the images you want into docs/img/.
 """

@@ -85,7 +85,6 @@ def test_command_bar_switches_tab(tmp_path, monkeypatch):
     from core import profiles
     monkeypatch.setattr(profiles, "PROFILE_DIR", tmp_path)
     at = AppTest.from_file("app.py", default_timeout=60)
-    at.secrets["APP_PASSWORD"] = ""
     at.secrets["GROQ_API_KEY"] = ""
     at.run()
     next(b for b in at.button if b.key == "sample_ecommerce").click().run()

@@ -121,8 +121,8 @@ python scripts/make_sample_data.py
 1. Push this repository to GitHub.
 2. On share.streamlit.io choose **New app**, pick the repo, set **Main file path** to
    `app.py` and, under **Advanced settings**, Python **3.12**.
-3. Paste your secrets into **Secrets** (see `.streamlit/secrets.example.toml`). For the
-   public app, **do not** set `APP_PASSWORD`.
+3. Paste your secrets into **Secrets** (see `.streamlit/secrets.example.toml`). The app is
+   open to everyone: there is no sign-in.
 4. Deploy. Later pushes to `main` redeploy automatically.
 
 Website: in the GitHub repository go to **Settings → Pages**, choose *Deploy from a branch*, branch

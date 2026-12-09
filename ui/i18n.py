@@ -20,10 +20,6 @@ STRINGS: dict[str, dict[str, str]] = {
         "tagline": "Drop in a spreadsheet. Get the analyst's read.",
         "step_upload": "Upload", "step_confirm": "Confirm columns", "step_dashboard": "Dashboard",
         "language": "Language",
-        # auth
-        "sign_in": "Sign in", "password": "Password",
-        "too_many": "Too many incorrect attempts. Try again in {s} seconds.",
-        "wrong_password": "Incorrect password.",
         # landing
         "upload_title": "Upload a file",
         "upload_sub": "CSV or Excel. Your data is processed in this session only.",
@@ -189,9 +185,6 @@ STRINGS: dict[str, dict[str, str]] = {
         "tagline": "Ngarko një tabelë. Merr leximin e analistit.",
         "step_upload": "Ngarko", "step_confirm": "Konfirmo kolonat", "step_dashboard": "Paneli",
         "language": "Gjuha",
-        "sign_in": "Hyr", "password": "Fjalëkalimi",
-        "too_many": "Shumë përpjekje të gabuara. Provo përsëri pas {s} sekondash.",
-        "wrong_password": "Fjalëkalim i pasaktë.",
         "upload_title": "Ngarko një skedar",
         "upload_sub": "CSV ose Excel. Të dhënat përpunohen vetëm në këtë sesion.",
         "upload_label": "Ngarko një skedar CSV ose Excel",
