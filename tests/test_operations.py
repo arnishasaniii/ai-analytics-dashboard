@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
@@ -84,7 +85,7 @@ def test_command_bar_switches_tab(tmp_path, monkeypatch):
     from streamlit.testing.v1 import AppTest
     from core import profiles
     monkeypatch.setattr(profiles, "PROFILE_DIR", tmp_path)
-    at = AppTest.from_file("app.py", default_timeout=60)
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=60)
     at.secrets["GROQ_API_KEY"] = ""
     at.run()
     next(b for b in at.button if b.key == "sample_ecommerce").click().run()

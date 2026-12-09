@@ -1,5 +1,6 @@
 """End-to-end smoke test: landing -> sample -> confirm -> dashboard, no exceptions."""
 
+from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
@@ -12,7 +13,7 @@ def isolated_profiles(tmp_path, monkeypatch):
 
 
 def _app():
-    at = AppTest.from_file("app.py", default_timeout=60)
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=60)
     at.secrets["GROQ_API_KEY"] = ""
     return at
 

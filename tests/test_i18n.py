@@ -1,3 +1,4 @@
+from pathlib import Path
 import re
 import string
 
@@ -43,7 +44,7 @@ def isolated_profiles(tmp_path, monkeypatch):
 
 
 def test_app_is_english_only():
-    at = AppTest.from_file("app.py", default_timeout=60)
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=60)
     at.secrets["GROQ_API_KEY"] = ""
     at.query_params["lang"] = "sq"                              # old Albanian links open in English
     at.run()
