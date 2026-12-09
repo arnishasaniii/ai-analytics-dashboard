@@ -35,7 +35,7 @@ from core.analysis import (ColumnConfig, Filters, apply_filters, label_for, rati
 from core.cleaning import MISSING_TEXT, clean_data  # noqa: E402
 from core.detection import (existing_date_columns, find_first_match, guess_category_columns,  # noqa: E402
                             guess_entity_column, guess_quantity_column, looks_like_fmcg)
-from core.forecast import backtest_mae, holt_winters_forecast, linear_forecast  # noqa: E402
+from core.forecast import choose_forecast  # noqa: E402
 from core.insights import fmt_num  # noqa: E402
 from core.loading import (ALL_SHEETS, SAMPLES, LoadError, fetch_google_sheet, is_excel, list_sheets, read_sample,  # noqa: E402
                           read_table)
@@ -46,7 +46,7 @@ from core.analytics import GoatCounter  # noqa: E402
 from core.health import check as health_check  # noqa: E402
 from core.insights import by_importance  # noqa: E402
 from core.usage import UsageTracker, visitor_id  # noqa: E402
-from reports.excel import build_excel  # noqa: E402
+from reports.excel import build_excel, safe_csv_bytes  # noqa: E402
 from reports.pdf import ReportData, build_report  # noqa: E402
 from reports.slides import build_deck  # noqa: E402
 from ui import charts, commands, recent, views, views_biz, views_plus  # noqa: E402
@@ -914,20 +914,31 @@ tabs = dict(zip([k for k, _ in tab_names], st.tabs([v for _, v in tab_names], ke
 
 
 @st.cache_data(show_spinner=False, max_entries=16, ttl="30m")
-def forecasts(history: pd.Series, gran: str):
-    lin = linear_forecast(history, periods_ahead=4)
-    try:
-        hw = holt_winters_forecast(history, gran, periods_ahead=4)
-        scores = backtest_mae(history, gran)
-    except Exception:          # statsmodels can fail to converge on odd series
-        hw, scores = None, {}
-    return lin, hw, scores
+@st.cache_data(show_spinner=False, max_entries=20)
+def forecast_choice(history: pd.Series, gran: str):
+    return choose_forecast(history, gran, periods_ahead=4)
 
 
-def best_forecast(lin, hw, scores):
-    if hw is not None and scores.get(hw.method, float("inf")) < scores.get(lin.method if lin else "", float("inf")):
-        return hw
-    return lin
+def forecast_notes(choice, fc) -> list:
+    """Plain sentences on how the forecast was chosen and how far to trust it."""
+    gran = gran_name(granularity)
+    name = lambda f: t("m_" + f.method)                       # noqa: E731
+    bench = choice.options.get(choice.benchmark) if choice.benchmark else None
+    notes = []
+    if choice.status == "ok":
+        notes.append(t("fc_tested_ok", method=name(choice.chosen), n=choice.tested_periods, gran=gran,
+                       err=fmt_num(choice.error), gain=f"{(choice.gain_vs_benchmark or 0) * 100:.0f}",
+                       bench=name(bench) if bench else ""))
+    elif choice.status == "no_better":
+        notes.append(t("fc_no_better", bench=name(choice.chosen), n=choice.tested_periods, gran=gran))
+    else:
+        notes.append(t("fc_short", gran=gran))
+    if fc is not choice.chosen:
+        err = choice.scores.get(fc.key)
+        notes.append(t("fc_picked_err", err=fmt_num(err)) if err is not None else t("fc_picked_untested"))
+    notes.append({"holt": t("band_hw"), "linear": t("band_lin")}.get(fc.key, t("band_none")))
+    notes.append(t("fc_disclaimer"))
+    return notes
 
 
 def comparison_caption() -> str | None:
@@ -949,7 +960,8 @@ def localized_insights() -> list:
 
 def report_data() -> ReportData:
     ps = analysis.period_series
-    fc = best_forecast(*forecasts(ps.complete, granularity)) if ps is not None else None
+    choice = forecast_choice(ps.complete, granularity) if ps is not None else None
+    fc = choice.chosen if choice is not None and choice.reliable else None   # reports only show tested forecasts
     return ReportData(
         title=t("report_title"), app_name=theme.APP_NAME, source_label=source_name, date_span=span_text,
         filters=[text for text, _, _ in chips],
@@ -1124,7 +1136,7 @@ def export_buttons(key: str):
         st.download_button(t("export_pptx"), data=build_slides, on_click="ignore", file_name=f"report_{stamp}.pptx",
                            mime="application/vnd.openxmlformats-officedocument.presentationml.presentation",
                            icon=":material/slideshow:", key=f"pptx_{key}")
-        st.download_button(t("export_csv"), data=lambda: df.to_csv(index=False).encode("utf-8"),
+        st.download_button(t("export_csv"), data=lambda: safe_csv_bytes(df),
                            on_click="ignore", file_name=f"cleaned_data_{stamp}.csv", mime="text/csv",
                            icon=":material/download:", key=f"csv_{key}")
         if key == "overview":
@@ -1442,29 +1454,21 @@ if "trends" in tabs and tabs["trends"].open:
                                       mark_lines=note_dates))
             with st.container(border=True):
                 ui.section_header(t("fc_title"), t("fc_sub"))
-                lin, hw, scores = forecasts(ps.complete, granularity)
-                if lin is None:
+                choice = forecast_choice(ps.complete, granularity)
+                if choice.chosen is None:
                     st.caption(t("fc_need", gran=gran_name(granularity)))
                 else:
-                    options = {lin.method: lin}
-                    if hw is not None:
-                        options[hw.method] = hw
-                    default = best_forecast(lin, hw, scores).method
-                    picked = st.segmented_control(t("model"), list(options), default=default, key="fc_model",
-                                                  required=True, format_func=lambda m: t("m_" + m),
-                                                  label_visibility="collapsed") or default
-                    fc = options.get(picked, options[default])
+                    options = choice.options
+                    order = [choice.chosen.key] + [k for k in ("holt", "linear", "seasonal_naive", "naive")
+                                                   if k in options and k != choice.chosen.key]
+                    picked = st.segmented_control(t("model"), order, default=order[0], key="fc_model_v2",
+                                                  required=True, format_func=lambda k: t("m_" + options[k].method),
+                                                  label_visibility="collapsed") or order[0]
+                    fc = options.get(picked, choice.chosen)
+                    if not choice.reliable:
+                        st.warning(t("fc_not_reliable"), icon=":material/info:")
                     ui.chart(charts.trend(ps.complete, labels.metric, forecast=fc))
-                    notes = [t("fc_direction", d=t(f"dir_{fc.direction}")),
-                             t("band_hw") if fc.method.startswith("Holt") else t("band_lin")]
-                    if len(scores) == 2:
-                        ranked = sorted(scores.items(), key=lambda kv: kv[1])
-                        notes.append(t("backtest", best=t("m_" + ranked[0][0]), a=fmt_num(ranked[0][1]),
-                                       b=fmt_num(ranked[1][1])))
-                    elif hw is None:
-                        notes.append(t("hw_needs"))
-                    notes.append(t("fc_disclaimer"))
-                    st.caption(" ".join(notes))
+                    st.caption(" ".join(forecast_notes(choice, fc)))
                     if hol_country:
                         coming = holiday_outlook(ps.complete, fc.values.index, hol_country, GRANULARITIES[granularity])
                         if coming:

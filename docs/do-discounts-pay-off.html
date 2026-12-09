@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="goatcounter" content="">
 <title>Are your discounts actually paying off? · TesseraAnalysis</title>
-<meta name="description" content="Check whether discounted sales sell enough extra units to make up for the lower price, by product. Upload your orders, free, no sign-up.">
+<meta name="description" content="Compare discounted and full-price orders, and work out how many extra sales a discount needs to break even. Upload your orders, free, no sign-up.">
 <link rel="canonical" href="https://arnishasaniii.github.io/ai-analytics-dashboard/do-discounts-pay-off.html">
 <meta property="og:title" content="Are your discounts actually paying off?">
 <meta property="og:image" content="https://arnishasaniii.github.io/ai-analytics-dashboard/img/overview_light.png">
@@ -75,13 +75,13 @@ a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   <section class="hero" style="padding:40px 44px">
     <span class="pill">Discounts</span>
     <h1>Are your discounts actually paying off?</h1>
-    <p>A discount only pays for itself if it brings enough extra sales. Upload your orders and see whether yours do, product by product.</p>
+    <p>A discount only pays for itself if it brings enough extra sales. Upload your orders to compare discounted and full-price orders, then use the break-even calculator to see how much extra volume your discount would need.</p>
     <a class="cta" href="https://analyze-52zvneu2jgjkyefn6budkm.streamlit.app/">Upload your file</a><a class="cta alt" href="https://analyze-52zvneu2jgjkyefn6budkm.streamlit.app/?sample=ecommerce">See an example first</a>
   </section>
   <main>
     <div class="cols">
       <section class="box"><h2>How to do it</h2><ol><li>Export orders that include a discount column (Shopify, Etsy and WooCommerce exports have one; any column named like "Discount" or "Promo" works).</li><li>Upload the file to TesseraAnalysis.</li><li>The finding appears on the overview, with details in the breakdowns.</li></ol></section>
-      <section class="box"><h2>What you get</h2><ul><li>Units per sale and revenue per sale, <strong>with and without a discount</strong>.</li><li>A plain answer, for example: "discounts are not bringing enough extra volume to pay for themselves".</li><li>The share of sales made at a discount for each product or group.</li><li>With a cost column: <strong>profit and margin by product</strong>, so you see the real effect.</li></ul></section>
+      <section class="box"><h2>What you get</h2><ul><li>Order value and units per order, <strong>with and without a discount</strong>, counted per order so order-level discount columns don't skew the result.</li><li>An honest reading: the two groups are different orders, so the comparison shows a difference, not what the discount caused.</li><li>A <strong>break-even calculator</strong> (What if tab): how many extra sales a given discount needs.</li><li>The share of sales made at a discount for each product or group.</li><li>With a cost column: <strong>profit and margin by product</strong>, so you see the real effect.</li></ul></section>
     </div>
     <img class="shot" src="img/overview_light.webp" width="1440" height="900" loading="lazy"
          alt="The TesseraAnalysis overview: key figures, a written summary and findings">

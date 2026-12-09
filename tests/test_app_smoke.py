@@ -110,7 +110,7 @@ def test_business_blocks_render():
     assert "Goal for" in html
     tabs = {t.label.split(": ", 1)[-1]: t.label for t in at.tabs}
     expected = {"Customers": "Gone quiet", "Trends & forecast": "Seasonal pattern", "Product": "Best margin",
-                "What if": "Sales with a discount"}
+                "What if": "Orders with a discount"}
     for tab, text in expected.items():
         at.session_state["main_tabs_en"] = tabs[tab]
         at.run()

@@ -136,12 +136,33 @@ def find_discount_column(numeric_cols: list, exclude=()) -> str | None:
 
 
 def discount_effect(df: pd.DataFrame, discount_col: str, metric_col: str, quantity_col: str | None,
-                    group_col: str | None) -> dict | None:
+                    group_col: str | None, order_col: str | None = None) -> dict | None:
+    """
+    Describe discounted vs full-price sales. This is a comparison of *different* sales, not an
+    experiment: it can't show what a discount caused, only how the two groups differ.
+
+    With an order ID the unit is the order (an order counts as discounted if any of its lines has a
+    discount), which avoids the bias of order-level discount columns that are filled on one line only.
+    """
     d = df.dropna(subset=[discount_col, metric_col])
+    qty = quantity_col if quantity_col and quantity_col in d.columns else None
+    unit = "row"
+    if order_col and order_col in d.columns and d[order_col].notna().any():
+        d = d.dropna(subset=[order_col])
+        agg = {metric_col: "sum", discount_col: "max"}
+        if qty:
+            agg[qty] = "sum"
+        if d[order_col].nunique() < len(d):
+            unit = "order"
+            first_group = d.groupby(order_col)[group_col].first() if group_col and group_col in d.columns else None
+            d = d.groupby(order_col).agg(agg)
+            if first_group is not None:
+                d[group_col] = first_group
+        else:
+            unit = "order"
     on, off = d[d[discount_col] > 0], d[d[discount_col] <= 0]
     if len(on) < 20 or len(off) < 20:
         return None
-    qty = quantity_col if quantity_col and quantity_col in d.columns else None
     rows = {}
     for name, part in (("with", on), ("without", off)):
         rows[name] = {"rows": len(part), "share": len(part) / len(d) * 100,
@@ -154,26 +175,31 @@ def discount_effect(df: pd.DataFrame, discount_col: str, metric_col: str, quanti
     if group_col and group_col in d.columns:
         share = (on.groupby(group_col)[metric_col].sum() / d.groupby(group_col)[metric_col].sum() * 100).fillna(0)
         by_group = share.sort_values(ascending=False).rename("discounted_share")
-    return {"summary": summary, "by_group": by_group}
+    return {"summary": summary, "by_group": by_group, "unit": unit, "n": len(d)}
 
 
 def discount_insights(eff: dict | None, metric_label: str) -> list:
+    """An association, worded as one: never 'pays for itself', never 'caused'."""
     if not eff:
         return []
     s = eff["summary"]
     w, wo = s.loc["with"], s.loc["without"]
-    if np.isnan(w["qty_per_row"]) or not wo["qty_per_row"]:
+    if not wo["value_per_row"]:
         return []
-    qty_lift = (w["qty_per_row"] / wo["qty_per_row"] - 1) * 100
-    value_lift = (w["value_per_row"] / wo["value_per_row"] - 1) * 100 if wo["value_per_row"] else 0
-    kind = OPPORTUNITY if value_lift > 0 else RISK
-    verdict = ("so discounts pay for themselves" if value_lift > 0
-               else "so discounts are not bringing enough extra volume to pay for themselves")
-    units = ("about the same number of units per sale" if abs(qty_lift) < 3
-             else f"**{_pct(qty_lift, True)}** units per sale")
-    return [Insight(kind, "discount_effect", _pct(value_lift, True),
-                    f"Discounted sales ({_pct(w['share'])} of rows) have {units} and **{_pct(value_lift, True)}** "
-                    f"{metric_label.lower()} per sale, {verdict}.")]
+    unit = "orders" if eff.get("unit") == "order" else "sales"
+    value_diff = (w["value_per_row"] / wo["value_per_row"] - 1) * 100
+    higher = "higher" if value_diff >= 0 else "lower"
+    text = (f"Discounted {unit} ({_pct(w['share'])} of {unit}) had an average {metric_label.lower()} of "
+            f"{fmt_num(w['value_per_row'])}, {_pct(abs(value_diff))} {higher} than full-price {unit} "
+            f"({fmt_num(wo['value_per_row'])})")
+    if not np.isnan(w["qty_per_row"]) and wo["qty_per_row"]:
+        text += f", with {w['qty_per_row']:.2f} vs {wo['qty_per_row']:.2f} units each"
+    text += (". This compares different " + unit + ", so it does not show what the discount itself changed: "
+             "for that, compare the same products before and during a discount.")
+    return [Insight(INFO, "discount_effect", _pct(value_diff, True), text,
+                    data=s[["rows", "share", "value_per_row", "qty_per_row"]].rename(index={
+                        "with": "With a discount", "without": "Full price"}),
+                    params={"unit": unit, "n": int(eff.get("n", 0))})]
 
 
 # ------------------------------------------------------------------ seasonality and holidays

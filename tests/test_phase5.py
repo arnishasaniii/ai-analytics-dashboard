@@ -6,7 +6,7 @@ import pytest
 
 from core import profiles
 from core.anomalies import detect_anomalies
-from core.forecast import backtest_mae, holt_winters_forecast, linear_forecast
+from core.forecast import backtest, holt_winters_forecast, linear_forecast
 from reports.excel import build_excel
 
 
@@ -50,9 +50,9 @@ def test_holt_trend_only_when_short_and_none_when_tiny():
     assert linear_forecast(ts).lower is not None
 
 
-def test_backtest_scores_both_methods():
-    scores = backtest_mae(_series(n=40), "week")
-    assert set(scores) == {"Linear trend", "Holt (trend)"}
+def test_backtest_scores_models_and_benchmarks():
+    scores = backtest(_series(n=40), "week")
+    assert set(scores) == {"naive", "linear", "holt"}          # 40 weeks: too short for a same-week-last-year benchmark
     assert all(v >= 0 for v in scores.values())
 
 

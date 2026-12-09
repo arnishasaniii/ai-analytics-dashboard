@@ -31,18 +31,18 @@ branded PDF, a formatted Excel workbook or a clean CSV.
 | **Breakdowns** | Groups and segments, share of total, an 80/20 view, heatmaps, first-half vs second-half growth. |
 | **Trends** | Moving average, anomaly markers, and a forecast: linear baseline or Holt-Winters, picked by a backtest, with an uncertainty band. |
 | **Customers** | New, active, gone quiet and lost customers (based on how often your customers usually buy), value per customer over time, a downloadable list of good customers who have gone quiet, and monthly cohorts: who comes back, and when. |
-| **Profit and discounts** | With a cost column (total or per unit): profit and margin per product, and products that bring revenue but little profit. With a discount column: whether discounted sales sell enough extra to pay for themselves. |
+| **Profit and discounts** | With a cost column (total or per unit): profit and margin per product, and products that bring revenue but little profit. With a discount column: discounted vs full-price orders (described as a comparison, not a cause) and a break-even calculator. |
 | **Seasonality and holidays** | The repeating pattern by month and weekday, adjusted for overall growth; public holidays for 13 countries (Kosovo, Albania, the region, the EU, UK, US, Türkiye) marked on the trend charts, and a note under the forecast when a coming period has a holiday, with how that holiday's period went in past years. |
 | **Explore** | Build any chart from your columns (bar, line, area, scatter, box; split by a category). |
 | **Ask your data** | Plain-language questions become a validated query plan that runs locally with pandas; answers come with a chart, the calculation steps and a copy button. |
 | **Budget, marketing, baskets** | Budget vs actual variance; return on ad spend and cost per conversion by channel; products bought together (lift). |
 | **Subscriptions** | From one row per subscription (start, cancel date, monthly amount): MRR over time, ARR, new vs cancelled MRR and monthly churn. |
 | **Stock and opening hours** | Weeks of stock cover per item (out, low, healthy, overstocked) when there is a stock column; a weekday × hour heatmap when dates include times. |
-| **Targets and goals** | Set a target per period and see on-track / off-track with a run-rate projection; or a goal for the month, quarter or year with progress, pace and what is needed per day (also in the weekly email). |
+| **Targets and goals** | Set a target per period and see on-track / off-track with a run-rate projection; or a goal for the month, quarter or year with progress, pace and what is needed per day (also in the self-hosted weekly email). |
 | **Notes** | Mark dates (a campaign, a price change, an outage). Notes appear on the trend charts, in the PDF and slides, and in saved links. |
 | **Fix data** | Rename, change types, fill or drop missing values, remove columns, join a second file; every step can be undone. Exports from Shopify, WooCommerce, Etsy, Amazon Seller Central, Stripe, PayPal, Square, Lightspeed, Xero, QuickBooks, Google Ads and Meta Ads are recognised, with their quirks handled (Shopify line revenue, Stripe failed payments, cancelled Amazon orders). |
 | **Export & share** | Branded PDF, PowerPoint slides, formatted Excel (Summary, Findings, Data, Data quality), cleaned CSV, read-only share links (summary only, never rows), and embed codes that put a single chart or the key figures from a shared report on another page. |
-| **Saved views & alerts** | Save the current dashboard (filters, mapping, fixes, goal, notes) as a link; recent dashboards are listed on the start page (kept only in your browser); set alerts such as "tell me if sales drop more than 10%"; get a free weekly email digest (see below). |
+| **Saved views & alerts** | Save the current dashboard (filters, mapping, fixes, goal, notes) as a link; recent dashboards are listed on the start page (kept only in your browser); set alerts such as "tell me if sales drop more than 10%"; if you run your own copy, a free weekly email digest (see below). |
 | **Clickable charts** | Click a bar in a top-groups chart to filter the whole dashboard to it (shown as a filter chip); click again to clear. |
 | **Keyboard** | `Ctrl/⌘ + K` opens a command bar (jump to a tab, start over), `Alt + 1…9` switches tabs, `/` focuses the question box, `?` lists the shortcuts. |
 | **Everywhere** | Light and dark mode, works on phones, readable contrast (WCAG AA), keyboard focus outlines, text descriptions of charts for screen readers. |
@@ -167,7 +167,7 @@ XlsxWriter, python-pptx.
 
 ## Weekly email digest
 
-Get a short summary (key figures, written summary, alerts, top findings) every Monday, free:
+For people who run their own copy of TesseraAnalysis (it sends from your GitHub account, to addresses you list). Visitors of the public app cannot subscribe. Get a short summary (key figures, written summary, alerts, top findings) every Monday, free:
 
 1. In the app, set up the dashboard (a demo dataset or a public Google Sheet), add any alerts in the sidebar, then use **Save view → Create link** and copy the link.
 2. Create a free [Resend](https://resend.com) account and an API key.

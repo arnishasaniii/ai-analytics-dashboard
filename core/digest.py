@@ -145,21 +145,15 @@ def report_pdf(view: dict, p: Prepared, source_label: str) -> tuple[bytes, list]
     from datetime import datetime
 
     from core.analysis import top_n_with_other
-    from core.forecast import backtest_mae, holt_winters_forecast, linear_forecast
+    from core.forecast import choose_forecast
     from reports.pdf import ReportData, build_report
     from ui.i18n import fmt_date, insight_text, kpi_label, t
     a, labels = p.analysis, p.cfg.labels()
     ps = a.period_series
     fc = None
-    if ps is not None and len(ps.complete) >= 6:
-        fc = linear_forecast(ps.complete, periods_ahead=4)
-        try:                                       # same choice as the app: the lower back-test error wins
-            hw = holt_winters_forecast(ps.complete, p.granularity, periods_ahead=4)
-            scores = backtest_mae(ps.complete, p.granularity)
-            if hw is not None and scores.get(hw.method, float("inf")) < scores.get(fc.method if fc else "", float("inf")):
-                fc = hw
-        except Exception:
-            pass
+    if ps is not None:
+        choice = choose_forecast(ps.complete, p.granularity, periods_ahead=4)   # same rule as the app
+        fc = choice.chosen if choice.reliable else None
     tags = {"opportunity": t("tag_opportunity"), "risk": t("tag_risk"), "info": t("tag_info")}
     span = f"{fmt_date(a.date_span[0])} – {fmt_date(a.date_span[1])}" if a.date_span else None
     data = ReportData(

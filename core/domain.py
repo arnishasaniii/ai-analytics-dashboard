@@ -129,7 +129,7 @@ def business_insights(df: pd.DataFrame, cfg, labels) -> list:
             col = b.find_discount_column(numeric, exclude=(cfg.metric_col,))
             if col:
                 out += b.discount_insights(b.discount_effect(df, col, cfg.metric_col, cfg.quantity_col,
-                                                             cfg.category_col), metric)
+                                                             cfg.category_col, cfg.order_col), metric)
         if cfg.date_col:
             out += b.seasonality_insights(b.seasonality(df, cfg.date_col, cfg.metric_col, cfg.agg), metric)
         if cfg.metric_col and cfg.agg == "sum":

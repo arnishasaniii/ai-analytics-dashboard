@@ -82,7 +82,9 @@ def test_discount_effect_and_verdict():
     w, wo = eff["summary"].loc["with"], eff["summary"].loc["without"]
     assert w["qty_per_row"] == 3 and wo["qty_per_row"] == 2
     ins = b.discount_insights(eff, "Revenue")
-    assert ins and ins[0].kind == "opportunity"           # 3 x 8 = 24 beats 2 x 10 = 20
+    # a difference between different sales is described, never called a win or a cause
+    assert ins and ins[0].kind == "info" and ins[0].headline == "+20%"   # 3 x 8 = 24 vs 2 x 10 = 20
+    assert "does not show what the discount itself changed" in ins[0].text
 
 
 def test_profit_from_unit_cost():

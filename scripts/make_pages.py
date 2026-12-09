@@ -48,9 +48,9 @@ PAGES = [
             "(voided and refunded orders left out).",
             "<strong>Customers who have gone quiet</strong>: regular buyers who haven't ordered for longer than usual, "
             "as a list you can download.",
-            "<strong>Do discounts pay off?</strong> Whether discounted orders sell enough extra to make up for the lower price.",
+            "<strong>Discounts</strong>: discounted vs full-price orders, plus the extra sales a discount needs to break even.",
             "<strong>Products bought together</strong>, for bundles and cross-selling.",
-            "A <strong>monthly goal</strong> with pace, a <strong>forecast</strong>, and a weekly email summary.",
+            "A <strong>monthly goal</strong> with pace, a <strong>forecast</strong>, and a PDF report to keep or send.",
         ],
         "faq": [
             ("Does it connect to my store?", "Not directly. You upload an export, so the app never needs access to "
@@ -115,10 +115,11 @@ PAGES = [
         "slug": "do-discounts-pay-off",
         "pill": "Discounts",
         "title": "Are your discounts actually paying off?",
-        "description": "Check whether discounted sales sell enough extra units to make up for the lower price, "
-                       "by product. Upload your orders, free, no sign-up.",
-        "lead": "A discount only pays for itself if it brings enough extra sales. Upload your orders and see whether "
-                "yours do, product by product.",
+        "description": "Compare discounted and full-price orders, and work out how many extra sales a discount "
+                       "needs to break even. Upload your orders, free, no sign-up.",
+        "lead": "A discount only pays for itself if it brings enough extra sales. Upload your orders to compare "
+                "discounted and full-price orders, then use the break-even calculator to see how much extra volume "
+                "your discount would need.",
         "sample": "ecommerce",
         "steps": [
             "Export orders that include a discount column (Shopify, Etsy and WooCommerce exports have one; any "
@@ -127,8 +128,11 @@ PAGES = [
             "The finding appears on the overview, with details in the breakdowns.",
         ],
         "gets": [
-            "Units per sale and revenue per sale, <strong>with and without a discount</strong>.",
-            "A plain answer, for example: \"discounts are not bringing enough extra volume to pay for themselves\".",
+            "Order value and units per order, <strong>with and without a discount</strong>, counted per order "
+            "so order-level discount columns don't skew the result.",
+            "An honest reading: the two groups are different orders, so the comparison shows a difference, not "
+            "what the discount caused.",
+            "A <strong>break-even calculator</strong> (What if tab): how many extra sales a given discount needs.",
             "The share of sales made at a discount for each product or group.",
             "With a cost column: <strong>profit and margin by product</strong>, so you see the real effect.",
         ],
@@ -146,13 +150,13 @@ PAGES = [
         "steps": [
             "Upload any sales export with a date and an amount.",
             "In the sidebar, open <strong>Goal</strong>, pick month, quarter or year and type your target.",
-            "Save the view as a link, and get a free weekly email with the goal's progress.",
+            "Save the view as a link; open it next week with the new export to see the updated progress.",
         ],
         "gets": [
             "<strong>Progress</strong>: for example \"22.0K of 60.0K, 37% done with 60% of the month gone\".",
             "<strong>On pace or behind</strong>, with the expected total at the end of the period.",
             "<strong>How much is needed per day</strong> for the rest of the period.",
-            "The goal also appears in the PDF report, the slides and the weekly email.",
+            "The goal also appears in the PDF report and the slides.",
         ],
         "faq": [],
     },

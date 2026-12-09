@@ -9,6 +9,7 @@ from core.analysis import label_for
 from core.business import (customer_groups, discount_effect, find_cost_column, find_discount_column,
                            profit_table, seasonality)
 from core.insights import fmt_num
+from reports.excel import safe_csv_bytes
 from ui import charts
 from ui import components as ui
 from ui.i18n import t
@@ -128,7 +129,7 @@ def customers_block(df: pd.DataFrame, cfg, labels) -> None:
             with st.expander(t("cust_quiet_list", n=len(quiet)), icon=":material/person_alert:"):
                 st.dataframe(out.head(200), width="stretch",
                              column_config={"value": st.column_config.NumberColumn(format="compact")})
-                st.download_button(t("cust_download"), out.to_csv().encode("utf-8"), "customers_gone_quiet.csv",
+                st.download_button(t("cust_download"), safe_csv_bytes(out, index=True), "customers_gone_quiet.csv",
                                    "text/csv", icon=":material/download:", on_click="ignore", type="tertiary")
 
 
@@ -138,24 +139,26 @@ def discount_block(df: pd.DataFrame, cfg, labels, numeric_cols: list) -> None:
     col = find_discount_column(numeric_cols, exclude=(cfg.metric_col,))
     if not (col and cfg.metric_col):
         return
-    eff = discount_effect(df, col, cfg.metric_col, cfg.quantity_col, cfg.category_col)
+    eff = discount_effect(df, col, cfg.metric_col, cfg.quantity_col, cfg.category_col, cfg.order_col)
     if not eff:
         return
     s = eff["summary"]
     with st.container(border=True):
-        ui.section_header(t("disc_title"), t("disc_sub", col=label_for(col)))
+        per_order = eff.get("unit") == "order"
+        ui.section_header(t("disc_title"), t("disc_sub_orders" if per_order else "disc_sub", col=label_for(col)))
         w, wo = s.loc["with"], s.loc["without"]
         with st.container(key="kpi_grid_disc"):
-            st.metric(t("disc_share"), f"{w['share']:.0f}%", border=True)
-            st.metric(t("disc_value_per_sale"), fmt_num(w["value_per_row"]),
+            st.metric(t("disc_share_orders" if per_order else "disc_share"), f"{w['share']:.0f}%", border=True)
+            st.metric(t("disc_value_per_order" if per_order else "disc_value_per_sale"), fmt_num(w["value_per_row"]),
                       delta=f"{(w['value_per_row'] / wo['value_per_row'] - 1) * 100:+.1f}%" if wo["value_per_row"] else None,
                       help=t("disc_vs_full"), border=True)
             if w["qty_per_row"] == w["qty_per_row"]:
-                st.metric(t("disc_units_per_sale"), f"{w['qty_per_row']:.2f}",
+                st.metric(t("disc_units_per_order" if per_order else "disc_units_per_sale"), f"{w['qty_per_row']:.2f}",
                           delta=f"{(w['qty_per_row'] / wo['qty_per_row'] - 1) * 100:+.1f}%" if wo["qty_per_row"] else None,
                           help=t("disc_vs_full"), border=True)
             st.metric(t("disc_avg"), f"{w['avg_discount'] * 100:.0f}%" if w["avg_discount"] <= 1
                       else fmt_num(w["avg_discount"]), border=True)
+        st.caption(t("disc_caveat"))
         if eff["by_group"] is not None and len(eff["by_group"]):
             st.markdown(f"**{t('disc_by_group', category=labels.category.lower())}**")
             ui.chart(charts.simple_bars(eff["by_group"].head(15), "%"), key="disc_groups")

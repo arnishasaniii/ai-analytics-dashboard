@@ -14,6 +14,31 @@ BORDER = "#E4E7EC"
 TAG_COLORS = {"opportunity": ("#E7F6EC", "#067647"), "risk": ("#FDECEC", "#B42318"), "info": ("#EAF2FC", "#256ABF")}
 
 
+_FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
+
+
+def _neutralise(value):
+    """Prefix text that a spreadsheet would read as a formula, so opening the file can't run it."""
+    if isinstance(value, str) and value.startswith(_FORMULA_START):
+        try:
+            float(value)          # a plain negative number like "-5" is harmless; keep it
+            return value
+        except ValueError:
+            return "'" + value
+    return value
+
+
+def safe_csv_bytes(df: pd.DataFrame, index: bool = False) -> bytes:
+    """CSV download that is safe to open in Excel, Numbers or Google Sheets."""
+    out = df.copy()
+    for col in out.columns:
+        if out[col].dtype == object or pd.api.types.is_string_dtype(out[col]):
+            out[col] = out[col].map(_neutralise)
+    if index and (out.index.dtype == object or pd.api.types.is_string_dtype(out.index)):
+        out.index = out.index.map(_neutralise)
+    return out.to_csv(index=index).encode("utf-8")
+
+
 def _plain(text: str) -> str:
     return re.sub(r"\*\*(.+?)\*\*", r"\1", str(text))
 
@@ -31,7 +56,9 @@ def build_excel(*, app_name: str, title: str, source_label: str, date_span: str 
           "none": "None (all data)", "metric": "Metric", "value": "Value", "change": "Change vs previous",
           "type": "Type", "key_number": "Key number", "finding": "Finding", "item": "Item", **(labels or {})}
     buf = io.BytesIO()
-    with pd.ExcelWriter(buf, engine="xlsxwriter") as xw:
+    # text from an uploaded file must never become a live formula in the report
+    with pd.ExcelWriter(buf, engine="xlsxwriter",
+                        engine_kwargs={"options": {"strings_to_formulas": False, "strings_to_urls": False}}) as xw:
         wb = xw.book
         f_title = wb.add_format({"bold": True, "font_size": 18, "font_color": NAVY})
         f_brand = wb.add_format({"bold": True, "font_color": ACCENT})
