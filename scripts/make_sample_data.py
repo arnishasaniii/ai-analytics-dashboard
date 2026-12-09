@@ -112,7 +112,7 @@ COUNTRIES = {"Kosovo": 0.34, "Albania": 0.22, "North Macedonia": 0.12, "Germany"
 
 def ecommerce_demo(rng: np.random.Generator, n_customers: int = 2200) -> pd.DataFrame:
     """Orders with repeat customers (for retention) and a June 2026 price rise (for price/volume/mix)."""
-    start, end = pd.Timestamp("2025-01-01"), pd.Timestamp("2026-09-30")
+    start, end = pd.Timestamp("2025-01-01"), pd.Timestamp("2026-11-18")
     days = (end - start).days
     products = list(CATALOG)
     weights = np.array([9, 4, 5, 8, 3, 4, 7, 3, 1.5, 2.5])

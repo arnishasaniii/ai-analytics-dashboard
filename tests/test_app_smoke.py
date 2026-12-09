@@ -117,3 +117,17 @@ def test_business_blocks_render():
         assert not at.exception, (tab, at.exception)
         page = " ".join([h.proto.body for h in at.get("html")] + [m.label for m in at.metric])
         assert text in page, tab
+
+
+def test_forecast_mentions_coming_holidays():
+    at = _app().run()
+    at.button(key="sample_ecommerce").click().run()
+    next(b for b in at.button if b.label == "Build dashboard").click().run()
+    at.session_state["granularity"] = "month"
+    at.session_state["hol_country"] = "XK"
+    at.run()
+    at.session_state["main_tabs_en"] = next(t.label for t in at.tabs if t.label.endswith("Trends & forecast"))
+    at.run()
+    assert not at.exception, at.exception
+    notes = [i.value for i in at.info if "Public holidays in the forecast period" in i.value]
+    assert notes and "Christmas" in notes[0], [i.value for i in at.info]

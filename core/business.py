@@ -244,6 +244,38 @@ def holidays_between(country: str, start: pd.Timestamp, end: pd.Timestamp) -> pd
     return s[(s.index >= start.normalize()) & (s.index <= end.normalize())]
 
 
+def holiday_outlook(history: pd.Series, future_index, country: str, freq: str) -> list:
+    """
+    Public holidays that fall in the forecast periods, each with how the same holiday's period went in the
+    past (its value against the two periods either side, in %), when the history covers it.
+    history: complete periods (index = period start); freq: a pandas period code such as "W-SUN" or "M".
+    """
+    if not country or history is None or len(history) < 5 or not len(future_index):
+        return []
+    fut_start = pd.Timestamp(future_index[0])
+    fut_end = pd.Period(future_index[-1], freq).end_time
+    hol = holidays_between(country, history.index[0], fut_end)
+    if hol.empty:
+        return []
+    coming = hol[(hol.index >= fut_start) & (hol.index <= fut_end)]
+    past = hol[hol.index < fut_start]
+    starts = history.index
+    out = []
+    for when, name in coming.items():
+        effects = []
+        for p_when in past[past == name].index:
+            start = p_when.to_period(freq).start_time
+            if start not in starts:
+                continue
+            i = starts.get_loc(start)
+            around = [history.iloc[j] for j in (i - 2, i - 1, i + 1, i + 2) if 0 <= j < len(history)]
+            base = float(np.median(around)) if around else 0.0
+            if base:
+                effects.append(history.iloc[i] / base * 100 - 100)
+        out.append({"name": str(name), "date": when, "effect": float(np.mean(effects)) if effects else None})
+    return out
+
+
 # ------------------------------------------------------------------ profit
 
 COST_WORDS = ("cost", "cogs")

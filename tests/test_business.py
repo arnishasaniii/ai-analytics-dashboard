@@ -186,3 +186,21 @@ def test_recent_list_script_is_safe(monkeypatch):
     assert "</script><img" not in body and "<\\/script>" in body
     recent.remember("", "https://app")                                    # nothing to remember
     assert len(calls) == 1
+
+
+def test_saved_view_keeps_holiday_country():
+    base = {"v": saved.VERSION, "src": {"kind": "sample", "sample": "ecommerce"}, "cfg": {}}
+    assert saved.decode_view(saved.encode_view({**base, "hol": "XK"}))["hol"] == "XK"
+    assert saved.clean_view({**base, "hol": "<script>"})["hol"] is None
+
+
+def test_holiday_outlook_reports_past_effect():
+    idx = pd.date_range("2023-01-02", "2025-12-01", freq="W-MON")
+    hist = pd.Series(100.0, index=idx)
+    for y in (2023, 2024):
+        hist[pd.Timestamp(f"{y}-12-25").to_period("W-SUN").start_time] = 70.0
+    coming = b.holiday_outlook(hist, pd.date_range("2025-12-08", periods=4, freq="W-MON"), "DE", "W-SUN")
+    xmas = next(h for h in coming if h["name"] == "Christmas Day")
+    assert xmas["effect"] == pytest.approx(-30)
+    assert b.holiday_outlook(hist, [], "DE", "W-SUN") == []
+    assert b.holiday_outlook(hist, pd.date_range("2025-12-08", periods=4, freq="W-MON"), "", "W-SUN") == []

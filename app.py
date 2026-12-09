@@ -50,7 +50,7 @@ from reports.excel import build_excel  # noqa: E402
 from reports.pdf import ReportData, build_report  # noqa: E402
 from reports.slides import build_deck  # noqa: E402
 from ui import charts, commands, recent, views, views_biz, views_plus  # noqa: E402
-from core.business import goal_status, holidays_between  # noqa: E402
+from core.business import goal_status, holiday_outlook, holidays_between  # noqa: E402
 from ui import components as ui  # noqa: E402
 from ui.i18n import (alert_message, alert_rule_text, brief_sentences, fmt_date, insight_text,  # noqa: E402
                      kpi_label, lang, period_label, sample_questions, t)
@@ -657,6 +657,8 @@ def apply_saved_view(view: dict) -> bool:
     if view.get("goal"):
         state["goal_period"], state["goal_amount"] = view["goal"]["period"], view["goal"]["amount"]
     state["notes"] = list(view.get("notes") or [])
+    if view.get("hol") in views_biz.HOLIDAY_COUNTRIES:
+        state["hol_country"] = view["hol"]
     return True
 
 
@@ -1072,7 +1074,7 @@ def current_view(to_latest: bool) -> dict:
         "cat": list(state.get("flt_cat") or []) or None, "seg": list(state.get("flt_seg") or []) or None,
         "top_cat": state.get("top_cat") or "all", "top_seg": state.get("top_seg") or "all",
         "target": target_value or 0.0, "alerts": state.get("alerts", []), "lang": lang(),
-        "goal": goal, "notes": list(state.get("notes") or []),
+        "goal": goal, "notes": list(state.get("notes") or []), "hol": hol_country or None,
     }
 
 
@@ -1082,7 +1084,10 @@ def cached_holidays(country: str, start: pd.Timestamp, end: pd.Timestamp) -> pd.
 
 
 def chart_marks() -> tuple:
-    """(date -> text, label) for the user's notes and, if chosen, public holidays; (None, "") when there are none."""
+    """
+    (date -> text, label, note dates) for the user's notes and, if chosen, public holidays;
+    (None, "", None) when there are none. Note dates always get a line on the chart.
+    """
     parts = []
     notes = views_biz.notes_series(state)
     if len(notes):
@@ -1092,11 +1097,18 @@ def chart_marks() -> tuple:
         if len(hol):
             parts.append(hol)
     if not parts:
-        return None, ""
-    marks = pd.concat(parts).groupby(level=0).agg(lambda v: " · ".join(map(str, v)))
+        return None, "", None
+    marks = pd.concat(parts)
+    note_dates = pd.DatetimeIndex(notes.index if len(notes) else [])
+    if granularity != "day":
+        note_dates = note_dates.to_period(GRANULARITIES[granularity]).start_time
+        # one marker per week / month (with the dates in its text), not a crowd of lines inside one period
+        marks = pd.Series([f"{v} ({d:%d %b})" for d, v in marks.items()],
+                          index=marks.index.to_period(GRANULARITIES[granularity]).start_time)
+    marks = marks.groupby(level=0).agg(lambda v: " · ".join(map(str, v)))
     label = t("notes_marks") if len(parts) == 1 and len(notes) else (
         t("holidays_marks") if not len(notes) else t("notes_marks") + " / " + t("holidays_marks").lower())
-    return marks, label
+    return marks, label, note_dates
 
 
 def save_view_popover():
@@ -1243,9 +1255,10 @@ if tabs["overview"].open:
             ui.section_header(t("over_time", metric=labels.metric), t("per_gran", gran=gran_name(granularity)))
             ps = analysis.period_series
             if ps is not None and len(ps.values) > 1:
-                marks, marks_label = chart_marks()
+                marks, marks_label, note_dates = chart_marks()
                 ui.chart(charts.trend(ps.values, labels.metric, partial_last=ps.partial_last,
-                                      anomalies=analysis.anomalies, height=320, marks=marks, marks_label=marks_label))
+                                      anomalies=analysis.anomalies, height=320, marks=marks, marks_label=marks_label,
+                                      mark_lines=note_dates))
             else:
                 st.caption(t("need_trend"))
         with right, st.container(border=True):
@@ -1444,9 +1457,10 @@ if "trends" in tabs and tabs["trends"].open:
                 n_anom = 0 if analysis.anomalies is None else len(analysis.anomalies)
                 ui.section_header(t("metric_per_gran", metric=labels.metric, gran=gran_name(granularity)),
                                   t("moving_avg_sub") + (t("unusual_marked", n=n_anom) if n_anom else ""))
-                marks, marks_label = chart_marks()
+                marks, marks_label, note_dates = chart_marks()
                 ui.chart(charts.trend(ps.values, labels.metric, moving_avg=4, partial_last=ps.partial_last,
-                                      anomalies=analysis.anomalies, marks=marks, marks_label=marks_label))
+                                      anomalies=analysis.anomalies, marks=marks, marks_label=marks_label,
+                                      mark_lines=note_dates))
             with st.container(border=True):
                 ui.section_header(t("fc_title"), t("fc_sub"))
                 lin, hw, scores = forecasts(ps.complete, granularity)
@@ -1472,6 +1486,13 @@ if "trends" in tabs and tabs["trends"].open:
                         notes.append(t("hw_needs"))
                     notes.append(t("fc_disclaimer"))
                     st.caption(" ".join(notes))
+                    if hol_country:
+                        coming = holiday_outlook(ps.complete, fc.values.index, hol_country, GRANULARITIES[granularity])
+                        if coming:
+                            items = [f"{h['name']} ({h['date']:%d %b}" + (
+                                f", {t('hol_usually', pct=f'{h['effect']:+.0f}', gran=gran_name(granularity))}"
+                                if h["effect"] is not None and abs(h["effect"]) >= 3 else "") + ")" for h in coming]
+                            st.info(t("hol_in_forecast", items="; ".join(items)), icon=":material/event:")
             if cfg.category_col:
                 with st.container(border=True):
                     line_gran = "month" if granularity in ("day", "week") else granularity   # weekly x 8 lines is unreadable

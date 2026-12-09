@@ -17,10 +17,17 @@ def _bar_colors(index) -> list:
     return [theme.tok("other") if str(i) == OTHER_LABEL else theme.tok("accent") for i in index]
 
 
+MAX_MARK_LINES = 8
+
+
 def trend(series: pd.Series, label: str, *, moving_avg: int | None = None, partial_last: bool = False,
           anomalies: pd.DataFrame | None = None, forecast=None, title: str | None = None,
-          height: int = 340, marks: pd.Series | None = None, marks_label: str = "") -> go.Figure:
-    """marks: date -> short text (public holidays, the user's notes), drawn as thin vertical lines."""
+          height: int = 340, marks: pd.Series | None = None, marks_label: str = "",
+          mark_lines=None) -> go.Figure:
+    """
+    marks: date -> short text (public holidays, the user's notes), drawn as markers along the top, with thin
+    vertical lines when there are only a few. mark_lines: dates that always get a line (the user's notes).
+    """
     fig = go.Figure()
     main = series.iloc[:-1] if partial_last and len(series) > 2 else series
     fig.add_trace(go.Scatter(x=main.index, y=main.values, mode="lines", name=label,
@@ -59,8 +66,11 @@ def trend(series: pd.Series, label: str, *, moving_avg: int | None = None, parti
     if marks is not None and len(marks) and len(series):
         lo, hi = series.index.min(), series.index.max() + pd.Timedelta(days=31)
         marks = marks[(marks.index >= lo) & (marks.index <= hi)]
+        always = set(pd.DatetimeIndex(mark_lines)) if mark_lines is not None else set()
         for when in marks.index:
-            fig.add_vline(x=when, line=dict(color=theme.tok("muted"), width=1, dash="dot"))
+            # many marks (a year of holidays): markers only, so the chart doesn't turn into a wall of lines
+            if len(marks) <= MAX_MARK_LINES or when in always:
+                fig.add_vline(x=when, line=dict(color=theme.tok("muted"), width=1, dash="dot"))
         if len(marks):
             top = float(pd.Series(series.values).max()) if len(series) else 0
             fig.add_trace(go.Scatter(x=list(marks.index), y=[top] * len(marks), mode="markers", name=marks_label,

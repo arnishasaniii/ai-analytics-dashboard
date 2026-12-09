@@ -477,7 +477,7 @@ _EN_NEW = {
     "gsheet_button": "Load sheet", "gsheet_loading": "Loading the sheet…",
     "samples_title": "Or explore a sample dataset",
     "sample_ecommerce_title": "E-commerce orders",
-    "sample_ecommerce_desc": "9,000 orders from 2,200 customers: products, countries, channels and a mid-2026 price rise.",
+    "sample_ecommerce_desc": "5,500 orders from 2,200 customers, up to mid-November 2026: products, countries, channels and a mid-2026 price rise.",
     "sample_marketing_title": "Marketing campaigns",
     "sample_marketing_desc": "Daily spend, clicks, conversions and revenue across five channels.",
     "sample_finance_title": "Budget vs actual",
@@ -1264,6 +1264,9 @@ STRINGS["en"].update({
     "notes_placeholder": "e.g. Summer campaign started", "notes_add": "Add note", "notes_marks": "Notes",
     "holidays_marks": "Public holidays", "holidays_country": "Show public holidays for",
     "holidays_none": "None",
+    "hol_in_forecast": "Public holidays in the forecast period: {items}. The forecast itself does not adjust for "
+                       "them, so allow for the difference.",
+    "hol_usually": "in past years that {gran} was usually {pct}%",
     # customers
     "cust_title": "Customers", "cust_sub": "Grouped by when they last bought. A typical customer buys every {gap} days.",
     "cust_new": "New", "cust_active": "Active", "cust_at_risk": "Gone quiet", "cust_lost": "Lost",

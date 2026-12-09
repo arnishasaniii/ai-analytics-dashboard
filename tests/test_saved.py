@@ -77,7 +77,7 @@ def test_digest_for_sample_view():
     data, name = load_source(view)
     p = prepare(view, data, name)
     assert set(p.data["country"]) == {"Kosovo", "Albania"}
-    assert p.data["order_date"].max() == pd.Timestamp("2026-09-30")          # "to latest" extends the end date
+    assert p.data["order_date"].max() > pd.Timestamp("2026-06-30") + pd.Timedelta(days=60)   # "to latest" extends the end
     assert p.filters.categories and len(p.filters.categories) == 5            # top 5 products
     mail = build_email(view, p, "E-commerce orders (sample)", "https://app/?view=x")
     assert "weekly summary" in mail["subject"]

@@ -14,6 +14,8 @@ branded PDF, a formatted Excel workbook or a clean CSV.
 | ![Overview](docs/img/overview_light.webp) | ![Compare](docs/img/compare_dark.webp) |
 | **Ask your data** | **Bought together** |
 | ![Ask your data](docs/img/ask_light.webp) | ![Basket analysis](docs/img/basket_light.webp) |
+| **Customers** | **Trends, holidays and notes** |
+| ![Customers](docs/img/customers_light.webp) | ![Trends with public holidays and a note](docs/img/trends_light.webp) |
 
 ## Features
 
@@ -30,7 +32,7 @@ branded PDF, a formatted Excel workbook or a clean CSV.
 | **Trends** | Moving average, anomaly markers, and a forecast: linear baseline or Holt-Winters, picked by a backtest, with an uncertainty band. |
 | **Customers** | New, active, gone quiet and lost customers (based on how often your customers usually buy), value per customer over time, a downloadable list of good customers who have gone quiet, and monthly cohorts: who comes back, and when. |
 | **Profit and discounts** | With a cost column (total or per unit): profit and margin per product, and products that bring revenue but little profit. With a discount column: whether discounted sales sell enough extra to pay for themselves. |
-| **Seasonality and holidays** | The repeating pattern by month and weekday, adjusted for overall growth; public holidays for 13 countries (Kosovo, Albania, the region, the EU, UK, US, Türkiye) marked on the trend charts. |
+| **Seasonality and holidays** | The repeating pattern by month and weekday, adjusted for overall growth; public holidays for 13 countries (Kosovo, Albania, the region, the EU, UK, US, Türkiye) marked on the trend charts, and a note under the forecast when a coming period has a holiday, with how that holiday's period went in past years. |
 | **Explore** | Build any chart from your columns (bar, line, area, scatter, box; split by a category). |
 | **Ask your data** | Plain-language questions become a validated query plan that runs locally with pandas; answers come with a chart, the calculation steps and a copy button. |
 | **Budget, marketing, baskets** | Budget vs actual variance; return on ad spend and cost per conversion by channel; products bought together (lift). |

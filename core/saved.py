@@ -117,6 +117,7 @@ def clean_view(raw: dict) -> dict:
         "alerts": clean_rules(raw.get("alerts")),
         "goal": clean_goal(raw.get("goal")),
         "notes": clean_notes(raw.get("notes")),
+        "hol": raw.get("hol") if isinstance(raw.get("hol"), str) and re.fullmatch(r"[A-Z]{2}", raw["hol"]) else None,
         "lang": raw.get("lang") if raw.get("lang") in ("en", "sq") else "en",
     }
 
