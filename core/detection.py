@@ -69,10 +69,25 @@ def map_to_canonical(columns) -> dict:
     return mapping
 
 
+_TZ_SUFFIX = re.compile(r"(?:\s*(?:Z|UTC|GMT)|\s*[+-]\d{2}:?\d{2})$", re.IGNORECASE)
+
+
 def _parse_dates(values: pd.Series) -> pd.Series:
+    """
+    Parse text as dates, keeping each value's local clock time. Exports such as Shopify's write a UTC
+    offset that changes with daylight saving (-0500 / -0400); the offset is dropped rather than
+    converting to UTC, so an order placed at 23:30 local time stays on its own day.
+    """
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        return pd.to_datetime(values, errors="coerce", format="mixed")
+        try:
+            parsed = pd.to_datetime(values, errors="coerce", format="mixed")
+        except (ValueError, TypeError):      # mixed offsets in one column
+            text = values.astype(str).str.strip().str.replace("T", " ", n=1, regex=False)
+            parsed = pd.to_datetime(text.str.replace(_TZ_SUFFIX, "", regex=True), errors="coerce", format="mixed")
+        if isinstance(parsed.dtype, pd.DatetimeTZDtype):
+            parsed = parsed.dt.tz_localize(None)
+        return parsed
 
 
 def date_parse_rate(series: pd.Series, sample_size: int = 200) -> float:

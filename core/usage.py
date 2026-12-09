@@ -10,6 +10,7 @@ their IP address or session id; nothing personal is stored.
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import threading
 from collections import Counter, defaultdict
 from datetime import date
@@ -18,10 +19,26 @@ DEFAULT_PER_VISITOR = 20
 DEFAULT_GLOBAL = 600
 
 
+def _client_ip(forwarded: str) -> str:
+    """
+    The visitor's address from X-Forwarded-For. Each proxy appends the address it saw, so the left
+    entries can be typed in by the visitor; the right-most public address was added by the hosting's
+    own proxy and can't be faked. Private / internal addresses (the hosting's own hops) are skipped.
+    """
+    for part in reversed([p.strip() for p in forwarded.split(",") if p.strip()]):
+        try:
+            addr = ipaddress.ip_address(part)
+        except ValueError:
+            continue
+        if addr.is_global:
+            return str(addr)
+    return ""
+
+
 def visitor_id(headers: dict | None, ip: str | None, session_id: str, salt: str = "") -> str:
-    """Stable anonymous id: forwarded client IP if present, else the session id."""
+    """Stable anonymous id: the visitor's IP address if known, else the session id."""
     forwarded = (headers or {}).get("X-Forwarded-For") or (headers or {}).get("x-forwarded-for") or ""
-    raw = forwarded.split(",")[0].strip() or (ip or "") or session_id
+    raw = _client_ip(forwarded) or (ip or "") or session_id
     return hashlib.sha256(f"{salt}|{raw}".encode("utf-8")).hexdigest()[:16]
 
 

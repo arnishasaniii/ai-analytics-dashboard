@@ -1,0 +1,5 @@
+"Date","Time","TimeZone","Name","Type","Status","Currency","Gross","Fee","Net","From Email Address","To Email Address","Transaction ID","Item Title","Item ID","Quantity","Country","Balance"
+"03/02/2026","10:00:00","PST","Ann Buyer","Website Payment","Completed","USD","60.00","-2.04","57.96","ann@example.com","shop@example.com","1AB","Oak Lamp","LAMP-1","2","United States","57.96"
+"03/03/2026","11:00:00","PST","","General Withdrawal","Completed","USD","-50.00","0.00","-50.00","shop@example.com","","2CD","","","","","7.96"
+"03/04/2026","12:00:00","PST","Bob Buyer","Website Payment","Pending","USD","20.00","-0.88","19.12","bob@example.com","shop@example.com","3EF","Cotton Throw","THROW-1","1","Germany","7.96"
+"03/05/2026","09:00:00","PST","Cat Buyer","Website Payment","Completed","USD","20.00","-0.88","19.12","cat@example.com","shop@example.com","4GH","Cotton Throw","THROW-1","1","France","27.08"

@@ -1,0 +1,6 @@
+Name,Email,Financial Status,Paid at,Fulfillment Status,Fulfilled at,Accepts Marketing,Currency,Subtotal,Shipping,Taxes,Total,Discount Code,Discount Amount,Shipping Method,Created at,Lineitem quantity,Lineitem name,Lineitem price,Lineitem compare at price,Lineitem sku,Lineitem requires shipping,Lineitem taxable,Lineitem fulfillment status,Billing Country,Shipping Country,Lineitem discount,Id,Vendor,Source
+#1001,ann@example.com,paid,2026-03-02 10:15:00 -0500,fulfilled,2026-03-03 09:00:00 -0500,yes,USD,70.00,5.00,0.00,75.00,,0.00,Standard,2026-03-02 10:14:00 -0500,2,Oak Lamp,25.00,,LAMP-1,true,true,fulfilled,US,US,0.00,5001,Acme,web
+#1001,ann@example.com,,,,,,,,,,,,,,2026-03-02 10:14:00 -0500,1,Cotton Throw,20.00,,THROW-1,true,true,fulfilled,,,0.00,,Acme,
+#1002,bob@example.com,paid,2026-03-05 12:00:00 -0500,fulfilled,,no,USD,40.00,0.00,0.00,36.00,SPRING10,4.00,Standard,2026-03-05 11:59:00 -0500,1,Cotton Throw,40.00,,THROW-2,true,true,fulfilled,DE,DE,4.00,5002,Acme,web
+#1003,cat@example.com,voided,,,,,USD,25.00,0.00,0.00,25.00,,0.00,Standard,2026-03-06 08:00:00 -0500,1,Oak Lamp,25.00,,LAMP-1,true,true,,US,US,0.00,5003,Acme,web
+#1004,ann@example.com,paid,2026-04-01 09:00:00 -0400,fulfilled,,yes,USD,50.00,0.00,0.00,50.00,,0.00,Standard,2026-04-01 08:59:00 -0400,2,Oak Lamp,25.00,,LAMP-1,true,true,fulfilled,US,US,0.00,5004,Acme,web

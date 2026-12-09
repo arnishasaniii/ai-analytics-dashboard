@@ -1,0 +1,4 @@
+amazon-order-id	merchant-order-id	purchase-date	last-updated-date	order-status	fulfillment-channel	sales-channel	product-name	sku	asin	item-status	quantity	currency	item-price	item-tax	shipping-price	ship-city	ship-state	ship-postal-code	ship-country	promotion-ids
+111-1		2026-03-02T10:00:00+00:00	2026-03-03T10:00:00+00:00	Shipped	Amazon	Amazon.com	Oak Lamp	LAMP-1	B001	Shipped	2	USD	50.00	4.00	0.00	Austin	TX	78701	US	
+111-2		2026-03-04T10:00:00+00:00	2026-03-04T12:00:00+00:00	Cancelled	Amazon	Amazon.com	Cotton Throw	THROW-1	B002	Cancelled	1	USD	20.00	0.00	0.00	Boston	MA	02108	US	
+028-3		2026-03-05T10:00:00+00:00	2026-03-06T10:00:00+00:00	Shipped	Amazon	Amazon.de	Cotton Throw	THROW-1	B002	Shipped	1	EUR	22.00	0.00	0.00	Berlin		10115	DE	

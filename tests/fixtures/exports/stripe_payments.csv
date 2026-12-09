@@ -1,0 +1,5 @@
+id,Created date (UTC),Amount,Amount Refunded,Currency,Captured,Converted Amount,Converted Amount Refunded,Fee,Converted Currency,Description,Customer ID,Customer Email,Status,Card Issue Country,Taxes On Fee
+ch_1,2026-03-01 10:00:00,49.00,0.00,usd,true,49.00,0.00,1.72,usd,Pro plan,cus_1,ann@example.com,Paid,US,0
+ch_2,2026-03-02 11:00:00,49.00,0.00,usd,false,49.00,0.00,0.00,usd,Pro plan,cus_2,bob@example.com,Failed,DE,0
+ch_3,2026-03-03 12:00:00,19.00,19.00,eur,true,20.50,20.50,0.85,usd,Basic plan,cus_3,cat@example.com,Refunded,FR,0
+ch_4,2026-04-01 10:00:00,49.00,10.00,usd,true,49.00,10.00,1.72,usd,Pro plan,cus_1,ann@example.com,Paid,US,0

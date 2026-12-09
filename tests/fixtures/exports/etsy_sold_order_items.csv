@@ -1,0 +1,3 @@
+Sale Date,Item Name,Buyer,Quantity,Price,Coupon Code,Coupon Details,Discount Amount,Shipping Discount,Order Shipping,Order Sales Tax,Item Total,Currency,Transaction ID,Listing ID,Date Paid,Date Shipped,Ship Name,Ship City,Ship State,Ship Zipcode,Ship Country,Order ID,Variations,Order Type,Listings Type,Payment Type,SKU
+03/02/26,Silver Ring,annb,1,30.00,,,0,0,4.00,0,30.00,USD,t1,l1,03/02/26,03/04/26,Ann B,Austin,TX,78701,United States,o1,Size:7,online,listing,online_cc,RING-1
+03/05/26,Wool Scarf,jonk,2,25.00,SAVE5,5%,2.50,0,0,0,47.50,USD,t2,l2,03/05/26,03/06/26,Jon K,Berlin,,10115,Germany,o2,,online,listing,online_cc,SCARF-1

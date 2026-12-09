@@ -146,6 +146,14 @@ def test_visitor_id_is_anonymous_and_stable():
     assert v1 == v2 and "1.2.3.4" not in v1
 
 
+def test_visitor_id_ignores_typed_in_addresses():
+    # a visitor can put anything in front of the address the hosting proxy adds; it must not matter
+    real = visitor_id({"X-Forwarded-For": "8.8.4.4"}, None, "s1", "salt")
+    for fake in ("9.9.9.9", "1.1.1.1, 5.5.5.5", "not-an-ip"):
+        assert visitor_id({"X-Forwarded-For": f"{fake}, 8.8.4.4"}, None, "s2", "salt") == real
+    assert visitor_id({"X-Forwarded-For": "10.0.0.7"}, None, "s3", "salt") == visitor_id({}, None, "s3", "salt")
+
+
 # ------------------------------------------------------------------ chunk 2 analyses
 
 from core.advanced import (basket_pairs, budget_variance, detect_marketing_columns, guess_order_column,  # noqa: E402

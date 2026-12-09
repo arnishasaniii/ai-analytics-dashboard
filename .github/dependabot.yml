@@ -1,0 +1,18 @@
+# Weekly checks for newer versions of the Python packages and GitHub Actions this project uses.
+# Dependabot opens a pull request for each update; the Tests workflow runs on it, and nothing is
+# merged automatically. Free for public repositories.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      python-packages:
+        patterns: ["*"]
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly

@@ -6,8 +6,9 @@ showWidgetBorder = true
 showSidebarBorder = false
 baseRadius = "10px"
 buttonRadius = "8px"
-font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+# The device's own interface font: nothing is loaded from Google (which would see the visitor's IP address)
+font = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+codeFont = "ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, Menlo, monospace"
 codeFontSize = "0.85rem"
 baseFontSize = 15
 headingFontSizes = ["30px", "22px", "18px", "16px", "14px", "13px"]

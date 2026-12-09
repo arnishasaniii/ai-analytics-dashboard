@@ -40,7 +40,7 @@ from core.insights import fmt_num  # noqa: E402
 from core.loading import (ALL_SHEETS, SAMPLES, LoadError, fetch_google_sheet, is_excel, list_sheets, read_sample,  # noqa: E402
                           read_table)
 from core.metrics import AGGREGATIONS, GRANULARITIES, auto_granularity  # noqa: E402
-from core.templates import match_template  # noqa: E402
+from core.templates import match_template, prepare_export  # noqa: E402
 from core.transform import TransformError, apply_ops, rename_map  # noqa: E402
 from core.analytics import GoatCounter  # noqa: E402
 from core.health import check as health_check  # noqa: E402
@@ -96,7 +96,8 @@ def current_visitor() -> str:
 @st.cache_data(show_spinner=False, max_entries=4, ttl="1h")
 def load_and_clean(file_bytes: bytes, file_name: str, fmcg_mode: bool, sheet: str | None):
     raw = read_table(file_bytes, file_name, sheet=sheet)
-    return clean_data(raw, fmcg_mode=fmcg_mode)
+    df, report = clean_data(raw, fmcg_mode=fmcg_mode)
+    return prepare_export(df), report
 
 
 @st.cache_data(show_spinner=False, max_entries=16, ttl="30m")
@@ -310,7 +311,7 @@ def landing():
         ui.section_header(t("start_title"), t("upload_sub"))
         up, gs = st.tabs([f":material/upload_file: {t('src_upload')}", f":material/table: {t('src_gsheet')}"])
         with up:
-            st.file_uploader(t("upload_label"), type=["csv", "xlsx", "xls"], key="uploader",
+            st.file_uploader(t("upload_label"), type=["csv", "tsv", "txt", "xlsx", "xls"], key="uploader",
                              on_change=on_upload, label_visibility="collapsed")
         with gs:
             with st.form("gsheet_form", border=False):
@@ -431,6 +432,7 @@ def guess_config() -> ColumnConfig:
         return base
     template, overrides = found
     state["template_name"] = template.name
+    state["template_note"] = template.note
     return ColumnConfig(**{**asdict(base), **overrides})
 
 
@@ -498,10 +500,13 @@ def confirm_columns():
     ui.brand_header()
     ui.step_indicator(2)
     state.pop("template_name", None)
+    state.pop("template_note", None)
     current = ColumnConfig(**state["cfg_draft"]) if state.get("cfg_draft") else guess_config()
     fmt = lambda c: t("none_option") if c == NONE else label_for(c)  # noqa: E731
     if state.get("template_name"):
-        st.info(t("template_detected", name=state["template_name"]), icon=":material/auto_awesome:")
+        st.info(t("template_detected", name=state["template_name"])
+                + (" " + state["template_note"] if state.get("template_note") else ""),
+                icon=":material/auto_awesome:")
 
     with st.container(border=True):
         ui.section_header(t("confirm_title"), t("confirm_sub"))
