@@ -19,6 +19,8 @@ import time
 
 import pandas as pd
 
+from core.privacy import is_personal
+
 from ai.query_plan import (AGGREGATIONS, FILTER_OPS, FREQS, POST_OPS, PlanError,
                            execute_plan, parse_plan, summarize_result)
 
@@ -70,7 +72,8 @@ def build_schema_summary(df: pd.DataFrame, include_samples: bool = False) -> str
         else:
             info["type"] = "text"
             info["distinct_values"] = int(s.nunique(dropna=True))
-            if include_samples:
+            # never sample a column that identifies or contacts a person, even when samples are allowed
+            if include_samples and not is_personal(col, s):
                 top = s.dropna().astype(str).value_counts().head(MAX_SAMPLE_VALUES).index
                 info["examples"] = [sanitize_value(v) for v in top]
         info["missing"] = int(s.isna().sum())

@@ -25,7 +25,7 @@ st.set_page_config(page_title=f"{theme.APP_NAME} · free data analysis", page_ic
                    layout="wide", initial_sidebar_state="auto")
 
 from ai import groq_client  # noqa: E402
-from core import alerts, commerce, profiles, saved, share  # noqa: E402
+from core import alerts, commerce, privacy, profiles, saved, share  # noqa: E402
 from core.monitoring import init_monitoring  # noqa: E402
 from core.operations import looks_like_stock  # noqa: E402
 from core.saas import detect_subscription_columns  # noqa: E402
@@ -670,6 +670,10 @@ if not config_is_current():
     st.stop()
 cfg = ColumnConfig(**state["cfg"])
 
+# Contact details that no analysis uses (names, phone numbers, street addresses...) are dropped now, so they
+# are never shown, exported, shared or sent anywhere. Columns mapped to a role (e.g. the customer) are kept.
+df_full, dropped_personal = privacy.drop_unused_personal(df_full, cfg)
+
 # Amounts in different currencies must never be added together: analyse one currency at a time.
 currency_col = commerce.currency_column(df_full, prep_report.template)
 currency_codes = commerce.currencies(df_full, currency_col) if cfg.metric_col else []
@@ -1023,12 +1027,15 @@ def current_reconciliation():
 
 def reconciliation_panel() -> None:
     rec, whole = current_reconciliation()
-    if rec is None:
-        return
+    if rec is None or (len(rec.lines) == 1 and not rec.excluded):
+        return      # nothing to add up beyond the total already on the card
     with st.expander(t("rc_title"), icon=":material/receipt_long:"):
         rows_text = reconcile_ui.count(rec.rows, "rows")
-        st.caption(t("rc_sub", rows=rows_text, orders=reconcile_ui.count(rec.orders, "orders")) if rec.orders
-                   else t("rc_sub_rows", rows=rows_text))
+        if not rec.orders:
+            st.caption(t("rc_sub_rows", rows=rows_text))
+        else:
+            st.caption(t("rc_sub" if len(rec.lines) > 1 else "rc_sub_plain", rows=rows_text,
+                         orders=reconcile_ui.count(rec.orders, "orders")))
         table = pd.DataFrame(reconcile_ui.rows(rec, labels.metric), columns=["item", "amount", "kind"])
         st.dataframe(table[["item", "amount"]], hide_index=True, width="stretch",
                      column_config={"item": st.column_config.TextColumn(""),
@@ -1636,6 +1643,8 @@ if tabs["data"].open:
     with tabs["data"]:
         with st.container(border=True):
             ui.section_header(t("cleaned_data"), t("rows_after", n=f"{len(df):,}"))
+            if dropped_personal:
+                st.caption(t("pd_dropped", cols=", ".join(label_for(c) for c in dropped_personal)))
             search = st.text_input(t("search"), placeholder=t("search_ph"), label_visibility="collapsed")
             view = df
             if search:

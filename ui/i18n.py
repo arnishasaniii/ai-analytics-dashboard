@@ -91,7 +91,8 @@ STRINGS: dict[str, dict[str, str]] = {
                         "numeric min/max, date range, number of distinct values and row count.\n\n"
                         "**Only if *Send sample values* is on:** up to 5 example values per text column "
                         "(truncated to 40 characters) and the computed answer table (max 20 rows), so the AI "
-                        "can phrase the answer.\n\n"
+                        "can phrase the answer. Columns with names, emails, phone numbers or addresses are never "
+                        "sampled.\n\n"
                         "**Never sent:** your file, full rows, or any API key. All calculations run on this "
                         "server with pandas; the AI only proposes a query plan, it never runs code.",
         # dashboard frame
@@ -349,10 +350,12 @@ INSIGHTS = {
         "period_change_up": "{metric} grew {pct}% from {previous} to {current} ({prev_val} → {cur_val}).",
         "period_change_down": "{metric} declined {pct}% from {previous} to {current} ({prev_val} → {cur_val}).",
         "period_partial": " {partial} is incomplete and excluded.",
+        "noise_early": " With only {n} complete periods, it is too early to tell a real change from normal ups and downs.",
+        "noise_within": " That is within the usual movement from one period to the next (typically ±{band}%).",
+        "noise_beyond": " That is more than the usual movement (typically ±{band}%).",
         "best_grower": "**{name}** grew fastest between the first and second half of the period.",
         "worst_decliner": "**{name}** declined the most between the first and second half of the period.",
-        "top_segment": "**{name}** has the highest average {metric_l} per record among {segment_l} groups, "
-                       "a candidate to prioritise or extend.",
+        "top_segment": "**{name}** has the highest average {metric_l} per record among {segment_l} groups.",
         "high_ratio": "**{names}** show an unusually high {metric_l}-to-{secondary_l} ratio; "
                       "check whether {secondary_l} is keeping pace.",
         "anomaly_spike": "{metric} spiked unusually in {period}: {value} against roughly {expected} expected "
@@ -367,10 +370,13 @@ INSIGHTS = {
         "period_change_up": "{metric} u rrit me {pct}%: {previous} → {current} ({prev_val} → {cur_val}).",
         "period_change_down": "{metric} ra me {pct}%: {previous} → {current} ({prev_val} → {cur_val}).",
         "period_partial": " {partial} është e paplotë dhe përjashtohet.",
+        "noise_early": " Me vetëm {n} periudha të plota, është herët për të dalluar një ndryshim të vërtetë nga "
+                       "luhatjet e zakonshme.",
+        "noise_within": " Kjo është brenda lëvizjes së zakonshme nga një periudhë në tjetrën (zakonisht ±{band}%).",
+        "noise_beyond": " Kjo është më shumë se lëvizja e zakonshme (zakonisht ±{band}%).",
         "best_grower": "**{name}** u rrit më shpejt mes gjysmës së parë dhe të dytë të periudhës.",
         "worst_decliner": "**{name}** pati rënien më të madhe mes gjysmës së parë dhe të dytë të periudhës.",
-        "top_segment": "**{name}** ka mesataren më të lartë të {metric_l} për regjistrim ndër grupet ({segment_l}); "
-                       "kandidat për t'u prioritizuar ose zgjeruar.",
+        "top_segment": "**{name}** ka mesataren më të lartë të {metric_l} për regjistrim ndër grupet ({segment_l}).",
         "high_ratio": "**{names}** kanë raport të pazakontë të lartë {metric_l} ndaj {secondary_l}; "
                       "kontrollo nëse {secondary_l} po e mban ritmin.",
         "anomaly_spike": "{metric}: rritje e pazakontë ({period}). {value} kundrejt rreth {expected} "
@@ -429,6 +435,15 @@ def insight_text(item, labels, granularity: str) -> str:
         text = templates[f"period_change_{p.get('direction', 'up')}"].format(**p)
         if p.get("partial_ts") is not None:
             text += templates["period_partial"].format(partial=p["partial"][:1].upper() + p["partial"][1:])
+        en = INSIGHTS["en"]
+        if "n_complete" in p:
+            if p.get("noise_band") is None:
+                note = templates.get("noise_early", en["noise_early"]).format(n=p["n_complete"])
+            elif p.get("noise_within"):
+                note = templates.get("noise_within", en["noise_within"]).format(band=p["noise_band"])
+            else:
+                note = templates.get("noise_beyond", en["noise_beyond"]).format(band=p["noise_band"])
+            text += note
         return text
     template = templates.get(key)
     if not template:
@@ -714,7 +729,11 @@ def brief_sentences(analysis, labels, granularity: str, agg: str) -> list:
     if cmp is not None and cmp.pct_change is not None and abs(cmp.pct_change) >= 0.05:
         out.append(t("brief_change", gran=t(f"gran_{granularity}"),
                      direction=t("went_up" if cmp.pct_change > 0 else "went_down"), pct=f"{abs(cmp.pct_change):.1f}"))
-    risks = [i for i in analysis.insights if i.kind == "risk" and i.key != "period_change"]
+        change = next((i for i in analysis.insights if i.key == "period_change"), None)
+        p = (change.params or {}) if change is not None else {}
+        if p.get("noise_within"):
+            out[-1] += INSIGHTS.get(lang(), INSIGHTS["en"])["noise_within"].format(band=p["noise_band"])
+    risks =[i for i in analysis.insights if i.kind == "risk" and i.key != "period_change"]
     opps = [i for i in analysis.insights if i.kind == "opportunity" and i.key != "period_change"]
     if risks:
         out.append(t("brief_risk", text=insight_text(risks[0], labels, granularity)))
@@ -926,6 +945,10 @@ STRINGS["sq"].update(_SQ_C4)
 
 
 STRINGS["en"]["privacy_extra"] = (
+    "**Contact details.** Order exports include your customers' names, phone numbers and addresses. Columns like "
+    "these that no analysis uses are removed as soon as you confirm the columns, so they are not shown, exported, "
+    "shared or sent anywhere. A column you pick as the customer (for example the email) is kept, because the "
+    "customer analyses need it.\n\n"
     "**Shared links.** If you choose *Share link*, a snapshot of the summary, KPIs, findings and charts (never your "
     "rows) is stored as an unlisted GitHub Gist so the link works. Anyone with the link can view it.\n\n"
     "**Error reports.** If something breaks, the app may send the type of error and where in the code it happened "
@@ -1348,3 +1371,7 @@ STRINGS["en"].update({
     "kpi_returning_help": "Share of orders from customers who had already ordered earlier in this data. Customers "
                           "whose first order is before the data starts count as new.",
 })
+STRINGS["en"]["pd_dropped"] = ("Contact details not used by any analysis were removed when the columns were confirmed: "
+                               "{cols}.")
+STRINGS["en"]["rc_sub_plain"] = ("{rows} grouped into {orders}. The figure below is added up from the rows shown in "
+                                 "the Data tab.")

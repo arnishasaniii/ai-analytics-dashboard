@@ -78,9 +78,31 @@ def category_growth_table(df, category_col, metric_col, date_col, agg="sum"):
     return table.sort_values("later_period", ascending=False)
 
 
+MIN_PERIODS_FOR_NOISE = 6      # complete periods needed before a change can be judged against normal movement
+NOISE_MULTIPLE = 1.5           # a change is "normal" when it is within 1.5x the typical period-to-period change
+MIN_GROWTH_SHARE = 0.02        # a group needs 2% of the total to be called the fastest grower / decliner
+
+
+def noise_band(series, granularity: str = "week") -> float | None:
+    """
+    The typical size of a period-to-period change (median of the absolute % changes over up to the last 12,
+    not counting the latest one). Daily data is compared with the same weekday a week earlier, as in the KPIs.
+    None when there are too few periods to say.
+    """
+    if series is None or len(series) < MIN_PERIODS_FOR_NOISE:
+        return None
+    lag = 7 if granularity == "day" else 1
+    v = series.astype(float)
+    changes = (v / v.shift(lag) - 1).replace([np.inf, -np.inf], np.nan).dropna() * 100
+    recent = changes.iloc[:-1].tail(12)
+    if len(recent) < MIN_PERIODS_FOR_NOISE - 1:
+        return None
+    return float(recent.abs().median())
+
+
 def generate_insights(df, *, metric_col=None, category_col=None, date_col=None, segment_col=None,
                       secondary_col=None, comparison: PeriodComparison | None = None,
-                      granularity="week", agg="sum", labels: Labels | None = None) -> list:
+                      granularity="week", agg="sum", labels: Labels | None = None, period_series=None) -> list:
     lb = labels or Labels()
     m, c = lb.metric.lower(), lb.category.lower()
     out = []
@@ -102,8 +124,9 @@ def generate_insights(df, *, metric_col=None, category_col=None, date_col=None, 
                 bottom_name, bottom_val = by_cat.index[-1], by_cat.iloc[-1]
                 if bottom_val > 0:
                     ratio = top_val / bottom_val
+                    # a small product in a long tail is a fact, not a risk
                     out.append(Insight(
-                        RISK if ratio >= 5 else INFO, "bottom_category", f"{ratio:.1f}x",
+                        INFO, "bottom_category", f"{ratio:.1f}x",
                         f"**{bottom_name}** is the weakest at {fmt_num(bottom_val)}, "
                         f"{ratio:.1f}x below the top performer.",
                         data=by_cat.tail(5).rename(lb.metric).to_frame(),
@@ -117,8 +140,21 @@ def generate_insights(df, *, metric_col=None, category_col=None, date_col=None, 
         note = ""
         if comparison.excluded_partial is not None:
             note = f" {period_label(comparison.excluded_partial, granularity).capitalize()} is incomplete and excluded."
+        complete = period_series.complete if period_series is not None else None
+        band = noise_band(complete, granularity)
+        n_complete = 0 if complete is None else len(complete)
+        if band is None:
+            kind = INFO
+            note += (f" With only {n_complete} complete periods, it is too early to tell a real change from "
+                     f"normal ups and downs.")
+        elif abs(pct) <= NOISE_MULTIPLE * band:
+            kind = INFO
+            note += f" That is within the usual movement from one period to the next (typically ±{band:.1f}%)."
+        else:
+            kind = OPPORTUNITY if pct >= 0 else RISK
+            note += f" That is more than the usual movement (typically ±{band:.1f}%)."
         out.append(Insight(
-            OPPORTUNITY if pct >= 0 else RISK, "period_change", f"{pct:+.1f}%",
+            kind, "period_change", f"{pct:+.1f}%",
             f"{lb.metric} {'grew' if pct >= 0 else 'declined'} {abs(pct):.1f}% from {prev} to {cur} "
             f"({fmt_num(comparison.previous)} → {fmt_num(comparison.current)}).{note}",
             data=pd.DataFrame({"period": [prev, cur], lb.metric: [comparison.previous, comparison.current]}),
@@ -127,6 +163,9 @@ def generate_insights(df, *, metric_col=None, category_col=None, date_col=None, 
                     "prev_val": fmt_num(comparison.previous),
                     "partial": period_label(comparison.excluded_partial, granularity)
                     if comparison.excluded_partial is not None else "",
+                    "noise_band": f"{band:.1f}" if band is not None else None,
+                    "noise_within": band is not None and abs(pct) <= NOISE_MULTIPLE * band,
+                    "n_complete": n_complete,
                     # raw timestamps so the UI can render localised period labels
                     "current_ts": comparison.current_start, "previous_ts": comparison.previous_start,
                     "partial_ts": comparison.excluded_partial},
@@ -134,7 +173,9 @@ def generate_insights(df, *, metric_col=None, category_col=None, date_col=None, 
 
     growth = category_growth_table(df, category_col, metric_col, date_col, agg)
     if growth is not None:
-        gt = growth.dropna(subset=["change_pct"])
+        size = growth["earlier_period"].abs() + growth["later_period"].abs()
+        big_enough = (size >= MIN_GROWTH_SHARE * size.sum()) & (growth["earlier_period"] > 0)
+        gt = growth[big_enough].dropna(subset=["change_pct"])     # no "+900%" from 2 to 20 sales
         if len(gt) >= 2:
             best, worst = gt["change_pct"].idxmax(), gt["change_pct"].idxmin()
             if gt.loc[best, "change_pct"] > 0:
@@ -158,7 +199,7 @@ def generate_insights(df, *, metric_col=None, category_col=None, date_col=None, 
             out.append(Insight(
                 OPPORTUNITY, "top_segment", fmt_num(by_seg.iloc[0]),
                 f"**{by_seg.index[0]}** has the highest average {m} per record among "
-                f"{lb.segment.lower()} groups, a candidate to prioritise or extend.",
+                f"{lb.segment.lower()} groups.",
                 data=by_seg.rename(f"Average {lb.metric}").to_frame(),
                 params={"name": by_seg.index[0], "segment": lb.segment.lower()},
             ))

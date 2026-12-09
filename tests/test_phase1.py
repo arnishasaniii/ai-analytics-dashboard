@@ -223,3 +223,76 @@ def test_pdf_report_contains_the_reconciliation():
     pdf, warnings = build_report(data)
     text = "".join(page.extract_text() for page in PdfReader(_io.BytesIO(pdf)).pages)
     assert "How the numbers add up" in text and "EUR 190.00" in text and "refunded in full" in text
+
+
+# ------------------------------------------------------------------ B-10 personal data
+
+def test_unused_contact_details_are_dropped_but_mapped_columns_kept():
+    from core.analysis import ColumnConfig
+    from core.privacy import drop_unused_personal
+    df = pd.DataFrame({"order": ["1"], "email": ["a@b.com"], "billing_name": ["Ann Lee"], "phone": ["+1 212 555 0100"],
+                       "shipping_address1": ["1 Main St"], "shipping": [5.0], "billing_country": ["US"],
+                       "revenue": [10.0]})
+    cfg = ColumnConfig(metric_col="revenue", entity_col="email", order_col="order", segment_col="billing_country")
+    out, dropped = drop_unused_personal(df, cfg)
+    assert set(dropped) == {"billing_name", "phone", "shipping_address1"}
+    assert {"email", "shipping", "billing_country", "revenue", "order"} <= set(out.columns)
+
+
+def test_ai_never_gets_sample_values_from_personal_columns():
+    import json
+
+    from ai.groq_client import build_schema_summary
+    df = pd.DataFrame({"email": ["a@b.com", "c@d.org"], "customer": ["Ann", "Bob"], "contact": ["x@y.de", "z@y.de"],
+                       "product": ["Lamp", "Mug"]})
+    cols = {c["name"]: c for c in json.loads(build_schema_summary(df, include_samples=True))["columns"]}
+    assert "examples" in cols["product"]
+    assert not any("examples" in cols[c] for c in ("email", "customer"))
+    assert "examples" not in cols["contact"]           # unnamed, but the values are emails
+
+
+# ------------------------------------------------------------------ B-11 normal ups and downs
+
+def _weekly_sales(values, start="2026-01-05"):
+    dates = pd.date_range(start, periods=len(values), freq="W-MON")
+    return pd.DataFrame({"date": dates, "revenue": values, "product": "A"})
+
+
+def _period_finding(values):
+    from core.analysis import ColumnConfig, run_analysis
+    df = _weekly_sales(values)
+    out = run_analysis(df, ColumnConfig(date_col="date", metric_col="revenue"), "week")
+    return next(i for i in out.insights if i.key == "period_change")
+
+
+def test_noise_band_is_the_typical_change():
+    from core.insights import noise_band
+    s = pd.Series([100, 110, 100, 110, 100, 110, 100, 300.0])
+    assert noise_band(s) == pytest.approx(10, abs=1)
+    assert noise_band(pd.Series([100.0, 110, 120])) is None
+
+
+def test_a_normal_dip_is_not_a_risk():
+    # sales swing about ±10% each week; the last complete week is -9%
+    finding = _period_finding([100, 110, 99, 108, 100, 111, 101, 110, 100, 105])
+    assert finding.kind == "info" and "usual movement" in finding.text
+
+
+def test_a_large_drop_is_a_risk():
+    finding = _period_finding([100, 103, 99, 102, 100, 101, 99, 102, 60, 80])
+    assert finding.kind == "risk" and "more than the usual" in finding.text
+
+
+def test_too_little_history_is_not_judged():
+    finding = _period_finding([100, 50, 70])
+    assert finding.kind == "info" and "too early" in finding.text
+
+
+def test_tiny_products_are_not_called_fastest_growers():
+    from core.insights import generate_insights
+    rows = []
+    for d in pd.date_range("2026-01-01", periods=60, freq="D"):
+        rows.append({"date": d, "product": "Big", "revenue": 1000.0})
+        rows.append({"date": d, "product": "Tiny", "revenue": 1.0 if d.day < 30 and d.month == 1 else 10.0})
+    out = generate_insights(pd.DataFrame(rows), metric_col="revenue", category_col="product", date_col="date")
+    assert not any(i.key == "best_grower" and "Tiny" in i.text for i in out)

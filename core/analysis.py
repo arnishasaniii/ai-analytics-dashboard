@@ -266,7 +266,7 @@ def run_analysis(df: pd.DataFrame, cfg: ColumnConfig, granularity: str) -> Analy
     insights = generate_insights(
         df, metric_col=cfg.metric_col, category_col=cfg.category_col, date_col=cfg.date_col,
         segment_col=cfg.segment_col, secondary_col=cfg.secondary_col, comparison=cmp,
-        granularity=granularity, agg=cfg.agg, labels=cfg.labels(),
+        granularity=granularity, agg=cfg.agg, labels=cfg.labels(), period_series=ps,
     )
     from core.domain import extra_insights
     extra = extra_insights(df, cfg, cfg.labels())
